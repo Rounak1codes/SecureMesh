@@ -12,6 +12,7 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "SecureMesh Node",
         "width": 480,
         "height": 840,

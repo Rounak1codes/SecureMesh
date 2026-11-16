@@ -67,6 +67,15 @@ pub fn run() {
             spawn_location_heartbeat(Arc::clone(&runtime));
             spawn_lora_event_loop(Arc::clone(&runtime));
             app.manage(AppState::new(runtime));
+
+            if let Some(window) = app.get_webview_window("main") {
+                eprintln!("[securemesh] showing and focusing main window");
+                let _ = window.show();
+                let _ = window.set_focus();
+            } else {
+                eprintln!("[securemesh] WARNING: 'main' webview window not found in app!");
+            }
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
