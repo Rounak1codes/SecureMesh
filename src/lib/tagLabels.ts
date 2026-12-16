@@ -15,3 +15,9 @@ export const SYNC_WORD: Record<SyncStatus, string> = {
   SYNCED: "Synced",
   FAILED: "Sync failed",
 };
+
+/** An enum value as words: NOT_INDEXED reads "Not indexed". Display only. */
+export function enumWords(value: string): string {
+  const words = value.replace(/_/g, " ").toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}

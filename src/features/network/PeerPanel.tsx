@@ -3,6 +3,7 @@ import { Panel } from "../../components/Panel";
 import { StatusDot } from "../../components/StatusDot";
 import { EncryptedId } from "../../components/EncryptedId";
 import { formatRelative } from "../../lib/format";
+import { enumWords } from "../../lib/tagLabels";
 import { approvePeer, CoreError, rejectPeer, revokePeer } from "../../lib/ipc";
 import type {
   LocalAuthority,
@@ -79,7 +80,7 @@ function PeerRow({ peer, authority, busy, onDecision }: PeerRowProps) {
         </span>
         <span className="peer-row__state">
           <StatusDot state={connected ? "OPERATIONAL" : "INACTIVE"} />
-          {peer.connectionState}
+          {enumWords(peer.connectionState)}
         </span>
       </div>
 
@@ -196,7 +197,7 @@ export function PeerPanel({ peers, network, authority, onChanged }: PeerPanelPro
             <span className="network-summary__label">Status</span>
             <span className="network-summary__value">
               <StatusDot state={network.online ? "OPERATIONAL" : "INACTIVE"} />
-              {network.online ? "ONLINE" : "OFFLINE"}
+              {network.online ? "Online" : "Offline"}
             </span>
           </div>
           <div className="network-summary__row">
@@ -207,7 +208,7 @@ export function PeerPanel({ peers, network, authority, onChanged }: PeerPanelPro
           </div>
           <div className="network-summary__row">
             <span className="network-summary__label">Your role</span>
-            <span className="network-summary__value">{authority?.role ?? "—"}</span>
+            <span className="network-summary__value">{authority?.role ? enumWords(authority.role) : "—"}</span>
           </div>
           <div className="network-summary__row">
             <span className="network-summary__label">Pending sync</span>

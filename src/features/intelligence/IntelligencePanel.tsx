@@ -1,5 +1,6 @@
 import { Panel } from "../../components/Panel";
 import { StatusDot } from "../../components/StatusDot";
+import { enumWords } from "../../lib/tagLabels";
 import type { IntelligenceStatus } from "../../types/core";
 
 interface IntelligencePanelProps {
@@ -38,7 +39,7 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
         <div className="intel-metric-grid">
           <div className="intel-metric-box">
             <span className="intel-metric-box__val">
-              {ready ? "ACTIVE" : status.state}
+              {ready ? "Active" : enumWords(status.state)}
             </span>
             <span className="intel-metric-box__lbl">Core Status</span>
           </div>
@@ -66,7 +67,7 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
             <dd className="key-value__value" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span className="intelligence-state">
                 <StatusDot state={ready ? "OPERATIONAL" : "INACTIVE"} />
-                {status.inference} (On-Device)
+                {enumWords(status.inference)} (on-device)
               </span>
             </dd>
           </div>

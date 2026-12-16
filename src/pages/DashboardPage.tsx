@@ -423,7 +423,7 @@ export function DashboardPage() {
                     className={`filter-chip ${severityFilter === sev ? "filter-chip--active" : ""}`}
                     onClick={() => setSeverityFilter(sev)}
                   >
-                    <span>{sev}</span>
+                    <span>{sev === "ALL" ? "All" : SEVERITY_WORD[sev]}</span>
                     <span className="filter-chip__count">{counts[sev]}</span>
                   </button>
                 ))}

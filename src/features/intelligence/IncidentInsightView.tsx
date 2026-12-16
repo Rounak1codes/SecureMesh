@@ -184,7 +184,7 @@ export function IncidentInsightView({
                   operator: <SeverityBadge severity={incident.severity} />
                 </span>
                 {insight.severityDiffersFromOperator && (
-                  <span className="analysis__disagreement">assessments differ</span>
+                  <span className="analysis__disagreement">Assessments differ</span>
                 )}
               </dd>
             </div>

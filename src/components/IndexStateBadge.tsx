@@ -8,10 +8,10 @@ const DOT_CLASS: Record<IndexState, string> = {
 };
 
 const LABEL: Record<IndexState, string> = {
-  NOT_INDEXED: "NOT INDEXED",
-  INDEXING: "INDEXING",
-  INDEXED: "INDEXED",
-  INDEX_FAILED: "FAILED",
+  NOT_INDEXED: "Not indexed",
+  INDEXING: "Indexing",
+  INDEXED: "Indexed",
+  INDEX_FAILED: "Index failed",
 };
 
 const TITLE: Record<IndexState, string> = {
