@@ -971,3 +971,122 @@
 @media (max-width: 479px) {
   .severity-pick__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* --- Intelligence: figures as a perforated strip ------------------------- */
+
+:root[data-theme] .intel-metric-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tag);
+  background: var(--surface);
+  overflow: hidden;
+}
+:root[data-theme] .intel-metric-box {
+  min-width: 0;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  border-left: 1.5px dashed var(--perforation);
+  border-radius: 0;
+}
+:root[data-theme] .intel-metric-box:first-child { border-left: 0; }
+:root[data-theme] .intel-metric-box__val { font-size: 22px; white-space: nowrap; }
+:root[data-theme] .intel-metric-box__lbl,
+:root[data-theme] .intel-doc-badge {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-3);
+}
+:root[data-theme] .intel-doc-badge {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-2);
+}
+:root[data-theme] .intel-doc-meta { font-family: var(--font-sans); font-size: 12px; color: var(--text-3); }
+
+.intel-subhead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0 10px;
+  font: 800 16px/1.2 var(--font-sans);
+  font-stretch: var(--stretch-title);
+  color: var(--text);
+}
+.intel-subhead span { font: 500 12px/1 var(--font-mono); color: var(--text-3); }
+
+@media (max-width: 479px) {
+  :root[data-theme] .intel-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-theme] .intel-metric-box:nth-child(3) { border-left: 0; }
+  :root[data-theme] .intel-metric-box:nth-child(n + 3) { border-top: 1.5px dashed var(--perforation); }
+}
+
+/* --- My node: identity and transport stacked, status beside them --------- */
+
+:root[data-theme] .status-list {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+:root[data-theme] .status-row {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tag);
+  background: var(--surface);
+}
+:root[data-theme] .status-row:hover { background: var(--surface); border-color: var(--text-3); }
+
+@media (min-width: 1080px) {
+  .mobile-view--node .mobile-panel-stack {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+  .mobile-view--node .mobile-panel-stack > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .mobile-view--node .mobile-panel-stack > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+  .mobile-view--node .mobile-panel-stack > :nth-child(3) { grid-column: 1; grid-row: 2; }
+}
+
+/* --- Small labels: severity as a mini tag, the rest in plain words ------- */
+
+:root[data-theme] .badge.sev-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 12px/1 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root[data-theme] .badge.sev-chip::before {
+  content: "";
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--stub);
+}
+
+:root[data-theme] .sync-badge,
+:root[data-theme] .trust-badge,
+:root[data-theme] .ai-drawer__status-pill,
+:root[data-theme] .insight__badge {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root[data-theme] .ai-drawer__prompts-title {
+  font: 800 15px/1.2 var(--font-sans);
+  font-stretch: var(--stretch-title);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}

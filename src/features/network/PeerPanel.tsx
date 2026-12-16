@@ -25,22 +25,22 @@ const TRUST_PRESENTATION: Record<
   { label: string; meaning: string; className: string }
 > = {
   UNKNOWN: {
-    label: "UNKNOWN",
+    label: "Unknown",
     meaning: "Not enrolled — no data exchanged",
     className: "trust-badge--unknown",
   },
   PENDING: {
-    label: "PENDING",
+    label: "Pending",
     meaning: "Enrollment required",
     className: "trust-badge--pending",
   },
   TRUSTED: {
-    label: "TRUSTED",
+    label: "Trusted",
     meaning: "Incident sync",
     className: "trust-badge--trusted",
   },
   REVOKED: {
-    label: "REVOKED",
+    label: "Revoked",
     meaning: "Access denied",
     className: "trust-badge--revoked",
   },

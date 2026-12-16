@@ -265,7 +265,7 @@ export function IncidentDetailsDialog({
                       title="Locate this incident on the live map"
                     >
                       <MapTrifoldIcon size={15} aria-hidden="true" />
-                      <span>Locate on Live Map →</span>
+                      <span>Show on map</span>
                     </button>
                   </div>
                 )}

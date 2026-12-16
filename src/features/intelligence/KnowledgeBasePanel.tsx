@@ -146,17 +146,8 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
         {/* Installed Documents Listing */}
         {docs.length > 0 && (
           <div>
-            <h4
-              style={{
-                fontSize: "11px",
-                fontWeight: 600,
-                letterSpacing: "var(--tracking-wider)",
-                textTransform: "uppercase",
-                color: "var(--text-muted)",
-                marginBottom: "8px",
-              }}
-            >
-              Installed Operational Manuals ({docs.length})
+            <h4 className="intel-subhead">
+              Installed manuals <span>{docs.length}</span>
             </h4>
             <div className="intel-doc-list">
               {docs.map((doc) => (
@@ -166,10 +157,10 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
                       {doc.title}
                     </span>
                     <span className="intel-doc-meta">
-                      {doc.sourceType} · {doc.chunkCount} vector chunk{doc.chunkCount === 1 ? "" : "s"}
+                      {sourceLabel(doc.sourceType)} · {doc.chunkCount} vector chunk{doc.chunkCount === 1 ? "" : "s"}
                     </span>
                   </div>
-                  <span className="intel-doc-badge">EMBEDDED</span>
+                  <span className="intel-doc-badge">Embedded</span>
                 </div>
               ))}
             </div>
@@ -223,3 +214,8 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
   );
 }
 
+/** A source type as words: OPERATIONAL_KNOWLEDGE reads "Operational knowledge". */
+function sourceLabel(sourceType: string): string {
+  const words = sourceType.replace(/_/g, " ").toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
