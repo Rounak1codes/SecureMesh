@@ -61,7 +61,7 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
         </div>
 
         {/* Detailed configuration specs */}
-        <dl className="key-value">
+        <dl className="key-value key-value--spec">
           <div className="key-value__row">
             <dt className="key-value__key">Inference provider</dt>
             <dd className="key-value__value" style={{ display: "flex", alignItems: "center", gap: "8px" }}>

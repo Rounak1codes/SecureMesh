@@ -30,6 +30,7 @@ interface KnowledgeBasePanelProps {
 export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProps) {
   const [summary, setSummary] = useState<KnowledgeBaseSummary | null>(null);
   const [docs, setDocs] = useState<KnowledgeDocument[]>([]);
+  const docSources = [...new Set(docs.map((doc) => sourceLabel(doc.sourceType)))];
   const [installing, setInstalling] = useState(false);
   const [indexing, setIndexing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -149,21 +150,24 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
             <h4 className="intel-subhead">
               Installed manuals <span>{docs.length}</span>
             </h4>
-            <div className="intel-doc-list">
+            {/* Every installed manual is embedded on install, so the state is said
+                once here rather than repeated on each row. */}
+            <p className="intel-doc-summary">
+              {docSources.length === 1 ? `${docSources[0]} · ` : ""}All embedded for search
+            </p>
+            <ul className="intel-doc-index">
               {docs.map((doc) => (
-                <div key={doc.id} className="intel-doc-item">
-                  <div className="intel-doc-info">
-                    <span className="intel-doc-title" title={doc.title}>
-                      {doc.title}
-                    </span>
-                    <span className="intel-doc-meta">
-                      {sourceLabel(doc.sourceType)} · {doc.chunkCount} vector chunk{doc.chunkCount === 1 ? "" : "s"}
-                    </span>
-                  </div>
-                  <span className="intel-doc-badge">Embedded</span>
-                </div>
+                <li key={doc.id} className="intel-doc-row">
+                  <span className="intel-doc-row__title" title={doc.title}>{doc.title}</span>
+                  {docSources.length > 1 && (
+                    <span className="intel-doc-row__source">{sourceLabel(doc.sourceType)}</span>
+                  )}
+                  <span className="intel-doc-row__chunks">
+                    {doc.chunkCount} chunk{doc.chunkCount === 1 ? "" : "s"}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
 
