@@ -1094,3 +1094,65 @@
 
 :root[data-theme] .map__offscreen-action { letter-spacing: 0; text-transform: none; }
 :root[data-theme] .analysis__disagreement { font-size: 12px; letter-spacing: 0; text-transform: none; }
+
+/* --- Compact windows: the map ends above the dock and the Report button ---- */
+/* Measured: header, stat strip and padding above the map; dock, button and a
+   gap below it. The map then shows its scale and legend on first view. */
+@media (max-width: 699px) {
+  :root[data-theme] .ops-map .mobile-map-container { flex: none; height: max(280px, calc(100dvh - 340px)); }
+}
+@media (min-width: 700px) and (max-width: 1079px) {
+  :root[data-theme] .ops-map .mobile-map-container { flex: none; height: max(320px, calc(100dvh - 246px)); }
+}
+
+/* --- Intelligence: the panel is the card; its contents are not a second one */
+:root[data-theme] .intel-card,
+:root[data-theme] .intel-card[data-lit] {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* --- Incident filters wrap on a phone instead of hiding the last chip ------ */
+@media (max-width: 699px) {
+  .filter-chips { flex-wrap: wrap; overflow-x: visible; }
+}
+
+/* The visible Clear button is the one way to clear; hide the browser's own. */
+.mobile-search-input::-webkit-search-cancel-button { display: none; }
+
+/* --- Empty incident list: a blank tag, waiting to be filled in ------------- */
+:root[data-theme] .empty-state--tag {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 440px;
+  margin: 24px auto;
+  padding: 32px 28px 28px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-tag);
+  background: var(--surface);
+  text-align: center;
+}
+:root[data-theme] .empty-state--tag::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--bg);
+}
+:root[data-theme] .empty-state--tag .empty-state__title {
+  margin: 0;
+  font: 800 20px/1.2 var(--font-sans);
+  font-stretch: var(--stretch-title);
+  color: var(--text);
+}
+:root[data-theme] .empty-state--tag .empty-state__hint { margin: 0 0 8px; color: var(--text-2); font-size: 14px; }
+
+/* --- Call-sign dialog ------------------------------------------------------ */
+:root[data-theme] .dialog--narrow { max-width: 420px; }
+.dialog__intro { margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--text-2); }
+.dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }

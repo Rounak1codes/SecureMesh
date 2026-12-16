@@ -239,6 +239,16 @@ export function DashboardPage() {
     setEditNameOpen(false);
   }, [newName, setCallSign]);
 
+  // Escape closes the call-sign dialog, as it does every other dialog.
+  useEffect(() => {
+    if (!editNameOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setEditNameOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [editNameOpen]);
+
   // Reports are evidence. One that turns out to be wrong is marked with this
   // node's own assessment and kept, rather than deleted.
   const handleFlagIncident = useCallback(
@@ -461,15 +471,27 @@ export function DashboardPage() {
                 ))}
               </div>
             ) : filteredIncidents.length === 0 ? (
-              <div className="empty-state">
+              <div className="empty-state empty-state--tag">
                 <p className="empty-state__title">
                   {incidents.length === 0 ? "No incidents recorded" : "No matching incidents"}
                 </p>
                 <p className="empty-state__hint">
                   {incidents.length === 0
-                    ? "Tap '+ Report' to create an incident. Stored locally without Internet."
-                    : "Try adjusting your search or severity filter."}
+                    ? "Use Report incident to record one. It is stored on this device and needs no internet."
+                    : "Nothing matches this search and severity filter."}
                 </p>
+                {incidents.length > 0 && (
+                  <button
+                    type="button"
+                    className="button button--secondary button--compact"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSeverityFilter("ALL");
+                    }}
+                  >
+                    Clear search and filter
+                  </button>
+                )}
               </div>
             ) : (
               <div className="incident-card-list">
@@ -634,21 +656,17 @@ export function DashboardPage() {
 
       {/* Edit Node Display Name / Alias Dialog */}
       {editNameOpen && (
-        <div
-          className="dialog-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="edit-node-name-title"
-          onClick={() => setEditNameOpen(false)}
-        >
+        <div className="dialog-backdrop" onClick={() => setEditNameOpen(false)}>
           <div
-            className="dialog"
-            style={{ maxWidth: "420px" }}
+            className="dialog dialog--narrow"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="edit-node-name-title"
             onClick={(e) => e.stopPropagation()}
           >
             <header className="dialog__header">
               <h2 id="edit-node-name-title" className="dialog__title">
-                Set Local Call Sign
+                Set call sign
               </h2>
               <button
                 type="button"
@@ -661,7 +679,7 @@ export function DashboardPage() {
             </header>
 
             <div className="dialog__body">
-              <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginBottom: "14px", lineHeight: "1.4" }}>
+              <p className="dialog__intro">
                 A call sign for your own reference on this device. The node's
                 registered name and its cryptographic Node ID are unchanged, and
                 peers continue to see the node exactly as before. Leave blank to
@@ -692,13 +710,13 @@ export function DashboardPage() {
                     autoFocus
                   />
                   {nameError && (
-                    <span style={{ color: "var(--danger-fg)", fontSize: "12px", marginTop: "4px" }}>
+                    <span className="field__error" role="alert">
                       {nameError}
                     </span>
                   )}
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "20px" }}>
+                <div className="dialog__actions">
                   <button
                     type="button"
                     className="button button--secondary"

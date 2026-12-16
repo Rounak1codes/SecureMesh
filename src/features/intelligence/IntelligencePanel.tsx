@@ -31,7 +31,7 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
 
   return (
     <Panel
-      title="Field Intelligence Engine"
+      title="Field intelligence engine"
       subtitle={status.modelName ?? "Autonomous local reasoning"}
     >
       <div className="intel-card">
@@ -41,7 +41,7 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
             <span className="intel-metric-box__val">
               {ready ? "Active" : enumWords(status.state)}
             </span>
-            <span className="intel-metric-box__lbl">Core Status</span>
+            <span className="intel-metric-box__lbl">Core status</span>
           </div>
 
           <div className="intel-metric-box">
@@ -56,14 +56,14 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
 
           <div className="intel-metric-box">
             <span className="intel-metric-box__val">0 kb/s</span>
-            <span className="intel-metric-box__lbl">Cloud Transit</span>
+            <span className="intel-metric-box__lbl">Cloud transit</span>
           </div>
         </div>
 
         {/* Detailed configuration specs */}
         <dl className="key-value">
           <div className="key-value__row">
-            <dt className="key-value__key">Inference Provider</dt>
+            <dt className="key-value__key">Inference provider</dt>
             <dd className="key-value__value" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span className="intelligence-state">
                 <StatusDot state={ready ? "OPERATIONAL" : "INACTIVE"} />
@@ -74,7 +74,7 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
 
           {status.modelId && (
             <div className="key-value__row">
-              <dt className="key-value__key">LLM Model</dt>
+              <dt className="key-value__key">Language model</dt>
               <dd className="key-value__value">
                 <strong>{status.modelId}</strong>
                 {status.quantisation && (
@@ -88,23 +88,23 @@ export function IntelligencePanel({ status }: IntelligencePanelProps) {
 
           {status.embeddingModel && (
             <div className="key-value__row">
-              <dt className="key-value__key">Vector Embedder</dt>
+              <dt className="key-value__key">Embedding model</dt>
               <dd className="key-value__value">{status.embeddingModel}</dd>
             </div>
           )}
 
           <div className="key-value__row">
-            <dt className="key-value__key">Network Air-Gap</dt>
+            <dt className="key-value__key">Network air gap</dt>
             <dd className="key-value__value">
               <span style={{ color: "var(--state-ok)", fontWeight: 600 }}>
-                100% Offline (Zero Cloud Dependency)
+                100% offline, no cloud dependency
               </span>
             </dd>
           </div>
 
           {ready && (
             <div className="key-value__row">
-              <dt className="key-value__key">Vector Chunks Indexed</dt>
+              <dt className="key-value__key">Vector chunks indexed</dt>
               <dd className="key-value__value">
                 {status.chunksIndexed} chunks across {status.documentsIndexed} source documents
               </dd>

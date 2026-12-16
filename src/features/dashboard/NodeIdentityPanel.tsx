@@ -48,7 +48,7 @@ export function NodeIdentityPanel({
             title="Edit node name / alias"
           >
             <PencilSimpleIcon size={14} aria-hidden="true" />
-            <span>Edit Name</span>
+            <span>Edit name</span>
           </button>
         )
       }
