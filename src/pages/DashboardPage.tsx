@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { Alert } from "../components/Alert";
-import { BottomNav, type NavTab } from "../components/BottomNav";
+import { BottomNav, NAV_ORDER, type NavTab } from "../components/BottomNav";
+import { ShortcutsDialog } from "../components/ShortcutsDialog";
+import { Toaster } from "../components/Toaster";
+import { notify } from "../lib/toast";
 import { CountUp } from "../components/CountUp";
 import { ArrowRightIcon, MagnifyingGlassIcon, PlusIcon, SparkleIcon, XIcon } from "@phosphor-icons/react";
 import { SEVERITY_WORD, SYNC_WORD } from "../lib/tagLabels";
@@ -72,6 +75,7 @@ export function DashboardPage() {
   // The map column shows the computed brief first; the latest tags are a tap away.
   const [sideView, setSideView] = useState<"brief" | "recent">("brief");
   const [aiDrawerOpen, setAiDrawerOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   // Edit node name dialog state
   const [editNameOpen, setEditNameOpen] = useState(false);
@@ -241,6 +245,7 @@ export function DashboardPage() {
     setNameError(null);
     setCallSign(trimmed === "" ? null : trimmed);
     setEditNameOpen(false);
+    notify(trimmed === "" ? "Call sign cleared" : `Call sign set to ${trimmed}`);
   }, [newName, setCallSign]);
 
   // Changes only when the stored records do, so the brief is not recomputed
@@ -285,9 +290,55 @@ export function DashboardPage() {
   const handleFlagIncident = useCallback(
     (id: string, reason: DisputeReason, note?: string) => {
       flagIncident(id, reason, note);
+      notify("Flag saved on this device");
     },
     [flagIncident],
   );
+
+  const handleClearFlag = useCallback(
+    (id: string) => {
+      clearFlag(id);
+      notify("Flag cleared");
+    },
+    [clearFlag],
+  );
+
+  // Linear-style single keys: 1-5 open the tabs, N reports, / searches and ?
+  // lists them all. They stay out of the way while typing or while any dialog
+  // or the AI drawer is open.
+  const anyOverlayOpen = dialogOpen || detailsOpen || editNameOpen || aiDrawerOpen || shortcutsOpen;
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (anyOverlayOpen || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+
+      const tabIndex = Number(event.key) - 1;
+      if (Number.isInteger(tabIndex) && tabIndex >= 0 && tabIndex < NAV_ORDER.length) {
+        event.preventDefault();
+        setActiveTab(NAV_ORDER[tabIndex]);
+      } else if (event.key === "n" || event.key === "N") {
+        event.preventDefault();
+        setDialogOpen(true);
+      } else if (event.key === "?") {
+        event.preventDefault();
+        setShortcutsOpen(true);
+      } else if (event.key === "/") {
+        event.preventDefault();
+        setActiveTab("incidents");
+        // The incidents tab mounts after the view transition, so wait for it.
+        let tries = 0;
+        const focusSearch = () => {
+          const input = document.getElementById("incident-search");
+          if (input) input.focus();
+          else if (tries++ < 30) window.requestAnimationFrame(focusSearch);
+        };
+        window.requestAnimationFrame(focusSearch);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [anyOverlayOpen, setActiveTab]);
 
   return (
     <div className="mobile-app-shell">
@@ -509,6 +560,7 @@ export function DashboardPage() {
                   <MagnifyingGlassIcon size={16} className="mobile-search-icon" aria-hidden="true" />
                   <input
                     type="search"
+                    id="incident-search"
                     className="input mobile-search-input"
                     placeholder="Search description, station, or ID..."
                     value={searchQuery}
@@ -697,6 +749,7 @@ export function DashboardPage() {
       <BottomNav
         activeTab={activeTab}
         onChange={setActiveTab}
+        onShowShortcuts={() => setShortcutsOpen(true)}
         pendingSyncCount={pendingCount}
         unapprovedPeersCount={unapprovedPeersCount}
       />
@@ -705,8 +758,9 @@ export function DashboardPage() {
       {dialogOpen && (
         <CreateIncidentDialog
           onClose={() => setDialogOpen(false)}
-          onCreated={() => {
+          onCreated={(incident) => {
             void refresh();
+            notify(`${SEVERITY_WORD[incident.severity]} incident recorded`);
           }}
         />
       )}
@@ -718,7 +772,7 @@ export function DashboardPage() {
           onLocateOnMap={handleLocateOnMap}
           dispute={disputeFor(selected.id)}
           onFlag={handleFlagIncident}
-          onClearFlag={clearFlag}
+          onClearFlag={handleClearFlag}
           intelligence={intelligence}
           onOpenIncident={(incidentId) => {
             const next = incidents.find((item) => item.id === incidentId);
@@ -818,6 +872,10 @@ export function DashboardPage() {
           setActiveTab("intel");
         }}
       />
+
+      {shortcutsOpen && <ShortcutsDialog onClose={() => setShortcutsOpen(false)} />}
+
+      <Toaster />
     </div>
   );
 }
