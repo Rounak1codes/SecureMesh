@@ -142,7 +142,7 @@ export function IncidentInsightView({
     <section className="insight" aria-label="On-device insight">
       <div className="insight__header">
         <span className="field__label">On-device insight</span>
-        <span className="insight__badge" title="Computed on this device from the report text. Never sent to peers.">
+        <span className="insight__badge" data-tip="Computed on this device from the report text. Never sent to peers.">
           Derived locally · not shared
         </span>
       </div>

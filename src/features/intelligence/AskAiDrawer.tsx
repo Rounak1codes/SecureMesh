@@ -159,7 +159,7 @@ export function AskAiDrawer({
             className="ai-drawer__close"
             onClick={onClose}
             aria-label="Close AI assistant (Esc)"
-            title="Close (Esc)"
+            data-tip="Close (Esc)"
           >
             <span>Close</span>
             <kbd className="mono" style={{ fontSize: 10 }}>Esc</kbd>
@@ -308,7 +308,7 @@ export function AskAiDrawer({
                   type="button"
                   className="button button--ghost button--compact"
                   onClick={handleCopyAnswer}
-                  title="Copy answer text"
+                  data-tip="Copy answer text"
                   style={{ height: 26, fontSize: 11, gap: 4 }}
                 >
                   {copied ? (

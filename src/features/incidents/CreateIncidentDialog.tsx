@@ -249,7 +249,7 @@ export function CreateIncidentDialog({ onClose, onCreated }: CreateIncidentDialo
             className="dialog__close-btn"
             onClick={onClose}
             aria-label="Close dialog"
-            title="Close (Esc)"
+            data-tip="Close (Esc)"
           >
             <XIcon size={15} aria-hidden="true" />
           </button>

@@ -30,7 +30,7 @@ export function NodeHeader({ identity, network, activeTab, onOpenAi, onEditName,
       <div className="workspace-header__actions">
         <div
           className="workspace-header__node"
-          title={identity ? `${identity.nodeName} · Node ID: ${identity.nodeId}` : undefined}
+          data-tip={identity ? `${identity.nodeName} · Node ID: ${identity.nodeId}` : undefined}
         >
           <span className={`workspace-header__dot${network?.online ? " workspace-header__dot--live" : ""}`} aria-hidden="true" />
           <span className="workspace-header__node-text">
@@ -42,7 +42,7 @@ export function NodeHeader({ identity, network, activeTab, onOpenAi, onEditName,
             className="workspace-header__edit"
             onClick={onEditName}
             aria-label="Edit local call sign"
-            title="Edit local call sign"
+            data-tip="Edit call sign"
           >
             <PencilSimpleIcon size={15} aria-hidden="true" />
           </button>
@@ -52,7 +52,8 @@ export function NodeHeader({ identity, network, activeTab, onOpenAi, onEditName,
           type="button"
           className="workspace-header__ai"
           onClick={onOpenAi}
-          title="Ask SecureMesh AI (Ctrl+K)"
+          data-tip="Ask the local AI"
+          data-tip-kbd="Ctrl K"
           aria-label="Ask SecureMesh AI (Ctrl+K)"
         >
           <SparkleIcon size={16} weight="fill" aria-hidden="true" />

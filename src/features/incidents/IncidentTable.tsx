@@ -112,13 +112,13 @@ export function IncidentTable({
               <td className="incident-table__description">{incident.description}</td>
               <td
                 className="incident-table__location"
-                title={locationTitle(incident)}
+                data-tip={locationTitle(incident)}
               >
                 {formatLocation(incident.latitude, incident.longitude)}
               </td>
               <td
                 className="incident-table__meta"
-                title={formatTimestamp(incident.createdAt)}
+                data-tip={formatTimestamp(incident.createdAt)}
               >
                 {formatRelative(incident.createdAt)}
               </td>

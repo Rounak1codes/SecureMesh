@@ -1415,7 +1415,7 @@ kbd.workspace-nav__key,
   }
   .workspace-nav__badge + .workspace-nav__key { margin-left: 6px; }
   .workspace-nav:hover .workspace-nav__key,
-  .workspace-nav:focus-within .workspace-nav__key { opacity: 1; }
+  .workspace-nav:has(:focus-visible) .workspace-nav__key { opacity: 1; }
   .workspace-nav__item--active kbd.workspace-nav__key {
     background: color-mix(in srgb, var(--surface) 18%, transparent);
     color: var(--surface);
@@ -1671,4 +1671,243 @@ kbd.workspace-nav__key,
     padding: 10px 0;
   }
   :root[data-theme] .key-value--spec .key-value__key { font-size: 12px; }
+}
+
+/* =========================================================================
+   Round 13: touch-first for single-board nodes (Raspberry Pi, Jetson).
+   A node with a screen attached usually has a small touchscreen: fingers,
+   no hover, no keyboard. Two layers:
+   1. pointer: coarse  - every control reaches a 44px hit area, keyboard
+      hints are hidden, taps respond at once and never select text.
+   2. short landscape  - 7" panels (800x480, 1024x600): the bottom dock
+      becomes a side rail, because height is the scarce dimension there.
+   ========================================================================= */
+
+@media (pointer: coarse) {
+  :root {
+    --hit: 44px;
+    --hit-compact: 44px;
+    --hit-map: 48px;
+  }
+
+  /* No double-tap zoom delay, no grey flash, no text selection on long press. */
+  :root[data-theme] button,
+  :root[data-theme] a,
+  :root[data-theme] [role="button"],
+  :root[data-theme] input,
+  :root[data-theme] select,
+  :root[data-theme] label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :root[data-theme] button,
+  :root[data-theme] [role="button"],
+  .workspace-nav,
+  .filter-chips,
+  .segmented {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* There is no keyboard to press these on. */
+  .workspace-header__ai kbd,
+  .workspace-nav__key,
+  .workspace-nav__shortcuts { display: none !important; }
+
+  /* Hit areas. Visual size grows only where the control was too small to hit. */
+  :root[data-theme] .button,
+  :root[data-theme] .button--compact,
+  :root[data-theme] .filter-chip,
+  :root[data-theme] .segmented__btn,
+  :root[data-theme] .ops-side__link,
+  :root[data-theme] .workspace-header__ai,
+  :root[data-theme] .workspace-header__report,
+  :root[data-theme] .map__offscreen,
+  :root[data-theme] .input,
+  :root[data-theme] .mobile-search-input {
+    min-height: 44px;
+  }
+  :root[data-theme] .button--compact { font-size: 14px; padding-inline: 14px; }
+  :root[data-theme] .filter-chip { padding-inline: 14px; }
+
+  :root[data-theme] .map__hud-btn,
+  :root[data-theme] .dialog__close-btn,
+  :root[data-theme] .map__popup-close,
+  :root[data-theme] .workspace-header__edit,
+  :root[data-theme] .encrypted-id__btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
+  }
+  :root[data-theme] .map__hud-btn { width: 48px; height: 48px; }
+  :root[data-theme] .theme-switch__btn { min-width: 44px; min-height: 40px; }
+
+  /* Pressed state stands in for hover: a finger needs to see the tap land. */
+  :root[data-theme] .button:active:not(:disabled),
+  :root[data-theme] .filter-chip:active,
+  :root[data-theme] .segmented__btn:active,
+  :root[data-theme] .map__hud-btn:active,
+  :root[data-theme] .workspace-header__ai:active,
+  :root[data-theme] .workspace-header__report:active {
+    transform: scale(0.97);
+    transition: transform 80ms ease-out;
+  }
+
+  /* Scroll areas: momentum and no rubber-band of the whole window. */
+  .mobile-main { overscroll-behavior: contain; }
+}
+
+/* Short landscape panels: side rail instead of the bottom dock. */
+@media (min-width: 700px) and (max-width: 1079px) and (max-height: 640px) {
+  :root { --bottom-nav-height: 0px; --rail-w: 88px; }
+
+  .mobile-app-shell { padding-left: var(--rail-w); }
+
+  :root[data-theme] .workspace-nav {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: var(--rail-w);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .workspace-nav__brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 44px;
+  }
+  .workspace-nav__brand strong { display: none; }
+  .workspace-nav__items { display: flex; flex-direction: column; gap: 4px; }
+  .workspace-nav__item { min-height: 62px; }
+
+  :root[data-theme] .mobile-view--map { padding: 12px 14px 14px; }
+  :root[data-theme] .ops-map .mobile-map-container {
+    height: max(240px, calc(100dvh - 160px));
+  }
+  .ops-stat { padding-block: 8px; }
+}
+@media (pointer: coarse) {
+  :root[data-theme] .theme-switch__btn { min-height: 44px; }
+  :root[data-theme] .tag-card__map-btn { min-height: 44px; }
+
+  /* Incident markers: the invisible hit circle grows to a fingertip (44px);
+     the drawn marker keeps its size. */
+  .map__incident-item > circle[role="button"] { r: 22px; }
+
+  /* Small inline actions inside pills: an invisible tap area around them,
+     so the pill keeps its shape. */
+  :root[data-theme] .map__notice-action { position: relative; }
+  :root[data-theme] .map__notice-action::after {
+    content: "";
+    position: absolute;
+    inset: -14px -8px;
+  }
+}
+
+/* =========================================================================
+   Round 14: dark mode as graphite with depth, not flat matte black.
+   The ground is a deep graphite lit faintly from above; cards catch that
+   light as a soft top sheen and a hairline highlight on their top edge, and
+   sit on offset shadows. Header and sidebar are recessed chrome, a step
+   darker than the cards, so content comes forward. Light theme unchanged:
+   its --sheen and --edge-light are neutral.
+   ========================================================================= */
+
+:root[data-theme="dark"] .mobile-main {
+  background:
+    radial-gradient(1100px 520px at 55% -220px, rgba(255, 255, 255, 0.055), transparent 70%),
+    var(--bg);
+}
+
+:root[data-theme="dark"] :is(
+  .panel, .tag, .ops-map, .network-summary, .peer-row,
+  .brief__block, .detail-tag, .empty-state--tag
+) {
+  background-image: var(--sheen);
+  box-shadow: var(--edge-light), var(--shadow-card);
+}
+:root[data-theme="dark"] .dialog {
+  background-image: var(--sheen);
+  box-shadow: var(--edge-light), var(--shadow-lg);
+}
+
+:root[data-theme="dark"] .workspace-header,
+:root[data-theme="dark"] .workspace-nav {
+  background-color: var(--chrome);
+}
+
+/* Primary actions: lit from above rather than a flat white slab. */
+:root[data-theme="dark"] .workspace-header__report,
+:root[data-theme="dark"] .button--primary:not(:disabled) {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #E4E4E1 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="dark"] .workspace-header__report:hover,
+:root[data-theme="dark"] .button--primary:not(:disabled):hover {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #EEEEEB 100%);
+}
+
+/* Secondary controls pick up the same edge light. */
+:root[data-theme="dark"] :is(.workspace-header__ai, .button--secondary, .filter-chip, .tag-card__map-btn) {
+  background-image: var(--sheen);
+  box-shadow: var(--edge-light);
+}
+
+/* The active nav marker is the brightest thing in the chrome. */
+:root[data-theme="dark"] .workspace-nav__indicator {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #E4E4E1 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 16px -8px rgba(0, 0, 0, 0.9);
+}
+
+/* Tooltip: replaces the system title box. Ink slip in light, raised graphite
+   in dark, with the shortcut as a chip. */
+.tooltip {
+  position: fixed;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #18191B;
+  color: #F4F4F1;
+  font: 600 12.5px/1.35 var(--font-sans);
+  letter-spacing: 0;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  animation: tip-in 140ms var(--ease-out) both;
+  overflow-wrap: anywhere;
+}
+.tooltip kbd {
+  flex: none;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+  font: 500 11px/1.2 var(--font-mono);
+}
+:root[data-theme="dark"] .tooltip {
+  background: #2A2C31;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px -10px rgba(0, 0, 0, 0.9);
+}
+@keyframes tip-in {
+  from { opacity: 0; transform: translateY(-3px); }
+}
+.tooltip--above { animation-name: tip-in-above; }
+@keyframes tip-in-above {
+  from { opacity: 0; transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tooltip { animation: none; }
 }

@@ -13,7 +13,7 @@ export function IdPrivacyToggle() {
           : "ixigo-header__shield-pill--visible"
       }`}
       onClick={toggleEncryption}
-      title={
+      data-tip={
         isEncrypted
           ? "Operational ID Privacy Shield is ACTIVE. Incident IDs and Node IDs are encrypted. Click to make all visible."
           : "IDs are currently visible in plain text. Click to encrypt all IDs."
