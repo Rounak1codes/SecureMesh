@@ -1,3 +1,4 @@
+import { EyeIcon, FlagIcon, LockSimpleIcon, MapTrifoldIcon, XIcon } from "@phosphor-icons/react";
 import { useState, useEffect } from "react";
 import { SeverityBadge } from "../../components/SeverityBadge";
 import { SyncStatusBadge } from "../../components/SyncStatusBadge";
@@ -132,38 +133,12 @@ export function IncidentDetailsDialog({
             >
               {showPlainIds ? (
                 <>
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
+                  <EyeIcon size={14} aria-hidden="true" />
                   <span>IDs Visible</span>
                 </>
               ) : (
                 <>
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
+                  <LockSimpleIcon size={14} aria-hidden="true" />
                   <span>Decrypt IDs</span>
                 </>
               )}
@@ -176,10 +151,7 @@ export function IncidentDetailsDialog({
               aria-label="Close dialog"
               title="Close (Esc)"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
+              <XIcon size={15} aria-hidden="true" />
             </button>
           </div>
         </header>
@@ -293,9 +265,7 @@ export function IncidentDetailsDialog({
                       }}
                       title="Locate this incident on the live map"
                     >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-                      </svg>
+                      <MapTrifoldIcon size={15} aria-hidden="true" />
                       <span>Locate on Live Map →</span>
                     </button>
                   </div>
@@ -384,20 +354,7 @@ export function IncidentDetailsDialog({
                     onClick={() => setFlagOpen(true)}
                     title="Mark this report as inaccurate on this node"
                   >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-                      <line x1="4" y1="22" x2="4" y2="15" />
-                    </svg>
+                    <FlagIcon size={14} aria-hidden="true" />
                     <span>Flag as inaccurate</span>
                   </button>
                 </div>

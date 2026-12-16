@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import { Alert } from "../components/Alert";
 import { BottomNav, type NavTab } from "../components/BottomNav";
+import { CountUp } from "../components/CountUp";
+import { GraphIcon, MagnifyingGlassIcon, MapPinIcon, PlusIcon, SparkleIcon, WarningDiamondIcon, WifiHighIcon } from "@phosphor-icons/react";
 import { Panel } from "../components/Panel";
 import { EncryptedId } from "../components/EncryptedId";
 import { NodeHeader } from "../features/dashboard/NodeHeader";
@@ -83,7 +86,20 @@ export function DashboardPage() {
   }, []);
 
   // Active view tab for mobile / tablet layout
-  const [activeTab, setActiveTab] = useState<NavTab>("map");
+  const [activeTab, setActiveTabNow] = useState<NavTab>("map");
+  // Tab changes run as a view transition where the webview supports it, so
+  // the outgoing tab dissolves while the new one rises in (see polish.css).
+  const setActiveTab = useCallback((tab: NavTab) => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("startViewTransition" in document)) {
+      setActiveTabNow(tab);
+      return;
+    }
+    const root = document.documentElement;
+    root.classList.add("tab-transition");
+    const transition = document.startViewTransition(() => flushSync(() => setActiveTabNow(tab)));
+    transition.finished.finally(() => root.classList.remove("tab-transition"));
+  }, []);
 
   // Filter state for incidents feed
   const [severityFilter, setSeverityFilter] = useState<Severity | "ALL">("ALL");
@@ -266,43 +282,28 @@ export function DashboardPage() {
           <div className="map-tactical-strip">
             <div className="map-stat-chip">
               <span className="map-stat-chip__icon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                  <line x1="12" y1="9" x2="12" y2="13" />
-                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                </svg>
+                <WarningDiamondIcon size={18} weight="duotone" aria-hidden="true" />
               </span>
               <div className="map-stat-chip__content">
-                <span className="map-stat-chip__val">{incidents.length}</span>
+                <CountUp className="map-stat-chip__val" value={incidents.length} />
                 <span className="map-stat-chip__lbl">Incidents</span>
               </div>
             </div>
             <div className="map-stat-chip">
               <span className="map-stat-chip__icon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="18" cy="5" r="3" />
-                  <circle cx="6" cy="12" r="3" />
-                  <circle cx="18" cy="19" r="3" />
-                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-                </svg>
+                <GraphIcon size={18} weight="duotone" aria-hidden="true" />
               </span>
               <div className="map-stat-chip__content">
-                <span className="map-stat-chip__val">{peers.length}</span>
+                <CountUp className="map-stat-chip__val" value={peers.length} />
                 <span className="map-stat-chip__lbl">Mesh Nodes</span>
               </div>
             </div>
             <div className="map-stat-chip">
               <span className="map-stat-chip__icon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-                  <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-                  <line x1="12" y1="20" x2="12.01" y2="20" />
-                </svg>
+                <WifiHighIcon size={18} weight="duotone" aria-hidden="true" />
               </span>
               <div className="map-stat-chip__content">
-                <span className="map-stat-chip__val">{network?.connectedPeers ?? 0}</span>
+                <CountUp className="map-stat-chip__val" value={network?.connectedPeers ?? 0} />
                 <span className="map-stat-chip__lbl">Connected</span>
               </div>
             </div>
@@ -337,10 +338,7 @@ export function DashboardPage() {
                 <span className="map-selected-card__geo">
                   {selected.latitude != null && selected.longitude != null ? (
                     <>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-1px", marginRight: "4px" }}>
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
+                      <MapPinIcon size={13} weight="duotone" aria-hidden="true" />
                       {selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}
                     </>
                   ) : (
@@ -419,19 +417,7 @@ export function DashboardPage() {
               {/* Search input */}
               <div className="mobile-search-bar">
                 <div className="mobile-search-wrapper">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    className="mobile-search-icon"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  </svg>
+                  <MagnifyingGlassIcon size={16} className="mobile-search-icon" aria-hidden="true" />
                   <input
                     type="search"
                     className="input mobile-search-input"
@@ -528,20 +514,7 @@ export function DashboardPage() {
                   title="Ask SecureMesh AI (Ctrl+K)"
                   style={{ gap: "6px" }}
                 >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
+                  <SparkleIcon size={15} weight="fill" aria-hidden="true" />
                   <span>Query AI (Ctrl+K)</span>
                 </button>
               </div>
@@ -606,20 +579,7 @@ export function DashboardPage() {
             aria-label="Report new incident"
             title="Create Incident (1-tap)"
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            <PlusIcon size={20} weight="bold" aria-hidden="true" />
             <span className="tactical-fab__label">Report</span>
           </button>
         )}

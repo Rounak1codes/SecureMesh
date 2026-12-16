@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
-import { MessageCircle } from "lucide-react";
+import { ChatCircleDotsIcon, CheckIcon, CircleNotchIcon, CopyIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { askSecureMesh, CoreError } from "../../lib/ipc";
+import { QwenIcon } from "../../components/QwenIcon";
 import type {
   GroundedAnswer,
   IntelligenceStatus,
@@ -131,7 +132,7 @@ export function AskAiDrawer({
         <div className="ai-drawer__header">
           <div className="ai-drawer__brand">
             <div className="ai-drawer__icon" aria-hidden="true">
-              <MessageCircle size={18} strokeWidth={2} />
+              <ChatCircleDotsIcon size={20} weight="duotone" aria-hidden="true" />
             </div>
             <div>
               <h2 className="ai-drawer__title">SecureMesh AI</h2>
@@ -241,18 +242,13 @@ export function AskAiDrawer({
                 >
                   {asking ? (
                     <>
-                      <svg className="map__hud-spinner" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                      </svg>
+                      <CircleNotchIcon size={14} className="map__hud-spinner" aria-hidden="true" />
                       <span>Thinking…</span>
                     </>
                   ) : (
                     <>
                       <span>Query</span>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <line x1="22" y1="2" x2="11" y2="13" />
-                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                      </svg>
+                      <PaperPlaneTiltIcon size={14} weight="fill" aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -317,17 +313,12 @@ export function AskAiDrawer({
                 >
                   {copied ? (
                     <>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
+                      <CheckIcon size={13} weight="bold" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                      </svg>
+                      <CopyIcon size={13} aria-hidden="true" />
                       <span>Copy</span>
                     </>
                   )}

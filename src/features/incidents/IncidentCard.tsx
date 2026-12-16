@@ -1,3 +1,4 @@
+import { MapPinIcon, MapTrifoldIcon } from "@phosphor-icons/react";
 import { useEffect, useRef } from "react";
 import { IndexStateBadge } from "../../components/IndexStateBadge";
 import { SeverityBadge } from "../../components/SeverityBadge";
@@ -97,19 +98,7 @@ export function IncidentCard({
       {/* Transit / Coordinate Route Strip */}
       <div className="ixigo-transit-card__waypoint-strip">
         <div className="ixigo-transit-card__pin-icon" aria-hidden="true">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
+          <MapPinIcon size={15} weight="duotone" aria-hidden="true" />
         </div>
 
         {hasCoords ? (
@@ -155,19 +144,7 @@ export function IncidentCard({
               onLocateOnMap(incident);
             }}
           >
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-            </svg>
+            <MapTrifoldIcon size={14} aria-hidden="true" />
             <span>Live Map</span>
           </button>
         )}

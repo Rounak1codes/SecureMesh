@@ -1,11 +1,51 @@
-import { useTheme } from "../lib/theme";
+import type { MouseEvent } from "react";
+import { flushSync } from "react-dom";
+import { MoonStarsIcon, SunIcon } from "@phosphor-icons/react";
+import { useTheme, type ThemePreference } from "../lib/theme";
 
 /**
- * Minimal two-state Light / Dark theme switch.
- * Sleek icon capsule with tactile Sun and Moon glyphs.
+ * Two-state Light / Dark theme switch.
+ *
+ * Where the webview supports view transitions, the new theme spreads out as a
+ * circle from the button that was pressed; otherwise it switches instantly.
  */
 export function ThemeSwitch() {
   const { preference, setPreference } = useTheme();
+
+  const choose = (next: ThemePreference, event: MouseEvent<HTMLButtonElement>) => {
+    if (next === preference) return;
+    const root = document.documentElement;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("startViewTransition" in document)) {
+      setPreference(next);
+      return;
+    }
+
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    // One snapshot of the whole page, so the reveal covers header and dock too.
+    root.classList.add("theme-transition");
+    const transition = document.startViewTransition(() => {
+      root.setAttribute("data-theme", next);
+      flushSync(() => setPreference(next));
+    });
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      })
+      .catch(() => {});
+    transition.finished.finally(() => root.classList.remove("theme-transition"));
+  };
 
   return (
     <div className="theme-switch theme-switch--minimal" role="group" aria-label="Theme mode">
@@ -15,29 +55,9 @@ export function ThemeSwitch() {
         aria-pressed={preference === "light"}
         aria-label="Light mode"
         title="Switch to Light mode"
-        onClick={() => setPreference("light")}
+        onClick={(event) => choose("light", event)}
       >
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="5" />
-          <line x1="12" y1="1" x2="12" y2="3" />
-          <line x1="12" y1="21" x2="12" y2="23" />
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-          <line x1="1" y1="12" x2="3" y2="12" />
-          <line x1="21" y1="12" x2="23" y2="12" />
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-        </svg>
+        <SunIcon size={15} weight={preference === "light" ? "fill" : "regular"} aria-hidden="true" />
       </button>
 
       <button
@@ -46,21 +66,9 @@ export function ThemeSwitch() {
         aria-pressed={preference === "dark"}
         aria-label="Dark mode"
         title="Switch to Dark mode"
-        onClick={() => setPreference("dark")}
+        onClick={(event) => choose("dark", event)}
       >
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
+        <MoonStarsIcon size={15} weight={preference === "dark" ? "fill" : "regular"} aria-hidden="true" />
       </button>
     </div>
   );

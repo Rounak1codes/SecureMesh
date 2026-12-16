@@ -1,3 +1,4 @@
+import { ArrowRightIcon, ArrowsInIcon, ArrowsOutIcon, BroadcastIcon, CircleNotchIcon, FrameCornersIcon, GpsFixIcon, MapPinIcon, MinusIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 import {
   useCallback,
   useEffect,
@@ -827,10 +828,7 @@ export function TacticalMap({
             title="Zoom in (+)"
             onClick={() => setZoom((value) => clampZoom(value + 1))}
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            <PlusIcon size={17} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -839,9 +837,7 @@ export function TacticalMap({
             title="Zoom out (−)"
             onClick={() => setZoom((value) => clampZoom(value - 1))}
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            <MinusIcon size={17} aria-hidden="true" />
           </button>
           <div className="map__hud-divider" />
           <button
@@ -853,18 +849,9 @@ export function TacticalMap({
             disabled={locating}
           >
             {locating ? (
-              <svg className="map__hud-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-              </svg>
+              <CircleNotchIcon size={17} className="map__hud-spinner" aria-hidden="true" />
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="7" />
-                <line x1="12" y1="2" x2="12" y2="5" />
-                <line x1="12" y1="19" x2="12" y2="22" />
-                <line x1="2" y1="12" x2="5" y2="12" />
-                <line x1="19" y1="12" x2="22" y2="12" />
-                <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-              </svg>
+              <GpsFixIcon size={19} aria-hidden="true" />
             )}
           </button>
           <button
@@ -875,9 +862,7 @@ export function TacticalMap({
             onClick={() => fitAll()}
             disabled={markers.length === 0 && !here}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-            </svg>
+            <FrameCornersIcon size={18} aria-hidden="true" />
           </button>
           <div className="map__hud-divider" />
           <button
@@ -888,19 +873,9 @@ export function TacticalMap({
             onClick={() => setIsFullscreen((prev) => !prev)}
           >
             {isFullscreen ? (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polyline points="4 14 10 14 10 20" />
-                <polyline points="20 10 14 10 14 4" />
-                <line x1="14" y1="10" x2="21" y2="3" />
-                <line x1="3" y1="21" x2="10" y2="14" />
-              </svg>
+              <ArrowsInIcon size={17} aria-hidden="true" />
             ) : (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polyline points="15 3 21 3 21 9" />
-                <polyline points="9 21 3 21 3 15" />
-                <line x1="21" y1="3" x2="14" y2="10" />
-                <line x1="3" y1="21" x2="10" y2="14" />
-              </svg>
+              <ArrowsOutIcon size={17} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -913,10 +888,7 @@ export function TacticalMap({
             onClick={() => setIsFullscreen(false)}
             title="Exit Fullscreen (Esc)"
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            <ArrowsInIcon size={15} aria-hidden="true" />
             <span>Exit Fullscreen</span>
             <kbd className="mono">Esc</kbd>
           </button>
@@ -953,13 +925,7 @@ export function TacticalMap({
         {!here && (
           <div className="map__notice-pill">
             <span className="map__notice-icon">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
-                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
-                <circle cx="12" cy="12" r="2" fill="currentColor" />
-                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
-                <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1" />
-              </svg>
+              <BroadcastIcon size={14} weight="duotone" aria-hidden="true" />
             </span>
             <span className="map__notice-text">
               {locationError ?? "Offline grid · GPS standby"}
@@ -978,10 +944,7 @@ export function TacticalMap({
         {here && (
           <div className="map__notice-pill map__notice-pill--active">
             <span className="map__notice-icon">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
+              <MapPinIcon size={14} weight="duotone" aria-hidden="true" />
             </span>
             <span className="map__notice-text">
               Fix: {here.latitude.toFixed(4)}, {here.longitude.toFixed(4)}
@@ -1030,10 +993,7 @@ export function TacticalMap({
                 title="Close information (Esc)"
                 onClick={() => onSelect(null)}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                <XIcon size={15} aria-hidden="true" />
               </button>
             </div>
 
@@ -1089,10 +1049,7 @@ export function TacticalMap({
                 title="Redirect to Incidents tab and highlight this record"
               >
                 <span>View in Incidents</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+                <ArrowRightIcon size={14} weight="bold" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -1118,10 +1075,7 @@ export function TacticalMap({
                 title="Close information (Esc)"
                 onClick={() => setSelectedPeer(null)}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                <XIcon size={15} aria-hidden="true" />
               </button>
             </div>
 
