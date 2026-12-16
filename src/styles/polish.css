@@ -1,0 +1,1135 @@
+/*
+ * Apple system look: surface finish and motion over app.css.
+ *
+ * Selectors that must beat app.css's `:root:not([data-theme="light"]) .x`
+ * dark overrides are written `:root[data-theme] .x`: same specificity, later
+ * in source order. theme.tsx always sets data-theme.
+ *
+ * Motion rules:
+ *  - entrances use fill-mode `backwards`, so a finished animation never pins
+ *    transform/opacity and hover/press transforms keep working;
+ *  - presses spring a little, everything else eases out (expo);
+ *  - all of it stops under prefers-reduced-motion (end of file).
+ */
+
+/* =========================================================================
+   Ground: a soft overhead light and a faint grain, behind everything.
+   ========================================================================= */
+
+html {
+  accent-color: var(--brand);
+  caret-color: var(--text-primary);
+}
+
+/* Flat system ground: no glow, grain or light fields. */
+body {
+  background: var(--bg);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: var(--tracking-normal);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+select option {
+  background: var(--surface-solid);
+  color: var(--text-primary);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--text-primary) 22%, transparent);
+  color: var(--text-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--focus-ring-alpha);
+}
+
+/* =========================================================================
+   Type: Inter (SF stand-in), two weights, tight tracking on titles.
+   ========================================================================= */
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.mobile-section-title,
+.dialog__title,
+.ai-drawer__title,
+.ixigo-header__node-id {
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+
+.mobile-section-title {
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.panel__title,
+.map-recent-strip__title,
+.intel-doc-title,
+.peer-row__name {
+  font-stretch: var(--stretch-title);
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+}
+
+/* Small uppercase labels: lightly tracked, quiet (iOS section-header style). */
+.key-value__key,
+.ixigo-live-label,
+.ai-drawer__prompts-title,
+.intel-metric-box__lbl,
+.badge,
+.filter-chip,
+.map__offscreen-action,
+.ixigo-header__badge {
+  font-stretch: var(--stretch-caps);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+}
+
+.key-value__key,
+.ai-drawer__prompts-title,
+.intel-metric-box__lbl {
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+}
+
+.mobile-section-subtitle,
+.panel__subtitle,
+.map-recent-strip__subtitle {
+  color: var(--text-muted);
+}
+
+/* One icon stroke everywhere. Phosphor's regular weight is ~1.5px at 24px, so
+   lucide and the hand-drawn map glyphs are brought to match it. */
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+.map__hud-btn svg,
+.map__fullscreen-exit svg,
+.map__popup-close svg {
+  stroke-width: 1.6;
+}
+
+/* =========================================================================
+   Header: an Apple navigation bar.
+   ========================================================================= */
+
+/* Bar material: translucent, blurred, one hairline separator. */
+:root[data-theme] .ixigo-header {
+  background: var(--bar-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 0.5px solid var(--separator);
+  box-shadow: none;
+}
+
+/* App-icon tile: a rounded square in the accent with a white glyph. */
+:root[data-theme] .ixigo-header__badge {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  gap: 0;
+  flex: none;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 82%, white) 0%, var(--brand) 100%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.25);
+  color: #FFFFFF;
+}
+
+.ixigo-header__name-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+:root[data-theme] .ixigo-header__node-id {
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: normal;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+  color: var(--text-primary);
+}
+
+.ixigo-header__edit {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.ixigo-header__edit:hover {
+  color: var(--brand);
+  background: var(--fill-2);
+}
+
+.ixigo-header__edit:active {
+  opacity: 0.6;
+}
+
+:root[data-theme] .ixigo-header__substatus {
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.004em;
+  color: var(--text-secondary);
+}
+
+:root[data-theme] .ixigo-live-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.004em;
+  text-transform: none;
+}
+
+:root[data-theme] .ixigo-substatus-sep {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.ixigo-live-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.ixigo-live-dot:not(.ixigo-live-dot--active) {
+  background: var(--state-inactive);
+}
+
+.ixigo-live-dot:not(.ixigo-live-dot--active) + .ixigo-live-label {
+  color: var(--text-secondary);
+}
+
+.ixigo-live-dot--active {
+  box-shadow: none;
+}
+
+.ixigo-live-dot--active::after {
+  inset: -4px;
+  border-width: 1.5px;
+  animation: sm-ping 2.2s var(--ease-out) infinite;
+}
+
+/* Ask AI: a tinted capsule (accent text on an accent wash), Apple's
+   secondary-button style. Press dims instead of bouncing. */
+:root[data-theme] .ixigo-header__ai-pill {
+  height: 30px;
+  padding: 0 13px 0 11px;
+  gap: 6px;
+  background: var(--brand-soft);
+  border: none;
+  box-shadow: none;
+  color: var(--brand);
+  transition: background-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+
+:root[data-theme] .ixigo-header__ai-pill:hover {
+  background: color-mix(in srgb, var(--brand) 24%, transparent);
+  color: var(--brand);
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-theme] .ixigo-header__ai-pill:active {
+  opacity: 0.6;
+  transform: none;
+}
+
+:root[data-theme] .ixigo-header__ai-text,
+:root[data-theme] .ixigo-header__ai-pill:hover .ixigo-header__ai-text {
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ixigo-header__ai-sparkle {
+  color: var(--brand);
+}
+
+/* Theme switch: an Apple segmented control, grey track, raised thumb. */
+:root[data-theme] .ixigo-header .theme-switch {
+  position: relative;
+  padding: 2px;
+  gap: 0;
+  background: var(--fill);
+  border: none;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+:root[data-theme] .theme-switch__btn {
+  width: 32px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) ease, background-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+:root[data-theme] .theme-switch__btn:hover {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+:root[data-theme] .theme-switch__btn--active {
+  background: var(--segment-thumb) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+.theme-switch__btn:active {
+  opacity: 0.7;
+}
+
+/* =========================================================================
+   Surfaces: lit top edge, deep shadow, pointer spotlight.
+   ========================================================================= */
+
+:root[data-theme] .panel,
+:root[data-theme] .map-stat-chip,
+:root[data-theme] .map-recent-strip,
+:root[data-theme] .intel-card,
+:root[data-theme] .ixigo-transit-card,
+:root[data-theme] .map-selected-card {
+  --sl-bg: var(--surface);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(180deg, var(--edge-top), var(--edge-bottom)) border-box;
+  border: 1px solid transparent;
+  box-shadow: var(--highlight), var(--shadow-card);
+}
+
+:root[data-theme] .panel__header {
+  background: transparent;
+  border-bottom-color: var(--border-subtle);
+}
+
+:root[data-theme] .map-recent-item,
+:root[data-theme] .peer-row,
+:root[data-theme] .intel-metric-box,
+:root[data-theme] .intel-doc-item {
+  --sl-bg: var(--surface-raised);
+  background: var(--surface-raised);
+  border-color: var(--border-subtle);
+}
+
+/* Spotlight (lib/spotlight.ts sets data-lit, --mx, --my). The light falls on
+   the surface and catches the border nearest the pointer. */
+:root[data-theme] [data-lit][data-lit] {
+  background:
+    radial-gradient(320px circle at var(--mx) var(--my), var(--spot), transparent 70%) padding-box,
+    linear-gradient(var(--sl-bg, var(--surface)), var(--sl-bg, var(--surface))) padding-box,
+    radial-gradient(180px circle at var(--mx) var(--my), var(--spot-edge), transparent 100%) border-box,
+    linear-gradient(180deg, var(--edge-top), var(--edge-bottom)) border-box;
+  border-color: transparent;
+}
+
+/* app.css paints dark card hovers solid at higher specificity; keep the lit edge. */
+:root[data-theme] .ixigo-transit-card:hover:not([data-lit]) {
+  background:
+    linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
+    linear-gradient(180deg, var(--edge-top), var(--edge-bottom)) border-box;
+}
+
+/* Cards that open something lift on hover and settle on press. */
+.ixigo-transit-card,
+.map-recent-item,
+.map-stat-chip,
+.peer-row,
+.intel-doc-item,
+.intel-metric-box {
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+:root[data-theme] .ixigo-transit-card:hover,
+:root[data-theme] .map-stat-chip:hover {
+  box-shadow: var(--highlight), var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+:root[data-theme] .map-recent-item:hover {
+  transform: translateX(3px);
+}
+
+:root[data-theme] .ixigo-transit-card:active,
+:root[data-theme] .map-recent-item:active,
+:root[data-theme] .map-stat-chip:active {
+  transform: scale(0.985);
+  transition-duration: var(--dur-fast);
+}
+
+/* =========================================================================
+   Stat tiles
+   ========================================================================= */
+
+.map-stat-chip__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-spring);
+}
+
+.map-stat-chip:hover .map-stat-chip__icon {
+  color: var(--on-brand);
+  background: var(--brand-grad);
+  border-color: transparent;
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.map-stat-chip__val {
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.05;
+}
+
+.map-stat-chip__lbl {
+  color: var(--text-muted);
+}
+
+/* =========================================================================
+   Badges and chips
+   ========================================================================= */
+
+.badge {
+  font-size: 9.5px;
+  border-radius: var(--radius-pill);
+}
+
+.badge--low { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sev-low) 28%, transparent); }
+.badge--medium { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sev-medium) 28%, transparent); }
+.badge--high { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sev-high) 30%, transparent); }
+.badge--critical {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sev-critical) 40%, transparent);
+  animation: sm-critical 2.4s var(--ease-in-out) infinite;
+}
+
+.filter-chip {
+  font-size: 10.5px;
+  font-stretch: 100%;
+  letter-spacing: var(--tracking-wide);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+.filter-chip:active {
+  transform: scale(0.95);
+}
+
+:root[data-theme] .filter-chip--active {
+  background: var(--brand-grad);
+  box-shadow: var(--shadow-chip-active);
+}
+
+.filter-chip--active .filter-chip__count {
+  background: color-mix(in srgb, var(--on-brand) 14%, transparent);
+  color: var(--on-brand);
+}
+
+/* =========================================================================
+   Buttons: ink pills (primary), hairline ghosts (secondary).
+   ========================================================================= */
+
+.button {
+  font-weight: 600;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.96);
+  transition-duration: var(--dur-fast);
+}
+
+:root[data-theme] .button--primary {
+  background: var(--brand-grad);
+  color: var(--on-brand);
+  box-shadow: var(--highlight), var(--shadow-accent);
+}
+
+:root[data-theme] .button--primary:hover:not(:disabled) {
+  background: var(--brand-grad-hover);
+  box-shadow: var(--highlight), var(--shadow-brand);
+  transform: translateY(-1px);
+}
+
+:root[data-theme] .button--secondary {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  color: var(--text-primary);
+}
+
+:root[data-theme] .button--secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+a:not(.button):hover,
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Report: the one solid ink object floating over the work. */
+:root[data-theme] .tactical-fab {
+  height: 52px;
+  padding: 0 22px 0 18px;
+  gap: 8px;
+  background: var(--brand-grad);
+  color: var(--on-brand);
+  border: none;
+  box-shadow: var(--shadow-brand), 0 0 0 1px var(--brand-line);
+  font-stretch: var(--stretch-title);
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  animation: sm-fab-in 620ms var(--ease-spring) 160ms backwards;
+  transition:
+    transform var(--dur) var(--ease-spring),
+    box-shadow var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+:root[data-theme] .tactical-fab:hover {
+  background: var(--brand-grad-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-brand), 0 0 0 4px var(--brand-soft);
+}
+
+:root[data-theme] .tactical-fab:active {
+  transform: scale(0.95);
+}
+
+.tactical-fab svg {
+  transition: transform 420ms var(--ease-spring);
+}
+
+.tactical-fab:hover svg {
+  transform: rotate(90deg);
+}
+
+/* =========================================================================
+   Bottom navigation: floating glass dock with a sliding ink capsule.
+   ========================================================================= */
+
+:root[data-theme] .district-bottom-dock__bar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--highlight), var(--shadow-dock);
+  padding: 5px 6px;
+}
+
+:root[data-theme] .district-bottom-dock__indicator {
+  top: 5px;
+  bottom: 5px;
+  background: var(--brand-soft);
+  box-shadow: none;
+  transition: transform 420ms var(--ease-out);
+}
+
+.district-bottom-dock__tab {
+  color: var(--text-muted);
+  transition: color var(--dur) var(--ease-out), transform var(--dur) var(--ease-spring);
+}
+
+:root[data-theme] .district-bottom-dock__tab--active,
+:root[data-theme] .district-bottom-dock__tab--active .district-icon,
+:root[data-theme] .district-bottom-dock__tab--active .district-bottom-dock__label {
+  color: var(--text-primary);
+}
+
+.district-bottom-dock__tab--active .district-bottom-dock__icon-box {
+  animation: sm-tab-pop 460ms var(--ease-spring);
+}
+
+.district-bottom-dock__label {
+  font-weight: 500;
+  font-stretch: var(--stretch-title);
+  letter-spacing: 0;
+}
+
+.district-bottom-dock__badge {
+  font-family: var(--font-sans);
+  animation: sm-badge-in 380ms var(--ease-spring) backwards;
+}
+
+/* =========================================================================
+   Dialogs and the AI drawer
+   ========================================================================= */
+
+:root[data-theme] .dialog-backdrop,
+:root[data-theme] .ai-drawer-backdrop {
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+.dialog-backdrop {
+  animation: sm-fade 240ms var(--ease-out) backwards;
+}
+
+.dialog {
+  animation: sm-pop 360ms var(--ease-out) backwards;
+}
+
+:root[data-theme] .dialog {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(180deg, var(--edge-top), var(--edge-bottom)) border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--highlight), var(--shadow-lg);
+}
+
+.dialog__close-btn {
+  transition: background-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-spring);
+}
+
+.dialog__close-btn:hover {
+  transform: rotate(90deg);
+}
+
+.ai-drawer {
+  animation: sm-drawer-in 440ms var(--ease-out) backwards;
+}
+
+:root[data-theme] .ai-drawer__icon {
+  background: var(--brand-grad);
+  color: var(--on-brand);
+}
+
+.ai-drawer__chip {
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+.ai-drawer__chip:hover {
+  transform: translateX(3px);
+}
+
+.ai-drawer__chips > * {
+  animation: sm-rise 420ms var(--ease-out) backwards;
+}
+
+.ai-drawer__chips > :nth-child(2) { animation-delay: 50ms; }
+.ai-drawer__chips > :nth-child(3) { animation-delay: 100ms; }
+.ai-drawer__chips > :nth-child(4) { animation-delay: 150ms; }
+.ai-drawer__chips > :nth-child(n + 5) { animation-delay: 200ms; }
+
+/* The drawer's input box lights as a whole; no second ring inside it. */
+.ai-drawer__textarea:focus-visible {
+  border-color: transparent !important;
+  box-shadow: none;
+}
+
+/* =========================================================================
+   Forms
+   ========================================================================= */
+
+input,
+select,
+textarea {
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+
+input:hover:not(:focus),
+select:hover:not(:focus),
+textarea:hover:not(:focus) {
+  border-color: var(--border-strong);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--text-primary) !important;
+  box-shadow: 0 0 0 4px var(--focus-ring-alpha);
+}
+
+/* =========================================================================
+   Map overlays
+   ========================================================================= */
+
+:root[data-theme] .map__hud-btn {
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), transform var(--dur) var(--ease-spring);
+}
+
+:root[data-theme] .map__hud-btn:active {
+  transform: scale(0.9);
+}
+
+/* Sits above the scale bar / legend row instead of colliding with it. */
+.map__offscreen {
+  bottom: 56px;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: var(--glass-bg);
+  animation: sm-offscreen-in 420ms var(--ease-spring) backwards;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+/* =========================================================================
+   Loading
+   ========================================================================= */
+
+.skeleton {
+  border-color: transparent;
+  background: linear-gradient(100deg, var(--skeleton-base) 30%, var(--skeleton-shine) 50%, var(--skeleton-base) 70%);
+  background-size: 300% 100%;
+  animation: sm-shimmer 1.6s linear infinite;
+}
+
+/* =========================================================================
+   Entrances. Tab views remount on each visit, so their content rises in,
+   staggered. The map view stays mounted; its strip replays on re-activation.
+   ========================================================================= */
+
+.mobile-view--scrollable > *,
+.mobile-view--active .map-tactical-strip > *,
+.mobile-view--active .map-recent-strip,
+.mobile-view--active .map-selected-card,
+.incident-card-list > *,
+.map-recent-strip__list > * {
+  animation: sm-rise var(--dur-slow) var(--ease-out) backwards;
+}
+
+.mobile-view--scrollable > :nth-child(2),
+.map-tactical-strip > :nth-child(2),
+.incident-card-list > :nth-child(2),
+.map-recent-strip__list > :nth-child(2) { animation-delay: calc(1 * var(--stagger)); }
+
+.mobile-view--scrollable > :nth-child(3),
+.map-tactical-strip > :nth-child(3),
+.incident-card-list > :nth-child(3),
+.map-recent-strip__list > :nth-child(3) { animation-delay: calc(2 * var(--stagger)); }
+
+.mobile-view--scrollable > :nth-child(4),
+.incident-card-list > :nth-child(4),
+.map-recent-strip__list > :nth-child(4) { animation-delay: calc(3 * var(--stagger)); }
+
+.mobile-view--scrollable > :nth-child(5),
+.incident-card-list > :nth-child(5),
+.map-recent-strip__list > :nth-child(5) { animation-delay: calc(4 * var(--stagger)); }
+
+.mobile-view--scrollable > :nth-child(6),
+.incident-card-list > :nth-child(6) { animation-delay: calc(5 * var(--stagger)); }
+
+.mobile-view--scrollable > :nth-child(n + 7),
+.incident-card-list > :nth-child(n + 7) { animation-delay: calc(6 * var(--stagger)); }
+
+.mobile-view--active .map-recent-strip { animation-delay: calc(3 * var(--stagger)); }
+
+/* =========================================================================
+   View transitions.
+   Names are set only while a transition runs (.tab-transition), so the
+   fullscreen map and dialogs are never trapped in a transition layer.
+   Tab change: header and dock hold still; the outgoing tab dissolves into a
+   blur while the incoming one rises (its children stagger in on their own).
+   Theme change (.theme-transition): one whole-page snapshot, revealed as a
+   circle from the switch by ThemeSwitch.tsx, so nothing else may animate.
+   ========================================================================= */
+
+.tab-transition .ixigo-header { view-transition-name: sm-header; }
+.tab-transition .district-bottom-dock { view-transition-name: sm-dock; }
+.tab-transition .mobile-main { view-transition-name: sm-main; }
+
+::view-transition-group(sm-header),
+::view-transition-group(sm-dock) {
+  animation: none;
+}
+
+::view-transition-old(sm-main) {
+  animation: sm-vt-out 200ms var(--ease-out) both;
+}
+
+::view-transition-new(sm-main) {
+  animation: sm-vt-in 380ms var(--ease-out) both;
+}
+
+::view-transition-group(sm-main) {
+  animation-duration: 380ms;
+}
+
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* =========================================================================
+   Keyframes
+   ========================================================================= */
+
+@keyframes sm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes sm-fade {
+  from { opacity: 0; }
+}
+
+@keyframes sm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.965);
+    filter: blur(8px);
+  }
+}
+
+@keyframes sm-drawer-in {
+  from {
+    transform: translateX(56px);
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+
+@keyframes sm-vt-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.985);
+  }
+}
+
+@keyframes sm-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes sm-fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+    filter: blur(6px);
+  }
+}
+
+@keyframes sm-offscreen-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.94);
+  }
+}
+
+@keyframes sm-tab-pop {
+  0% { transform: scale(0.82); }
+  55% { transform: translateY(-2px) scale(1.1); }
+  100% { transform: translateY(-1px) scale(1); }
+}
+
+@keyframes sm-badge-in {
+  from { transform: scale(0.4); opacity: 0; }
+}
+
+@keyframes sm-ping {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  80%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes sm-critical {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sev-critical) 40%, transparent), 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sev-critical) 60%, transparent), 0 0 0 4px color-mix(in srgb, var(--sev-critical) 14%, transparent);
+  }
+}
+
+@keyframes sm-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* =========================================================================
+   Reduced motion
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Active nav glyph takes the action colour. */
+:root[data-theme] .district-bottom-dock__tab--active .district-icon {
+  color: var(--brand);
+}
+
+/* =========================================================================
+   Command center (wide windows, >= 1200px).
+   The bottom dock becomes a left rail with the mesh mark on top and Report at
+   the foot; the map becomes the hero with stat tiles floating over it and the
+   incident panel beside it; panel tabs flow into two columns.
+   ========================================================================= */
+
+@media (min-width: 1200px) {
+  .mobile-app-shell {
+    padding-left: 116px;
+  }
+
+  .ixigo-header__inner {
+    max-width: none;
+    padding: 0 28px 0 12px;
+  }
+
+  /* The rail carries the mark, so the header drops its badge. */
+  .ixigo-header__badge {
+    display: none !important;
+  }
+
+  /* --- Rail ------------------------------------------------------------- */
+
+  .district-bottom-dock,
+  .ixigo-bottom-dock {
+    top: 16px;
+    bottom: 16px;
+    left: 16px;
+    right: auto;
+    width: 84px;
+    padding: 0;
+    justify-content: stretch;
+    align-items: stretch;
+  }
+
+  :root[data-theme] .district-bottom-dock__bar {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    padding: 76px 8px 96px;
+    border-radius: 26px;
+  }
+
+  /* Mesh mark at the top of the rail, filled with the action gradient. */
+  .district-bottom-dock__bar::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    border-radius: 13px;
+    background: var(--brand-grad);
+    box-shadow: var(--shadow-brand);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='black'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  .district-bottom-dock__bar::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    background: var(--on-brand);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 6.5 6.5 16.5h11z'/%3E%3Ccircle cx='12' cy='6.5' r='2' fill='black'/%3E%3Ccircle cx='6.5' cy='16.5' r='2' fill='black'/%3E%3Ccircle cx='17.5' cy='16.5' r='2' fill='black'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  }
+
+  :root[data-theme] .district-bottom-dock__indicator {
+    top: 76px;
+    bottom: auto;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    height: 60px;
+    border-radius: 12px;
+    transform: translateY(calc(var(--active-index, 0) * 64px));
+  }
+
+  .district-bottom-dock__tab,
+  .ixigo-bottom-dock__tab {
+    flex: none;
+    width: 100%;
+    height: 60px;
+    min-height: 60px;
+    padding: 0;
+    gap: 5px;
+    border-radius: 18px;
+  }
+
+  .district-bottom-dock__label,
+  .ixigo-bottom-dock__label {
+    font-size: 10.5px;
+  }
+
+  /* Report lives at the foot of the rail. */
+  :root[data-theme] .tactical-fab {
+    left: 24px;
+    right: auto;
+    bottom: 32px;
+    z-index: 46;
+    width: 68px;
+    height: 68px;
+    padding: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 20px;
+    font-size: 10.5px;
+  }
+
+  .tactical-fab svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* --- Map: hero + side panel ------------------------------------------- */
+
+  .mobile-view--map {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 26vw, 420px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 20px;
+    padding: 20px 28px 24px 12px;
+    overflow: hidden;
+  }
+
+  .mobile-view--map > .mobile-map-container {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    height: auto;
+    min-height: 0;
+    border-radius: 24px;
+  }
+
+  /* Stat tiles float over the bottom of the map as glass. */
+  .mobile-view--map > .map-tactical-strip {
+    grid-column: 1;
+    grid-row: 2;
+    z-index: 4;
+    align-self: end;
+    justify-self: start;
+    width: min(560px, calc(100% - 32px));
+    margin: 0 0 64px 16px;
+  }
+
+  :root[data-theme] .mobile-view--map .map-stat-chip {
+    background:
+      linear-gradient(var(--glass-bg), var(--glass-bg)) padding-box,
+      linear-gradient(180deg, var(--edge-top), var(--edge-bottom)) border-box;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .mobile-view--map > .map-selected-card,
+  .mobile-view--map > .map-recent-strip {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    max-height: 100%;
+    overflow-y: auto;
+    margin: 0;
+  }
+
+  /* Off-screen notice moves to the top edge, clear of the floating tiles. */
+  .map__offscreen {
+    top: 16px;
+    bottom: auto;
+  }
+
+  /* --- Panel tabs ------------------------------------------------------- */
+
+  .mobile-view--scrollable {
+    padding: 24px 28px 32px 12px;
+  }
+
+  .mobile-view--scrollable > * {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .mobile-panel-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    align-items: start;
+    gap: 20px;
+    max-width: 1440px;
+  }
+
+  .incident-card-list {
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    max-width: 1440px;
+    gap: 16px;
+  }
+}

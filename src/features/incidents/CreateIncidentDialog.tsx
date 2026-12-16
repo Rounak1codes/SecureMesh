@@ -1,3 +1,4 @@
+import { XIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Alert } from "../../components/Alert";
 import {
@@ -249,10 +250,7 @@ export function CreateIncidentDialog({ onClose, onCreated }: CreateIncidentDialo
             aria-label="Close dialog"
             title="Close (Esc)"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            <XIcon size={15} aria-hidden="true" />
           </button>
         </header>
 

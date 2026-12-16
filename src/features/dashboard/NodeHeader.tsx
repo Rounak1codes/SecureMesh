@@ -1,4 +1,4 @@
-import { MessageCircle, Edit3 } from "lucide-react";
+import { PencilSimpleIcon, SparkleIcon } from "@phosphor-icons/react";
 import { ThemeSwitch } from "../../components/ThemeSwitch";
 import type { NetworkStatus, PublicIdentity } from "../../types/core";
 
@@ -32,30 +32,26 @@ export function NodeHeader({
     <header className="ixigo-header">
       <div className="ixigo-header__inner">
         <div className="ixigo-header__left">
-          <div className="ixigo-header__badge">
+          <div className="ixigo-header__badge" aria-hidden="true">
             <svg
-              width="16"
-              height="16"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="var(--brand)"
-              strokeWidth="2"
+              stroke="currentColor"
+              strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
-              aria-hidden="true"
             >
-              <line x1="12" y1="5.5" x2="5.5" y2="17.5" />
-              <line x1="12" y1="5.5" x2="18.5" y2="17.5" />
-              <line x1="5.5" y1="17.5" x2="18.5" y2="17.5" />
-              <circle cx="12" cy="5.5" r="2.8" fill="var(--brand)" stroke="none" />
-              <circle cx="5.5" cy="17.5" r="2.8" fill="var(--brand)" stroke="none" />
-              <circle cx="18.5" cy="17.5" r="2.8" fill="var(--brand)" stroke="none" />
+              <path d="M12 6.5 6.5 16.5h11z" />
+              <circle cx="12" cy="6.5" r="2.3" fill="currentColor" stroke="none" />
+              <circle cx="6.5" cy="16.5" r="2.3" fill="currentColor" stroke="none" />
+              <circle cx="17.5" cy="16.5" r="2.3" fill="currentColor" stroke="none" />
             </svg>
-            <span>MESH</span>
           </div>
 
           <div className="ixigo-header__title-group">
-            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <div className="ixigo-header__name-row">
               <h1
                 className="ixigo-header__node-id"
                 title={
@@ -70,35 +66,24 @@ export function NodeHeader({
                 <button
                   type="button"
                   onClick={onEditName}
-                  className="button--ghost"
-                  style={{
-                    padding: "2px 5px",
-                    minHeight: "unset",
-                    height: "22px",
-                    borderRadius: "4px",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--text-muted)",
-                    cursor: "pointer",
-                  }}
+                  className="ixigo-header__edit"
                   title="Edit node name / alias"
                   aria-label="Edit node name"
                 >
-                  <Edit3 size={12} strokeWidth={2} />
+                  <PencilSimpleIcon size={13} aria-hidden="true" />
                 </button>
               )}
             </div>
             <div className="ixigo-header__substatus">
               <span className={`ixigo-live-dot ${online ? "ixigo-live-dot--active" : ""}`} />
               <span className="ixigo-live-label">
-                {online ? "LIVE MESH" : "STANDALONE"}
+                {online ? "Live mesh" : "Standalone"}
               </span>
-              <span className="ixigo-substatus-sep">•</span>
+              <span className="ixigo-substatus-sep">·</span>
               <span>{connectedPeers} peer{connectedPeers === 1 ? "" : "s"}</span>
               {pendingSync > 0 && (
                 <>
-                  <span className="ixigo-substatus-sep">•</span>
+                  <span className="ixigo-substatus-sep">·</span>
                   <span className="ixigo-sync-alert">{pendingSync} sync</span>
                 </>
               )}
@@ -115,7 +100,7 @@ export function NodeHeader({
               title="Ask SecureMesh AI (Ctrl+K)"
               aria-label="Ask SecureMesh AI (Ctrl+K)"
             >
-              <MessageCircle size={14} strokeWidth={2} />
+              <SparkleIcon size={14} weight="fill" className="ixigo-header__ai-sparkle" aria-hidden="true" />
               <span className="ixigo-header__ai-text">Ask AI</span>
             </button>
           )}

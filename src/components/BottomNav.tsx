@@ -1,5 +1,4 @@
-import type { ReactNode } from "react";
-import { Map, AlertTriangle, Radio, MessageCircle, User } from "lucide-react";
+import { BroadcastIcon, ChatCircleDotsIcon, MapTrifoldIcon, UserIcon, WarningIcon, type Icon } from "@phosphor-icons/react";
 
 export type NavTab = "map" | "incidents" | "mesh" | "intel" | "node";
 
@@ -14,7 +13,7 @@ interface NavItem {
   id: NavTab;
   label: string;
   badge?: number;
-  icon: (isActive: boolean) => ReactNode;
+  icon: Icon;
 }
 
 /**
@@ -34,64 +33,29 @@ export function BottomNav({
     {
       id: "map",
       label: "Map",
-      icon: (isActive: boolean) => (
-        <Map
-          size={20}
-          strokeWidth={2}
-          className="district-icon"
-          aria-hidden="true"
-        />
-      ),
+      icon: MapTrifoldIcon,
     },
     {
       id: "incidents",
       label: "Incidents",
       badge: pendingSyncCount > 0 ? pendingSyncCount : undefined,
-      icon: (isActive: boolean) => (
-        <AlertTriangle
-          size={20}
-          strokeWidth={2}
-          className="district-icon"
-          aria-hidden="true"
-        />
-      ),
+      icon: WarningIcon,
     },
     {
       id: "mesh",
       label: "Mesh",
       badge: unapprovedPeersCount > 0 ? unapprovedPeersCount : undefined,
-      icon: (isActive: boolean) => (
-        <Radio
-          size={20}
-          strokeWidth={2}
-          className="district-icon"
-          aria-hidden="true"
-        />
-      ),
+      icon: BroadcastIcon,
     },
     {
       id: "intel",
       label: "AI Intel",
-      icon: (isActive: boolean) => (
-        <MessageCircle
-          size={20}
-          strokeWidth={2}
-          className="district-icon"
-          aria-hidden="true"
-        />
-      ),
+      icon: ChatCircleDotsIcon,
     },
     {
       id: "node",
       label: "My Node",
-      icon: (isActive: boolean) => (
-        <User
-          size={20}
-          strokeWidth={2}
-          className="district-icon"
-          aria-hidden="true"
-        />
-      ),
+      icon: UserIcon,
     },
   ];
 
@@ -131,7 +95,7 @@ export function BottomNav({
               aria-controls={`panel-${item.id}`}
             >
               <div className="district-bottom-dock__icon-box ixigo-bottom-dock__icon-box">
-                {item.icon(isActive)}
+                <item.icon size={21} weight={isActive ? "fill" : "regular"} className="district-icon" aria-hidden="true" />
                 {item.badge !== undefined && item.badge > 0 && (
                   <span
                     className="district-bottom-dock__badge ixigo-bottom-dock__badge"

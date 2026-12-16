@@ -1,24 +1,25 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { installSpotlight } from "./lib/spotlight";
 
-// Offline-first local font bundles: Figtree (400, 500, 600, 700) and JetBrains Mono (400, 500)
-import "@fontsource/figtree/400.css";
-import "@fontsource/figtree/500.css";
-import "@fontsource/figtree/600.css";
-import "@fontsource/figtree/700.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
+// Offline-first local font bundles: Inter (variable weight + optical size, the
+// open stand-in for SF Pro) for the interface, Geist Mono for IDs and times.
+import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/geist-mono";
 
 // Tokens first: every other stylesheet depends on the custom properties they
-// define.
+// define. polish.css is last: surface finish and motion layered over app.css.
 import "./styles/tokens.css";
 import "./styles/app.css";
+import "./styles/polish.css";
 
 const container = document.getElementById("root");
 if (!container) {
   throw new Error("SecureMesh could not find its root element.");
 }
+
+installSpotlight();
 
 ReactDOM.createRoot(container).render(
   <React.StrictMode>
