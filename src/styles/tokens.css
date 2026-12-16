@@ -117,6 +117,9 @@
   --bg: #EDEEEF;
   --surface: #FFFFFF;
   --surface-raised: #F6F6F7;
+  --sheen: none;
+  --edge-light: 0 0 #0000;
+  --chrome: var(--surface);
   --surface-solid: #FFFFFF;
   --border: #D6D8DB;
   --text: #111111;
@@ -255,12 +258,18 @@
     --on-accent: var(--on-brand);
     --accent-gradient: var(--brand-grad);
   
-    --bg: #141516;
-    --surface: #1D1E21;
-    --surface-raised: #26282C;
-    --surface-solid: #1D1E21;
+    --bg: #0D0E10;
+    --surface: #17181B;
+    --surface-raised: #202226;
+
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 140px);
+
+    --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.065);
+
+    --chrome: #121316;
+    --surface-solid: #17181B;
     --border: rgba(255, 255, 255, 0.09);
-    --text: #F1F1EF;
+    --text: #F4F4F1;
     --text-2: #B6B9BE;
     --text-3: #92969D;
   
@@ -315,7 +324,7 @@
     --bg-inset: rgba(255, 255, 255, 0.04);
     --bg-hover: rgba(255, 255, 255, 0.06);
     --bg-hover-subtle: rgba(255, 255, 255, 0.035);
-    --glass-bg: rgba(29, 30, 33, 0.94);
+    --glass-bg: rgba(23, 24, 27, 0.94);
     --glass-border: rgba(255, 255, 255, 0.1);
     --backdrop-bg: rgba(0, 0, 0, 0.6);
   
@@ -345,7 +354,7 @@
     --highlight: none;
     --edge-top: rgba(255, 255, 255, 0.09);
     --edge-bottom: rgba(255, 255, 255, 0.09);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.55), 0 16px 32px -20px rgba(0, 0, 0, 0.9);
     --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 22px -12px rgba(0, 0, 0, 0.7);
     --shadow-tile-hover: var(--shadow-card-hover);
     --shadow-dock: 0 12px 28px -12px rgba(0, 0, 0, 0.7);
@@ -394,12 +403,18 @@
   --on-accent: var(--on-brand);
   --accent-gradient: var(--brand-grad);
 
-  --bg: #141516;
-  --surface: #1D1E21;
-  --surface-raised: #26282C;
-  --surface-solid: #1D1E21;
+  --bg: #0D0E10;
+  --surface: #17181B;
+  --surface-raised: #202226;
+
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 140px);
+
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.065);
+
+  --chrome: #121316;
+  --surface-solid: #17181B;
   --border: rgba(255, 255, 255, 0.09);
-  --text: #F1F1EF;
+  --text: #F4F4F1;
   --text-2: #B6B9BE;
   --text-3: #92969D;
 
@@ -454,7 +469,7 @@
   --bg-inset: rgba(255, 255, 255, 0.04);
   --bg-hover: rgba(255, 255, 255, 0.06);
   --bg-hover-subtle: rgba(255, 255, 255, 0.035);
-  --glass-bg: rgba(29, 30, 33, 0.94);
+  --glass-bg: rgba(23, 24, 27, 0.94);
   --glass-border: rgba(255, 255, 255, 0.1);
   --backdrop-bg: rgba(0, 0, 0, 0.6);
 
@@ -484,7 +499,7 @@
   --highlight: none;
   --edge-top: rgba(255, 255, 255, 0.09);
   --edge-bottom: rgba(255, 255, 255, 0.09);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.55), 0 16px 32px -20px rgba(0, 0, 0, 0.9);
   --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 22px -12px rgba(0, 0, 0, 0.7);
   --shadow-tile-hover: var(--shadow-card-hover);
   --shadow-dock: 0 12px 28px -12px rgba(0, 0, 0, 0.7);

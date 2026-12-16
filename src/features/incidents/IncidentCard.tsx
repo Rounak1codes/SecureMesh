@@ -84,7 +84,7 @@ export function IncidentCard({
           {indexState && <IndexStateBadge state={indexState} />}
           {isSelected && <span className="badge tag-card__focus">Selected on map</span>}
           {dispute && (
-            <span className="badge tag-card__dispute" title={dispute.note ?? DISPUTE_LABELS[dispute.reason]}>
+            <span className="badge tag-card__dispute" data-tip={dispute.note ?? DISPUTE_LABELS[dispute.reason]}>
               Flagged · {DISPUTE_LABELS[dispute.reason]}
             </span>
           )}
@@ -98,7 +98,7 @@ export function IncidentCard({
             <button
               type="button"
               className="tag-card__map-btn"
-              title="Show this incident on the map"
+              data-tip="Show this incident on the map"
               onClick={(e) => {
                 e.stopPropagation();
                 onLocateOnMap(incident);

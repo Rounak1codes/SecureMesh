@@ -172,7 +172,7 @@ export function SituationBriefPanel({
                   type="button"
                   className={`brief__priority tag--${priority.derivedSeverity.toLowerCase()}`}
                   onClick={() => onSelectIncident(priority.incidentId)}
-                  title="Show on map"
+                  data-tip="Show on map"
                 >
                   <span className="brief__priority-text">{priority.excerpt}</span>
                   <span className="brief__priority-meta">
@@ -229,7 +229,7 @@ export function SituationBriefPanel({
             className="button button--secondary button--compact"
             onClick={() => void load(true)}
             disabled={!modelReady || writing}
-            title={modelReady ? "Ask the local model to summarise these figures" : "The local model is not ready"}
+            data-tip={modelReady ? "Ask the local model to summarise these figures" : "The local model is not ready"}
           >
             <SparkleIcon size={15} aria-hidden="true" />
             {writing ? "Writing…" : brief.summary ? "Rewrite summary" : "Write summary"}
@@ -240,7 +240,7 @@ export function SituationBriefPanel({
             onClick={() => void load(false)}
             disabled={writing}
             aria-label="Recompute the brief"
-            title="Recompute the brief"
+            data-tip="Recompute the brief"
           >
             <ArrowClockwiseIcon size={15} aria-hidden="true" />
           </button>

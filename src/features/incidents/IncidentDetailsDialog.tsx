@@ -131,7 +131,7 @@ export function IncidentDetailsDialog({
                   : "dialog__visibility-pill--encrypted"
               }`}
               onClick={() => setShowPlainIds(!showPlainIds)}
-              title={
+              data-tip={
                 showPlainIds
                   ? "Mask IDs for security (Encrypt)"
                   : "Reveal plain Incident & Node IDs (Decrypt)"
@@ -156,7 +156,7 @@ export function IncidentDetailsDialog({
               className="dialog__close-btn"
               onClick={onClose}
               aria-label="Close dialog"
-              title="Close (Esc)"
+              data-tip="Close (Esc)"
             >
               <XIcon size={15} aria-hidden="true" />
             </button>
@@ -271,7 +271,7 @@ export function IncidentDetailsDialog({
                         onClose();
                         onLocateOnMap(incident);
                       }}
-                      title="Locate this incident on the live map"
+                      data-tip="Locate this incident on the live map"
                     >
                       <MapTrifoldIcon size={15} aria-hidden="true" />
                       <span>Show on map</span>
@@ -360,7 +360,7 @@ export function IncidentDetailsDialog({
                     type="button"
                     className="button button--danger-ghost button--compact"
                     onClick={() => setFlagOpen(true)}
-                    title="Mark this report as inaccurate on this node"
+                    data-tip="Mark this report as inaccurate on this node"
                   >
                     <FlagIcon size={14} aria-hidden="true" />
                     <span>Flag as inaccurate</span>

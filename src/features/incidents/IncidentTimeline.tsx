@@ -95,7 +95,7 @@ export function IncidentTimeline({ incident, ownNodeId, nodeNames }: IncidentTim
       <ol className="timeline__list">
         <li className="timeline__entry timeline__entry--origin">
           <div className="timeline__when">
-            <time dateTime={incident.createdAt} title={formatTimestamp(incident.createdAt)}>
+            <time dateTime={incident.createdAt} data-tip={formatTimestamp(incident.createdAt)}>
               {formatRelative(incident.createdAt)}
             </time>
             <span>{authorName(incident.createdBy)}</span>
@@ -107,7 +107,7 @@ export function IncidentTimeline({ incident, ownNodeId, nodeNames }: IncidentTim
         {ordered.map((observation) => (
           <li key={observation.id} className="timeline__entry">
             <div className="timeline__when">
-              <time dateTime={observation.createdAt} title={formatTimestamp(observation.createdAt)}>
+              <time dateTime={observation.createdAt} data-tip={formatTimestamp(observation.createdAt)}>
                 {formatRelative(observation.createdAt)}
               </time>
               <span>{authorName(observation.authorNode)}</span>

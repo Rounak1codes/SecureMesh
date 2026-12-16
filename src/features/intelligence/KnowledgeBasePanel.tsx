@@ -158,7 +158,7 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
             <ul className="intel-doc-index">
               {docs.map((doc) => (
                 <li key={doc.id} className="intel-doc-row">
-                  <span className="intel-doc-row__title" title={doc.title}>{doc.title}</span>
+                  <span className="intel-doc-row__title" data-tip={doc.title}>{doc.title}</span>
                   {docSources.length > 1 && (
                     <span className="intel-doc-row__source">{sourceLabel(doc.sourceType)}</span>
                   )}
@@ -191,7 +191,7 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
             className="button button--secondary button--compact"
             onClick={() => void handleTriggerIndex()}
             disabled={indexing || !modelReady}
-            title="Force immediate embedding pass on any pending incident reports or chunks"
+            data-tip="Force immediate embedding pass on any pending incident reports or chunks"
           >
             {indexing ? "Indexing…" : "Run vector indexer"}
           </button>

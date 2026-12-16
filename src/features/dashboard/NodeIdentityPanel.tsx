@@ -45,7 +45,7 @@ export function NodeIdentityPanel({
             type="button"
             onClick={onEditName}
             className="button button--secondary button--compact"
-            title="Edit node name / alias"
+            data-tip="Edit node name / alias"
           >
             <PencilSimpleIcon size={14} aria-hidden="true" />
             <span>Edit name</span>
@@ -79,7 +79,7 @@ export function NodeIdentityPanel({
         </div>
         <div className="key-value__row">
           <dt className="key-value__key">Public key</dt>
-          <dd className="key-value__value" title={identity.publicKey}>
+          <dd className="key-value__value" data-tip={identity.publicKey}>
             {shortenId(identity.publicKey, 16, 8)}
           </dd>
         </div>

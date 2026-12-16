@@ -33,7 +33,7 @@ const TITLE: Record<IndexState, string> = {
  */
 export function IndexStateBadge({ state }: { state: IndexState }) {
   return (
-    <span className="sync-badge" title={TITLE[state]}>
+    <span className="sync-badge" data-tip={TITLE[state]}>
       <span className={`sync-badge__dot ${DOT_CLASS[state]}`} aria-hidden="true" />
       {LABEL[state]}
     </span>

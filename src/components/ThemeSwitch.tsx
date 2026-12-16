@@ -54,7 +54,7 @@ export function ThemeSwitch() {
         className={`theme-switch__btn ${preference === "light" ? "theme-switch__btn--active" : ""}`}
         aria-pressed={preference === "light"}
         aria-label="Light mode"
-        title="Switch to Light mode"
+        data-tip="Switch to Light mode"
         onClick={(event) => choose("light", event)}
       >
         <SunIcon size={15} weight={preference === "light" ? "fill" : "regular"} aria-hidden="true" />
@@ -65,7 +65,7 @@ export function ThemeSwitch() {
         className={`theme-switch__btn ${preference === "dark" ? "theme-switch__btn--active" : ""}`}
         aria-pressed={preference === "dark"}
         aria-label="Dark mode"
-        title="Switch to Dark mode"
+        data-tip="Switch to Dark mode"
         onClick={(event) => choose("dark", event)}
       >
         <MoonStarsIcon size={15} weight={preference === "dark" ? "fill" : "regular"} aria-hidden="true" />

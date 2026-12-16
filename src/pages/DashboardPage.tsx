@@ -4,6 +4,7 @@ import { Alert } from "../components/Alert";
 import { BottomNav, NAV_ORDER, type NavTab } from "../components/BottomNav";
 import { ShortcutsDialog } from "../components/ShortcutsDialog";
 import { Toaster } from "../components/Toaster";
+import { TooltipLayer } from "../components/TooltipLayer";
 import { notify } from "../lib/toast";
 import { CountUp } from "../components/CountUp";
 import { ArrowRightIcon, MagnifyingGlassIcon, PlusIcon, SparkleIcon, XIcon } from "@phosphor-icons/react";
@@ -673,7 +674,8 @@ export function DashboardPage() {
                   type="button"
                   className="button button--secondary button--compact"
                   onClick={() => setAiDrawerOpen(true)}
-                  title="Ask SecureMesh AI (Ctrl+K)"
+                  data-tip="Ask the local AI"
+                  data-tip-kbd="Ctrl K"
                 >
                   <SparkleIcon size={15} weight="fill" aria-hidden="true" />
                   <span>Query AI</span>
@@ -738,7 +740,6 @@ export function DashboardPage() {
             className="tactical-fab"
             onClick={() => setDialogOpen(true)}
             aria-label="Report new incident"
-            title="Create Incident (1-tap)"
           >
             <PlusIcon size={20} weight="bold" aria-hidden="true" />
             <span className="tactical-fab__label">Report</span>
@@ -876,6 +877,7 @@ export function DashboardPage() {
       {shortcutsOpen && <ShortcutsDialog onClose={() => setShortcutsOpen(false)} />}
 
       <Toaster />
+      <TooltipLayer />
     </div>
   );
 }

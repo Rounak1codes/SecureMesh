@@ -69,7 +69,7 @@ export function EncryptedId({
         isVisible ? "encrypted-id--visible" : "encrypted-id--encrypted"
       } ${className}`.trim()}
       style={style}
-      title={
+      data-tip={
         isVisible
           ? `${type === "node" ? "Node ID" : "Incident ID"}: ${id}`
           : "ID is hidden (encrypted) · Click eye to show"
@@ -89,7 +89,7 @@ export function EncryptedId({
           type="button"
           className="encrypted-id__btn"
           onClick={handleToggle}
-          title={isVisible ? "Hide ID (Encrypt)" : "Show ID (Decrypt)"}
+          data-tip={isVisible ? "Hide ID (Encrypt)" : "Show ID (Decrypt)"}
           aria-label={isVisible ? "Hide ID" : "Show ID"}
         >
           {isVisible ? (
@@ -105,7 +105,7 @@ export function EncryptedId({
           type="button"
           className="encrypted-id__btn"
           onClick={handleCopy}
-          title={copied ? "Copied to clipboard!" : "Copy full real ID"}
+          data-tip={copied ? "Copied to clipboard!" : "Copy full real ID"}
           aria-label={copied ? "Copied" : "Copy ID"}
         >
           {copied ? (

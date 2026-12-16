@@ -860,7 +860,7 @@ export function TacticalMap({
             type="button"
             className="map__hud-btn"
             aria-label="Zoom in"
-            title="Zoom in (+)"
+            data-tip="Zoom in" data-tip-kbd="+"
             onClick={() => setZoom((value) => clampZoom(value + 1))}
           >
             <PlusIcon size={17} aria-hidden="true" />
@@ -869,7 +869,7 @@ export function TacticalMap({
             type="button"
             className="map__hud-btn"
             aria-label="Zoom out"
-            title="Zoom out (−)"
+            data-tip="Zoom out" data-tip-kbd="−"
             onClick={() => setZoom((value) => clampZoom(value - 1))}
           >
             <MinusIcon size={17} aria-hidden="true" />
@@ -879,7 +879,7 @@ export function TacticalMap({
             type="button"
             className={`map__hud-btn ${locating ? "map__hud-btn--locating" : ""} ${here ? "map__hud-btn--active" : ""}`}
             aria-label="My location"
-            title={locating ? "Acquiring GPS fix…" : "My location"}
+            data-tip={locating ? "Acquiring GPS fix…" : "My location"}
             onClick={() => void locateMe()}
             disabled={locating}
           >
@@ -893,7 +893,7 @@ export function TacticalMap({
             type="button"
             className="map__hud-btn"
             aria-label="Fit all"
-            title="Fit all markers"
+            data-tip="Fit all markers"
             onClick={() => fitAll()}
             disabled={markers.length === 0 && !here}
           >
@@ -904,7 +904,8 @@ export function TacticalMap({
             type="button"
             className={`map__hud-btn ${isFullscreen ? "map__hud-btn--active" : ""}`}
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            title={isFullscreen ? "Exit Fullscreen (Esc)" : "Enter Fullscreen"}
+            data-tip={isFullscreen ? "Exit full screen" : "Full screen"}
+            data-tip-kbd={isFullscreen ? "Esc" : undefined}
             onClick={() => setIsFullscreen((prev) => !prev)}
           >
             {isFullscreen ? (
@@ -921,7 +922,7 @@ export function TacticalMap({
             type="button"
             className="map__fullscreen-exit"
             onClick={() => setIsFullscreen(false)}
-            title="Exit Fullscreen (Esc)"
+            data-tip="Exit Fullscreen (Esc)"
           >
             <ArrowsInIcon size={15} aria-hidden="true" />
             <span>Exit Fullscreen</span>
@@ -1025,7 +1026,7 @@ export function TacticalMap({
                 type="button"
                 className="map__popup-close"
                 aria-label="Close information"
-                title="Close information (Esc)"
+                data-tip="Close information (Esc)"
                 onClick={() => onSelect(null)}
               >
                 <XIcon size={15} aria-hidden="true" />
@@ -1034,7 +1035,7 @@ export function TacticalMap({
 
             <p
               className="map__popup-text"
-              title="Click to view full incident details"
+              data-tip="Click to view full incident details"
               onClick={() => handleOpenDetails(selectedMarker.incident)}
               style={{ cursor: "pointer" }}
             >
@@ -1081,7 +1082,7 @@ export function TacticalMap({
                 type="button"
                 className="button button--primary button--compact map__popup-btn-view"
                 onClick={() => handleOpenDetails(selectedMarker.incident)}
-                title="Redirect to Incidents tab and highlight this record"
+                data-tip="Redirect to Incidents tab and highlight this record"
               >
                 <span>View in Incidents</span>
                 <ArrowRightIcon size={14} weight="bold" aria-hidden="true" />
@@ -1107,7 +1108,7 @@ export function TacticalMap({
                 type="button"
                 className="map__popup-close"
                 aria-label="Close information"
-                title="Close information (Esc)"
+                data-tip="Close information (Esc)"
                 onClick={() => setSelectedPeer(null)}
               >
                 <XIcon size={15} aria-hidden="true" />

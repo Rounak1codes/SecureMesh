@@ -68,7 +68,7 @@ function PeerRow({ peer, authority, busy, onDecision }: PeerRowProps) {
   return (
     <li className="peer-row" id={`peer-${peer.nodeId}`}>
       <div className="peer-row__identity">
-        <span className="peer-row__name" title={`Node ID: ${peer.nodeId}`}>
+        <span className="peer-row__name" data-tip={`Node ID: ${peer.nodeId}`}>
           {peer.nodeName}
         </span>
         <EncryptedId id={peer.nodeId} lead={8} tail={4} type="node" />
