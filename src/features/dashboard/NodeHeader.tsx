@@ -1,5 +1,5 @@
+import { MessageCircle, Edit3 } from "lucide-react";
 import { ThemeSwitch } from "../../components/ThemeSwitch";
-import { QwenIcon } from "../../components/QwenIcon";
 import type { NetworkStatus, PublicIdentity } from "../../types/core";
 
 interface NodeHeaderProps {
@@ -38,13 +38,18 @@ export function NodeHeader({
               height="16"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
+              stroke="var(--brand)"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              <line x1="12" y1="5.5" x2="5.5" y2="17.5" />
+              <line x1="12" y1="5.5" x2="18.5" y2="17.5" />
+              <line x1="5.5" y1="17.5" x2="18.5" y2="17.5" />
+              <circle cx="12" cy="5.5" r="2.8" fill="var(--brand)" stroke="none" />
+              <circle cx="5.5" cy="17.5" r="2.8" fill="var(--brand)" stroke="none" />
+              <circle cx="18.5" cy="17.5" r="2.8" fill="var(--brand)" stroke="none" />
             </svg>
             <span>MESH</span>
           </div>
@@ -80,19 +85,7 @@ export function NodeHeader({
                   title="Edit node name / alias"
                   aria-label="Edit node name"
                 >
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                  </svg>
+                  <Edit3 size={12} strokeWidth={2} />
                 </button>
               )}
             </div>
@@ -122,7 +115,7 @@ export function NodeHeader({
               title="Ask SecureMesh AI (Ctrl+K)"
               aria-label="Ask SecureMesh AI (Ctrl+K)"
             >
-              <QwenIcon size={14} className="ixigo-header__ai-sparkle" />
+              <MessageCircle size={14} strokeWidth={2} />
               <span className="ixigo-header__ai-text">Ask AI</span>
             </button>
           )}

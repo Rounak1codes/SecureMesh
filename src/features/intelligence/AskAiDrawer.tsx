@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
-import { QwenIcon } from "../../components/QwenIcon";
+import { MessageCircle } from "lucide-react";
 import { askSecureMesh, CoreError } from "../../lib/ipc";
 import type {
   GroundedAnswer,
@@ -131,7 +131,7 @@ export function AskAiDrawer({
         <div className="ai-drawer__header">
           <div className="ai-drawer__brand">
             <div className="ai-drawer__icon" aria-hidden="true">
-              <QwenIcon size={18} />
+              <MessageCircle size={18} strokeWidth={2} />
             </div>
             <div>
               <h2 className="ai-drawer__title">SecureMesh AI</h2>
