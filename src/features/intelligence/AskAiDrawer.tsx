@@ -149,7 +149,7 @@ export function AskAiDrawer({
                     backgroundColor: ready ? "var(--state-ok)" : "var(--state-warn)",
                   }}
                 />
-                {ready ? "Local Model Ready" : "Standby / Setup Needed"}
+                {ready ? "Local model ready" : "Standby: setup needed"}
               </span>
             </div>
           </div>
@@ -185,7 +185,7 @@ export function AskAiDrawer({
                       onNavigateToIntel();
                     }}
                   >
-                    Open AI Intel Settings →
+                    Open AI settings
                   </button>
                 )}
               </div>
@@ -259,7 +259,7 @@ export function AskAiDrawer({
           {/* Quick Suggested Prompts (when no answer yet or idle) */}
           {!answer && (
             <div className="ai-drawer__prompts">
-              <span className="ai-drawer__prompts-title">Suggested Quick Inquiries</span>
+              <span className="ai-drawer__prompts-title">Suggested questions</span>
               <div className="ai-drawer__chips">
                 {SUGGESTED_PROMPTS.map((prompt, idx) => (
                   <button

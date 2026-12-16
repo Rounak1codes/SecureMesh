@@ -48,6 +48,9 @@ import type {
 
 const REFRESH_INTERVAL_MS = 2000;
 
+/** Tags beside the map: enough to fill the column at a laptop height. */
+const RECENT_ON_MAP = 6;
+
 export function DashboardPage() {
   const [identity, setIdentity] = useState<PublicIdentity | null>(null);
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
@@ -357,11 +360,11 @@ export function DashboardPage() {
                   <span>
                     {incidents.length === 0
                       ? "None recorded"
-                      : `Latest ${Math.min(4, incidents.length)} of ${incidents.length}`}
+                      : `Latest ${Math.min(RECENT_ON_MAP, incidents.length)} of ${incidents.length}`}
                   </span>
                 </header>
                 <div className="ops-side__list">
-                  {incidents.slice(0, 4).map((inc, index) => (
+                  {incidents.slice(0, RECENT_ON_MAP).map((inc, index) => (
                     <button
                       key={inc.id}
                       type="button"
@@ -543,7 +546,7 @@ export function DashboardPage() {
 
         {/* 5. NODE & SYSTEM VIEW */}
         {activeTab === "node" && (
-          <div className="mobile-view mobile-view--scrollable">
+          <div className="mobile-view mobile-view--scrollable mobile-view--node">
             <div className="mobile-section-header">
               <h2 className="mobile-section-title">Node diagnostics</h2>
               <span className="mobile-section-subtitle">Local storage & cryptographic identity</span>

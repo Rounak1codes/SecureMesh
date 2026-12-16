@@ -1,3 +1,4 @@
+import { SYNC_WORD } from "../lib/tagLabels";
 import type { SyncStatus } from "../types/core";
 
 const DOT_CLASS: Record<SyncStatus, string> = {
@@ -17,7 +18,7 @@ export function SyncStatusBadge({ status }: { status: SyncStatus }) {
   return (
     <span className="sync-badge">
       <span className={`sync-badge__dot ${DOT_CLASS[status]}`} aria-hidden="true" />
-      {status}
+      {SYNC_WORD[status]}
     </span>
   );
 }
