@@ -129,7 +129,7 @@ export function IncidentAnalysisView({
               </span>
               {analysis.severity !== incident.severity && (
                 <span className="analysis__disagreement">
-                  assessments differ
+                  Assessments differ
                 </span>
               )}
             </dd>
