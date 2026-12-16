@@ -36,8 +36,18 @@ const MAX_HEADER_BYTES: usize = 64 * 1024;
 /// POSTs a JSON body to `127.0.0.1:port` and returns the response body.
 ///
 /// The host is not a parameter. That is the point.
-pub fn post_json(port: u16, path: &str, body: &str, timeout: Duration) -> CoreResult<String> {
-    request("POST", port, path, Some(body), timeout)
+///
+/// `api_key` is the per-launch key the runtime was started with (see
+/// `LlamaServerEngine`). Without it the runtime refuses the request, which is
+/// what stops a web page or another program on this machine from using it.
+pub fn post_json(
+    port: u16,
+    api_key: &str,
+    path: &str,
+    body: &str,
+    timeout: Duration,
+) -> CoreResult<String> {
+    request("POST", port, api_key, path, Some(body), timeout)
 }
 
 /// GETs from `127.0.0.1:port`.
@@ -45,19 +55,25 @@ pub fn post_json(port: u16, path: &str, body: &str, timeout: Duration) -> CoreRe
 /// Needed because readiness endpoints are conventionally GET — llama.cpp's
 /// `/health` returns 404 for a POST, which would make a health probe fail
 /// permanently and be mistaken for a runtime that never starts.
-pub fn get(port: u16, path: &str, timeout: Duration) -> CoreResult<String> {
-    request("GET", port, path, None, timeout)
+pub fn get(port: u16, api_key: &str, path: &str, timeout: Duration) -> CoreResult<String> {
+    request("GET", port, api_key, path, None, timeout)
 }
 
 fn request(
     method: &str,
     port: u16,
+    api_key: &str,
     path: &str,
     body: Option<&str>,
     timeout: Duration,
 ) -> CoreResult<String> {
     if !path.starts_with('/') {
         return Err(CoreError::internal("request path must be absolute"));
+    }
+    // The key is written into a header line, so it must hold nothing that could
+    // end that line. The engine generates it as hex; anything else is refused.
+    if api_key.is_empty() || !api_key.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Err(CoreError::internal("the local runtime key is malformed"));
     }
 
     let address = SocketAddrV4::new(Ipv4Addr::LOCALHOST, port);
@@ -73,6 +89,7 @@ fn request(
         Some(body) => format!(
             "{method} {path} HTTP/1.1\r\n\
              Host: 127.0.0.1:{port}\r\n\
+             Authorization: Bearer {api_key}\r\n\
              Content-Type: application/json\r\n\
              Content-Length: {}\r\n\
              Connection: close\r\n\
@@ -83,6 +100,7 @@ fn request(
         None => format!(
             "{method} {path} HTTP/1.1\r\n\
              Host: 127.0.0.1:{port}\r\n\
+             Authorization: Bearer {api_key}\r\n\
              Connection: close\r\n\
              \r\n"
         ),
@@ -250,10 +268,10 @@ mod tests {
 
     #[test]
     fn a_relative_path_is_refused() {
-        let err = post_json(1, "v1/chat", "{}", Duration::from_millis(50)).unwrap_err();
+        let err = post_json(1, "ab12", "v1/chat", "{}", Duration::from_millis(50)).unwrap_err();
         assert!(err.message().contains("absolute"));
 
-        let err = get(1, "health", Duration::from_millis(50)).unwrap_err();
+        let err = get(1, "ab12", "health", Duration::from_millis(50)).unwrap_err();
         assert!(err.message().contains("absolute"));
     }
 
@@ -278,9 +296,36 @@ mod tests {
     fn connecting_to_a_closed_local_port_fails_cleanly() {
         // Port 1 is not going to be serving anything; the point is that this
         // returns an error rather than hanging or panicking.
-        let err = post_json(1, "/x", "{}", Duration::from_millis(200)).unwrap_err();
+        let err = post_json(1, "ab12", "/x", "{}", Duration::from_millis(200)).unwrap_err();
         assert_eq!(err.code(), "INTERNAL_ERROR");
         assert!(err.message().contains("unreachable"));
+    }
+
+    #[test]
+    fn every_request_carries_the_runtime_key() {
+        // The runtime refuses requests without its key, so both the body and
+        // the bodyless branch must send it.
+        let source = include_str!("loopback_http.rs");
+        let implementation = source.split("#[cfg(test)]").next().unwrap();
+        for branch in ["Some(body) => format!(", "None => format!("] {
+            let text = implementation
+                .split(branch)
+                .nth(1)
+                .and_then(|rest| rest.split("),").next())
+                .expect("the request branch exists");
+            assert!(
+                text.contains("Authorization: Bearer {api_key}"),
+                "missing key in {branch}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_key_that_could_break_a_header_line_is_refused() {
+        for bad in ["", "ab\r\nX-Injected: 1", "not hex", "ab12 "] {
+            let err = get(1, bad, "/health", Duration::from_millis(50)).unwrap_err();
+            assert!(err.message().contains("malformed"), "should refuse: {bad:?}");
+        }
     }
 
     #[test]
