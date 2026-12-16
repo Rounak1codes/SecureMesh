@@ -96,7 +96,7 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
 
   if (!summary) {
     return (
-      <Panel title="Knowledge Base & Protocols">
+      <Panel title="Knowledge base and protocols">
         <div className="key-value" aria-busy="true">
           <div className="skeleton skeleton--line" />
           <div className="skeleton skeleton--line" />
@@ -110,7 +110,7 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
 
   return (
     <Panel
-      title="Knowledge Base & Field Protocols"
+      title="Knowledge base and field protocols"
       subtitle="Air-gapped documents & vector retrieval corpus"
     >
       <div className="intel-card">
@@ -128,13 +128,13 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
               {summary.liveIncidentsIndexed} / {summary.liveIncidentsTotal}
             </span>
             <span className="intel-metric-box__lbl">
-              {indexingBehind ? "Indexed (Syncing...)" : "Indexed Reports"}
+              {indexingBehind ? "Indexed (syncing…)" : "Indexed reports"}
             </span>
           </div>
 
           <div className="intel-metric-box">
             <span className="intel-metric-box__val">{summary.chunks}</span>
-            <span className="intel-metric-box__lbl">Passage Chunks</span>
+            <span className="intel-metric-box__lbl">Passage chunks</span>
           </div>
 
           <div className="intel-metric-box">
@@ -178,8 +178,8 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
             {installing
               ? "Installing…"
               : summary.packInstalled
-                ? "Re-install Operational Protocols"
-                : "Install Operational Protocols"}
+                ? "Reinstall field protocols"
+                : "Install field protocols"}
           </button>
 
           <button
@@ -189,7 +189,7 @@ export function KnowledgeBasePanel({ status, onChanged }: KnowledgeBasePanelProp
             disabled={indexing || !modelReady}
             title="Force immediate embedding pass on any pending incident reports or chunks"
           >
-            {indexing ? "Indexing…" : "Run Vector Indexer"}
+            {indexing ? "Indexing…" : "Run vector indexer"}
           </button>
         </div>
 
