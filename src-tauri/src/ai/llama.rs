@@ -34,6 +34,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, Instant};
+use zeroize::Zeroize;
 
 /// How long to wait for the runtime to become ready after starting it.
 const STARTUP_TIMEOUT: Duration = Duration::from_secs(120);
@@ -258,6 +259,25 @@ pub struct LlamaServerEngine {
     /// `None` until the runtime is started. Started lazily: a node that never
     /// asks for intelligence never pays for loading a model.
     runtime: Mutex<Option<Runtime>>,
+    /// Random key the runtime is started with and every request carries.
+    ///
+    /// llama-server answers any process on this machine, and by default any
+    /// web page too (its CORS policy is `*`). Without a key, a site open in a
+    /// browser could run the model or read the incident text in its prompts.
+    /// Fresh per launch, held only in memory, handed over by environment
+    /// variable so it never appears on a command line. `None` only if the
+    /// operating system's random source failed, in which case the runtime is
+    /// never started.
+    api_key: Option<String>,
+}
+
+/// 32 random bytes from the OS CSPRNG, hex-encoded for an HTTP header.
+fn fresh_api_key() -> Option<String> {
+    let mut bytes = [0u8; 32];
+    getrandom::fill(&mut bytes).ok()?;
+    let key = hex::encode(bytes);
+    bytes.zeroize();
+    Some(key)
 }
 
 impl LlamaServerEngine {
@@ -265,7 +285,16 @@ impl LlamaServerEngine {
         Self {
             config,
             runtime: Mutex::new(None),
+            api_key: fresh_api_key(),
         }
+    }
+
+    fn api_key(&self) -> CoreResult<&str> {
+        self.api_key.as_deref().ok_or_else(|| {
+            CoreError::from(Unavailable::RuntimeFailed(
+                "operating system random number generator unavailable".to_string(),
+            ))
+        })
     }
 
     pub fn config(&self) -> &LlamaConfig {
@@ -309,6 +338,7 @@ impl LlamaServerEngine {
         // that is not the pinned model would produce analyses stamped with a
         // `model_id` that did not make them.
         self.config.verify_integrity().map_err(CoreError::from)?;
+        let api_key = self.api_key()?;
 
         let mut command = Command::new(&self.config.server_binary);
         command
@@ -323,6 +353,13 @@ impl LlamaServerEngine {
             .arg("-t")
             .arg(self.config.threads.to_string())
             .arg("--no-warmup")
+            // `/slots` reports what each slot is processing, which here is
+            // incident text. Nothing in SecureMesh reads it.
+            .arg("--no-slots")
+            // Required on every request except the runtime's public health and
+            // model-list endpoints. Passed by environment, not argument, so it
+            // is not visible in the process list.
+            .env("LLAMA_API_KEY", api_key)
             // The runtime's own logs are not SecureMesh's; discard them rather
             // than interleaving them with audit output.
             .stdout(Stdio::null())
@@ -388,7 +425,13 @@ impl LlamaServerEngine {
     /// never starts. It returns 503 while loading and 200 once ready, which is
     /// exactly the signal wanted here.
     fn probe_health(&self) -> CoreResult<()> {
-        loopback_http::get(self.config.port, "/health", Duration::from_millis(500)).map(|_| ())
+        loopback_http::get(
+            self.config.port,
+            self.api_key()?,
+            "/health",
+            Duration::from_millis(500),
+        )
+        .map(|_| ())
     }
 
     /// Sends a chat completion and returns the assistant's message.
@@ -397,6 +440,7 @@ impl LlamaServerEngine {
 
         let response = loopback_http::post_json(
             self.config.port,
+            self.api_key()?,
             "/v1/chat/completions",
             &body.to_string(),
             REQUEST_TIMEOUT,
@@ -418,6 +462,7 @@ impl LlamaServerEngine {
         let body = json!({ "input": text });
         let response = loopback_http::post_json(
             self.config.port,
+            self.api_key()?,
             "/v1/embeddings",
             &body.to_string(),
             REQUEST_TIMEOUT,
@@ -519,6 +564,26 @@ impl LocalInferenceEngine for LlamaServerEngine {
 mod tests {
     use super::*;
     use tempfile::TempDir;
+
+    #[test]
+    fn runtime_keys_are_long_hex_and_never_repeat() {
+        let a = fresh_api_key().expect("OS random source");
+        let b = fresh_api_key().expect("OS random source");
+        assert_eq!(a.len(), 64);
+        assert!(a.bytes().all(|c| c.is_ascii_hexdigit()));
+        assert_ne!(a, b);
+    }
+
+    #[test]
+    fn the_runtime_is_started_locked_down() {
+        // The key travels by environment (not visible in the process list) and
+        // the endpoint that exposes in-flight prompts is switched off.
+        let source = include_str!("llama.rs");
+        let implementation = source.split("#[cfg(test)]").next().unwrap();
+        assert!(implementation.contains(".env(\"LLAMA_API_KEY\", api_key)"));
+        assert!(implementation.contains(".arg(\"--no-slots\")"));
+        assert!(!implementation.contains(".arg(\"--api-key\")"));
+    }
 
     fn config_in(dir: &TempDir) -> LlamaConfig {
         LlamaConfig::generation(dir.path(), 18_000)
