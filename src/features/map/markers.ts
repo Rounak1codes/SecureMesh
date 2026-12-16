@@ -73,10 +73,10 @@ export interface PeerMarker {
 
 /** Which theme token paints a severity. Never a second severity scale. */
 export const SEVERITY_TOKEN: Record<Severity, string> = {
-  LOW: "var(--sev-low-fg)",
-  MEDIUM: "var(--sev-medium-fg)",
-  HIGH: "var(--sev-high-fg)",
-  CRITICAL: "var(--sev-critical-fg)",
+  LOW: "var(--tag-low)",
+  MEDIUM: "var(--tag-medium)",
+  HIGH: "var(--tag-high)",
+  CRITICAL: "var(--tag-critical)",
 };
 
 /** Marker radius in pixels, so more serious incidents read first. */

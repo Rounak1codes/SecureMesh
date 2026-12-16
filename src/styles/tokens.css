@@ -1,38 +1,39 @@
 /*
- * SecureMesh design tokens: Apple system palette.
+ * SecureMesh design tokens: triage tags.
  *
- * Neutral ground (true black / system grouped grey), elevated grey surfaces,
- * one flat accent (system blue) for action and selection, and the Apple system
- * hues for meaning only: green ok, yellow/orange/red severity. No gradients,
- * no glow; depth comes from surface lightness and hairline separators.
+ * The interface borrows the START triage tag medics clip onto casualties:
+ * white tag stock on a clipboard-grey ground, ink-black actions, and colour
+ * only where severity lives (green low, yellow medium, orange high, red
+ * critical), on perforated tag stubs and map markers. The night theme keeps
+ * the same stubs on charcoal and graphite.
  *
- * Type: Inter (optical sizes, the open stand-in for SF Pro, which can't ship
- * on Windows) for the interface, Geist Mono for IDs, coordinates and times.
- * SF is used first where the OS has it. Both bundled locally (offline-first).
+ * Type: Archivo (variable weight + width) for the interface, condensed and
+ * heavy for titles and counts; Geist Mono only for IDs, coordinates, times.
+ * Both bundled locally (offline-first).
  *
- * Theme resolution:
- *   :root / [data-theme="dark"]  -> dark (default, the field look)
- *   [data-theme="light"]         -> light, explicit user choice
+ * Theme resolution (day is the base):
+ *   :root / [data-theme="light"]                 -> day (tag stock)
+ *   OS dark, no choice / [data-theme="dark"]    -> night (charcoal)
  */
 
 :root {
   /* --- Type --------------------------------------------------------------- */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "SF Mono", "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-sans: "Archivo Variable", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-display: var(--font-sans);
 
-  /* Inter has no width axis; kept at 100% so older rules stay neutral. */
-  --stretch-display: 100%;
-  --stretch-title: 100%;
+  /* Archivo width axis: condensed display, slightly narrow titles, normal body. */
+  --stretch-display: 76%;
+  --stretch-title: 92%;
   --stretch-caps: 100%;
 
-  --tracking-tighter: -0.028em;
-  --tracking-tight: -0.022em;
-  --tracking-snug: -0.014em;
-  --tracking-normal: -0.008em;
-  --tracking-subtle: 0;
-  --tracking-wide: 0.02em;
-  --tracking-wider: 0.04em;
+  --tracking-tighter: -0.02em;
+  --tracking-tight: -0.012em;
+  --tracking-snug: -0.006em;
+  --tracking-normal: 0;
+  --tracking-subtle: 0.005em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.07em;
 
   --font-features-sans: "tnum" 1;
   --font-features-headings: normal;
@@ -40,11 +41,11 @@
 
   --fs-label: 11px;
   --fs-meta: 12px;
-  --fs-body: 13.5px;
+  --fs-body: 14px;
   --fs-value: 15px;
-  --fs-title: 15px;
+  --fs-title: 16px;
 
-  /* --- Space & geometry ---------------------------------------------------- */
+  /* --- Space & geometry (8-point grid) --------------------------------------- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -53,187 +54,55 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  --radius-card: 14px;
-  --radius-inner: 10px;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-card: 10px;
+  --radius-inner: 8px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
   --radius-pill: 9999px;
   --radius-full: 9999px;
-  --radius-panel: 14px;
+  --radius-panel: 10px;
+  --radius-tag: 6px;
 
   --shell-max: 1800px;
   --shell-pad: clamp(12px, 1.6vw, 28px);
   --gap-tight: clamp(6px, 0.6vw, 10px);
-  --gap-panel: clamp(10px, 1.1vw, 18px);
+  --gap-panel: clamp(10px, 1.1vw, 16px);
   --gap-zone: clamp(12px, 1.3vw, 24px);
-  --pad-panel: clamp(14px, 1.2vw, 22px);
+  --pad-panel: clamp(14px, 1.2vw, 20px);
   --rail-w: clamp(280px, 22vw, 360px);
   --surface-map-height: clamp(340px, 48vh, 480px);
 
-  --hit: 42px;
-  --hit-compact: 36px;
-  --hit-map: 44px;
+  --hit: 40px;
+  --hit-compact: 34px;
+  --hit-map: 40px;
   --hit-touch: 48px;
-  --bottom-nav-height: 60px;
-  --header-height: 56px;
+  --bottom-nav-height: 64px;
+  --header-height: 64px;
 
   /* --- Motion -------------------------------------------------------------- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);         /* expo out: entrances, hovers */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.3, 1.25, 0.55, 1);  /* small overshoot: presses, nav */
-  --dur-fast: 140ms;
-  --dur: 220ms;
-  --dur-slow: 480ms;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);  /* no overshoot: tags settle, they do not bounce */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 420ms;
   --stagger: 40ms;
 }
 
-/* --- Dark (default): Apple dark ------------------------------------------- */
+/* --- Day (base): tag stock on clipboard grey ------------------------------------ */
 
 :root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  /* Action: system blue, flat. The -grad tokens stay so older rules resolve,
-     but they are solid fills now. */
-  --brand: #0A84FF;
-  --brand-hover: #409CFF;
-  --brand-grad: linear-gradient(#0A84FF, #0A84FF);
-  --brand-grad-hover: linear-gradient(#409CFF, #409CFF);
-  --brand-soft: rgba(10, 132, 255, 0.16);
-  --brand-line: rgba(10, 132, 255, 0.45);
-  --on-brand: #FFFFFF;
-
-  --accent: var(--brand);
-  --accent-hover: var(--brand-hover);
-  --accent-soft: var(--brand-soft);
-  --accent-subtle: var(--brand-soft);
-  --accent-border: var(--brand-line);
-  --accent-contrast: var(--on-brand);
-  --on-accent: var(--on-brand);
-  --accent-gradient: var(--brand-grad);
-
-  /* systemBackground / secondary / tertiary */
-  --bg: #000000;
-  --surface: #1C1C1E;
-  --surface-raised: #2C2C2E;
-  --surface-solid: #1C1C1E;
-  --border: rgba(255, 255, 255, 0.08);
-  --text: #F5F5F7;
-  --text-2: #AEAEB2;
-  --text-3: #8E8E93;
-
-  /* Fills (tertiarySystemFill and friends), separator, bar material */
-  --fill: rgba(118, 118, 128, 0.24);
-  --fill-2: rgba(118, 118, 128, 0.18);
-  --separator: rgba(84, 84, 88, 0.6);
-  --bar-bg: rgba(22, 22, 23, 0.78);
-  --segment-thumb: #636366;
-
-  --sev-low: #64D2FF;
-  --sev-low-bg: rgba(100, 210, 255, 0.14);
-  --sev-low-fg: var(--sev-low);
-  --sev-medium: #FFD60A;
-  --sev-medium-bg: rgba(255, 214, 10, 0.14);
-  --sev-medium-fg: var(--sev-medium);
-  --sev-high: #FF9F0A;
-  --sev-high-bg: rgba(255, 159, 10, 0.15);
-  --sev-high-fg: var(--sev-high);
-  --sev-critical: #FF453A;
-  --sev-critical-bg: rgba(255, 69, 58, 0.15);
-  --sev-critical-fg: var(--sev-critical);
-
-  --marker-node: #0A84FF;
-  --marker-peer: #98989D;
-  --marker-ring: #000000;
-
-  /* Neutral dark map: grey land, slate water. */
-  --land: #1A1A1C;
-  --water: #1D2733;
-  --road-casing: #1A1A1C;
-  --road-fill: #2C2C2E;
-  --road-secondary: #2C2C2E;
-  --road-primary: #3A3A3C;
-  --road-major: #48484A;
-  --label-text: #98989D;
-  --label-halo: #1A1A1C;
-
-  --bg-canvas: var(--bg);
-  --bg-surface: var(--surface);
-  --bg-raised: var(--surface-raised);
-  --bg-surface-raised: var(--surface-raised);
-  --bg-inset: rgba(118, 118, 128, 0.12);
-  --bg-hover: rgba(255, 255, 255, 0.06);
-  --bg-hover-subtle: rgba(255, 255, 255, 0.035);
-  --glass-bg: rgba(30, 30, 32, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --backdrop-bg: rgba(0, 0, 0, 0.55);
-
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-default: var(--border);
-  --border-strong: rgba(255, 255, 255, 0.16);
-
-  --text-primary: var(--text);
-  --text-secondary: var(--text-2);
-  --text-muted: var(--text-3);
-  --text-inverse: var(--on-brand);
-
-  --state-ok: #30D158;
-  --state-ok-soft: rgba(48, 209, 88, 0.14);
-  --state-degraded: #FFD60A;
-  --state-degraded-soft: rgba(255, 214, 10, 0.14);
-  --state-inactive: #8E8E93;
-  --state-inactive-soft: rgba(118, 118, 128, 0.18);
-
-  --danger-fg: #FF453A;
-  --danger-bg: rgba(255, 69, 58, 0.14);
-  --danger-border: rgba(255, 69, 58, 0.4);
-
-  --focus-ring: #0A84FF;
-  --focus-ring-alpha: rgba(10, 132, 255, 0.28);
-
-  --highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
-  --edge-top: rgba(255, 255, 255, 0.09);
-  --edge-bottom: rgba(255, 255, 255, 0.04);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px -12px rgba(0, 0, 0, 0.8);
-  --shadow-tile-hover: var(--shadow-card-hover);
-  --shadow-dock: 0 12px 32px -12px rgba(0, 0, 0, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
-  --shadow-brand: 0 4px 14px -4px rgba(10, 132, 255, 0.45);
-  --shadow-chip-active: none;
-  --card-border: 1px solid var(--border);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.8);
-  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-  --shadow-accent: 0 4px 14px -4px rgba(10, 132, 255, 0.45);
-  --card-border-width: 1px;
-
-  /* No ambient light fields: Apple surfaces stay flat. */
-  --aurora-a: transparent;
-  --aurora-b: transparent;
-  --aurora-c: transparent;
-  --ground-glow: transparent;
-  --spot: rgba(255, 255, 255, 0.035);
-  --spot-edge: rgba(255, 255, 255, 0.14);
-  --grain-opacity: 0;
-
-  --skeleton-base: rgba(118, 118, 128, 0.14);
-  --skeleton-shine: rgba(118, 118, 128, 0.26);
-  --scrollbar: rgba(255, 255, 255, 0.2);
-}
-
-/* --- Light: Apple light ---------------------------------------------------- */
-
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --brand: #007AFF;
-  --brand-hover: #0066D6;
-  --brand-grad: linear-gradient(#007AFF, #007AFF);
-  --brand-grad-hover: linear-gradient(#0066D6, #0066D6);
-  --brand-soft: rgba(0, 122, 255, 0.1);
-  --brand-line: rgba(0, 122, 255, 0.35);
+  --brand: #111111;
+  --brand-hover: #2A2A2A;
+  --brand-grad: linear-gradient(#111111, #111111);
+  --brand-grad-hover: linear-gradient(#2A2A2A, #2A2A2A);
+  --brand-soft: rgba(17, 17, 17, 0.06);
+  --brand-line: rgba(17, 17, 17, 0.3);
   --on-brand: #FFFFFF;
 
   --accent: var(--brand);
@@ -245,109 +114,398 @@
   --on-accent: var(--on-brand);
   --accent-gradient: var(--brand-grad);
 
-  /* systemGroupedBackground with white cells */
-  --bg: #F2F2F7;
+  --bg: #EDEEEF;
   --surface: #FFFFFF;
-  --surface-raised: #FFFFFF;
+  --surface-raised: #F6F6F7;
   --surface-solid: #FFFFFF;
-  --border: rgba(0, 0, 0, 0.07);
-  --text: #1D1D1F;
-  --text-2: #515154;
-  --text-3: #6E6E73;
+  --border: #D6D8DB;
+  --text: #111111;
+  --text-2: #45484D;
+  --text-3: #5F6368;
 
-  --fill: rgba(118, 118, 128, 0.12);
-  --fill-2: rgba(118, 118, 128, 0.08);
-  --separator: rgba(60, 60, 67, 0.22);
-  --bar-bg: rgba(250, 250, 252, 0.8);
+  --fill: rgba(17, 17, 17, 0.07);
+  --fill-2: rgba(17, 17, 17, 0.04);
+  --separator: #D6D8DB;
+  --bar-bg: #FFFFFF;
   --segment-thumb: #FFFFFF;
+  --perforation: rgba(17, 17, 17, 0.28);
 
-  /* Apple's accessible (darker) variants so text clears 4.5:1 on white. */
-  --sev-low: #0071A4;
-  --sev-low-bg: rgba(0, 113, 164, 0.1);
+  --tag-low: #2E8540;
+  --tag-low-ink: #FFFFFF;
+  --tag-medium: #F2C500;
+  --tag-medium-ink: #111111;
+  --tag-high: #C4450C;
+  --tag-high-ink: #FFFFFF;
+  --tag-critical: #D21F2A;
+  --tag-critical-ink: #FFFFFF;
+
+  --sev-low: #23703A;
+  --sev-low-bg: #E3F1E6;
   --sev-low-fg: var(--sev-low);
-  --sev-medium: #946200;
-  --sev-medium-bg: rgba(255, 204, 0, 0.16);
+  --sev-medium: #7A5C00;
+  --sev-medium-bg: #FBF1C4;
   --sev-medium-fg: var(--sev-medium);
-  --sev-high: #C93400;
-  --sev-high-bg: rgba(255, 149, 0, 0.13);
+  --sev-high: #B0400B;
+  --sev-high-bg: #FBE6DA;
   --sev-high-fg: var(--sev-high);
-  --sev-critical: #D70015;
-  --sev-critical-bg: rgba(255, 59, 48, 0.11);
+  --sev-critical: #C21F28;
+  --sev-critical-bg: #FBE3E4;
   --sev-critical-fg: var(--sev-critical);
 
-  --marker-node: #007AFF;
-  --marker-peer: #8E8E93;
+  --marker-node: #111111;
+  --marker-peer: #6B7078;
   --marker-ring: #FFFFFF;
 
-  --land: #F4F3EF;
-  --water: #B8D9F1;
-  --road-casing: #DCD9D2;
+  --land: #E3E5E2;
+  --water: #BCD2E3;
+  --road-casing: #CDD1CE;
   --road-fill: #FFFFFF;
   --road-secondary: #FFFFFF;
   --road-primary: #FFFFFF;
   --road-major: #FFFFFF;
-  --label-text: #4A4A4F;
-  --label-halo: #FFFFFF;
+  --label-text: #474B51;
+  --label-halo: #F1F2F0;
 
   --bg-canvas: var(--bg);
   --bg-surface: var(--surface);
   --bg-raised: var(--surface-raised);
   --bg-surface-raised: var(--surface-raised);
-  --bg-inset: rgba(118, 118, 128, 0.08);
-  --bg-hover: rgba(0, 0, 0, 0.04);
-  --bg-hover-subtle: rgba(0, 0, 0, 0.025);
-  --glass-bg: rgba(255, 255, 255, 0.76);
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --backdrop-bg: rgba(0, 0, 0, 0.25);
+  --bg-inset: #F3F3F4;
+  --bg-hover: rgba(17, 17, 17, 0.045);
+  --bg-hover-subtle: rgba(17, 17, 17, 0.025);
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: #D6D8DB;
+  --backdrop-bg: rgba(17, 17, 17, 0.35);
 
-  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-subtle: #E4E5E7;
   --border-default: var(--border);
-  --border-strong: rgba(0, 0, 0, 0.16);
+  --border-strong: #B9BCC1;
 
   --text-primary: var(--text);
   --text-secondary: var(--text-2);
   --text-muted: var(--text-3);
   --text-inverse: var(--on-brand);
 
-  --state-ok: #248A3D;
-  --state-ok-soft: rgba(52, 199, 89, 0.13);
-  --state-degraded: #946200;
-  --state-degraded-soft: rgba(255, 204, 0, 0.16);
-  --state-inactive: #6E6E73;
-  --state-inactive-soft: rgba(118, 118, 128, 0.1);
+  --state-ok: #23703A;
+  --state-ok-soft: #E3F1E6;
+  --state-degraded: #7A5C00;
+  --state-degraded-soft: #FBF1C4;
+  --state-inactive: #5F6368;
+  --state-inactive-soft: #EEEFF0;
 
-  --danger-fg: #D70015;
-  --danger-bg: rgba(255, 59, 48, 0.1);
-  --danger-border: rgba(255, 59, 48, 0.35);
+  --danger-fg: #C21F28;
+  --danger-bg: #FBE3E4;
+  --danger-border: #EFB3B6;
 
-  --focus-ring: #007AFF;
-  --focus-ring-alpha: rgba(0, 122, 255, 0.22);
+  --focus-ring: #111111;
+  --focus-ring-alpha: rgba(17, 17, 17, 0.14);
 
-  --highlight: inset 0 0.5px 0 rgba(255, 255, 255, 1);
-  --edge-top: rgba(0, 0, 0, 0.05);
-  --edge-bottom: rgba(0, 0, 0, 0.09);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px -6px rgba(0, 0, 0, 0.08);
-  --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 28px -12px rgba(0, 0, 0, 0.16);
+  --highlight: none;
+  --edge-top: #D6D8DB;
+  --edge-bottom: #D6D8DB;
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.05);
+  --shadow-card-hover: 0 1px 2px rgba(17, 17, 17, 0.06), 0 10px 22px -12px rgba(17, 17, 17, 0.22);
   --shadow-tile-hover: var(--shadow-card-hover);
-  --shadow-dock: 0 10px 30px -10px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
-  --shadow-brand: 0 4px 12px -4px rgba(0, 122, 255, 0.4);
+  --shadow-dock: 0 10px 26px -12px rgba(17, 17, 17, 0.25);
+  --shadow-brand: none;
   --shadow-chip-active: none;
   --card-border: 1px solid var(--border);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 8px 22px -10px rgba(0, 0, 0, 0.16);
-  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
-  --shadow-accent: 0 4px 12px -4px rgba(0, 122, 255, 0.4);
+  --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.06);
+  --shadow-md: 0 8px 22px -10px rgba(17, 17, 17, 0.2);
+  --shadow-lg: 0 28px 56px -20px rgba(17, 17, 17, 0.3);
+  --shadow-accent: none;
   --card-border-width: 1px;
 
   --aurora-a: transparent;
   --aurora-b: transparent;
   --aurora-c: transparent;
   --ground-glow: transparent;
-  --spot: rgba(0, 0, 0, 0.02);
-  --spot-edge: rgba(0, 0, 0, 0.1);
+  --spot: transparent;
+  --spot-edge: var(--border-strong);
   --grain-opacity: 0;
 
-  --skeleton-base: #E8E8ED;
-  --skeleton-shine: #F5F5F7;
-  --scrollbar: rgba(0, 0, 0, 0.2);
+  --skeleton-base: #E6E7E9;
+  --skeleton-shine: #F4F4F5;
+  --scrollbar: rgba(17, 17, 17, 0.22);
+}
+
+/* --- Night: charcoal and graphite tags ----------------------------------------- */
+/* Follows the OS until the operator picks a theme, then the explicit block. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  
+    /* Action is ink: white on charcoal. The -grad tokens stay so older rules
+       resolve, as solid fills. */
+    --brand: #F1F1EF;
+    --brand-hover: #FFFFFF;
+    --brand-grad: linear-gradient(#F1F1EF, #F1F1EF);
+    --brand-grad-hover: linear-gradient(#FFFFFF, #FFFFFF);
+    --brand-soft: rgba(241, 241, 239, 0.08);
+    --brand-line: rgba(241, 241, 239, 0.3);
+    --on-brand: #111111;
+  
+    --accent: var(--brand);
+    --accent-hover: var(--brand-hover);
+    --accent-soft: var(--brand-soft);
+    --accent-subtle: var(--brand-soft);
+    --accent-border: var(--brand-line);
+    --accent-contrast: var(--on-brand);
+    --on-accent: var(--on-brand);
+    --accent-gradient: var(--brand-grad);
+  
+    --bg: #141516;
+    --surface: #1D1E21;
+    --surface-raised: #26282C;
+    --surface-solid: #1D1E21;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #F1F1EF;
+    --text-2: #B6B9BE;
+    --text-3: #92969D;
+  
+    --fill: rgba(255, 255, 255, 0.08);
+    --fill-2: rgba(255, 255, 255, 0.05);
+    --separator: rgba(255, 255, 255, 0.1);
+    --bar-bg: #1D1E21;
+    --segment-thumb: #3A3D42;
+    --perforation: rgba(255, 255, 255, 0.22);
+  
+    /* Tag stubs: fill and the ink set on it. */
+    --tag-low: #3FAE62;
+    --tag-low-ink: #0C1A10;
+    --tag-medium: #F2C500;
+    --tag-medium-ink: #111111;
+    --tag-high: #EF6A1F;
+    --tag-high-ink: #111111;
+    --tag-critical: #EC4B50;
+    --tag-critical-ink: #111111;
+  
+    --sev-low: #5CC27D;
+    --sev-low-bg: rgba(63, 174, 98, 0.14);
+    --sev-low-fg: var(--sev-low);
+    --sev-medium: #F2C94C;
+    --sev-medium-bg: rgba(242, 197, 0, 0.13);
+    --sev-medium-fg: var(--sev-medium);
+    --sev-high: #F58A4C;
+    --sev-high-bg: rgba(239, 106, 31, 0.15);
+    --sev-high-fg: var(--sev-high);
+    --sev-critical: #F26D71;
+    --sev-critical-bg: rgba(236, 75, 80, 0.15);
+    --sev-critical-fg: var(--sev-critical);
+  
+    --marker-node: #F1F1EF;
+    --marker-peer: #92969D;
+    --marker-ring: #141516;
+  
+    --land: #1B1D1F;
+    --water: #1F2B33;
+    --road-casing: #1B1D1F;
+    --road-fill: #2B2E32;
+    --road-secondary: #2B2E32;
+    --road-primary: #363A3F;
+    --road-major: #43474D;
+    --label-text: #9DA2A8;
+    --label-halo: #1B1D1F;
+  
+    --bg-canvas: var(--bg);
+    --bg-surface: var(--surface);
+    --bg-raised: var(--surface-raised);
+    --bg-surface-raised: var(--surface-raised);
+    --bg-inset: rgba(255, 255, 255, 0.04);
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --bg-hover-subtle: rgba(255, 255, 255, 0.035);
+    --glass-bg: rgba(29, 30, 33, 0.94);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --backdrop-bg: rgba(0, 0, 0, 0.6);
+  
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: var(--border);
+    --border-strong: rgba(255, 255, 255, 0.18);
+  
+    --text-primary: var(--text);
+    --text-secondary: var(--text-2);
+    --text-muted: var(--text-3);
+    --text-inverse: var(--on-brand);
+  
+    --state-ok: #5CC27D;
+    --state-ok-soft: rgba(63, 174, 98, 0.14);
+    --state-degraded: #F2C94C;
+    --state-degraded-soft: rgba(242, 197, 0, 0.13);
+    --state-inactive: #92969D;
+    --state-inactive-soft: rgba(255, 255, 255, 0.06);
+  
+    --danger-fg: #F26D71;
+    --danger-bg: rgba(236, 75, 80, 0.13);
+    --danger-border: rgba(236, 75, 80, 0.4);
+  
+    --focus-ring: #F1F1EF;
+    --focus-ring-alpha: rgba(241, 241, 239, 0.18);
+  
+    --highlight: none;
+    --edge-top: rgba(255, 255, 255, 0.09);
+    --edge-bottom: rgba(255, 255, 255, 0.09);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 22px -12px rgba(0, 0, 0, 0.7);
+    --shadow-tile-hover: var(--shadow-card-hover);
+    --shadow-dock: 0 12px 28px -12px rgba(0, 0, 0, 0.7);
+    --shadow-brand: none;
+    --shadow-chip-active: none;
+    --card-border: 1px solid var(--border);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 22px -10px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 28px 56px -20px rgba(0, 0, 0, 0.8);
+    --shadow-accent: none;
+    --card-border-width: 1px;
+  
+    --aurora-a: transparent;
+    --aurora-b: transparent;
+    --aurora-c: transparent;
+    --ground-glow: transparent;
+    --spot: transparent;
+    --spot-edge: var(--border-strong);
+    --grain-opacity: 0;
+  
+    --skeleton-base: rgba(255, 255, 255, 0.05);
+    --skeleton-shine: rgba(255, 255, 255, 0.1);
+    --scrollbar: rgba(255, 255, 255, 0.2);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Action is ink: white on charcoal. The -grad tokens stay so older rules
+     resolve, as solid fills. */
+  --brand: #F1F1EF;
+  --brand-hover: #FFFFFF;
+  --brand-grad: linear-gradient(#F1F1EF, #F1F1EF);
+  --brand-grad-hover: linear-gradient(#FFFFFF, #FFFFFF);
+  --brand-soft: rgba(241, 241, 239, 0.08);
+  --brand-line: rgba(241, 241, 239, 0.3);
+  --on-brand: #111111;
+
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
+  --accent-soft: var(--brand-soft);
+  --accent-subtle: var(--brand-soft);
+  --accent-border: var(--brand-line);
+  --accent-contrast: var(--on-brand);
+  --on-accent: var(--on-brand);
+  --accent-gradient: var(--brand-grad);
+
+  --bg: #141516;
+  --surface: #1D1E21;
+  --surface-raised: #26282C;
+  --surface-solid: #1D1E21;
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #F1F1EF;
+  --text-2: #B6B9BE;
+  --text-3: #92969D;
+
+  --fill: rgba(255, 255, 255, 0.08);
+  --fill-2: rgba(255, 255, 255, 0.05);
+  --separator: rgba(255, 255, 255, 0.1);
+  --bar-bg: #1D1E21;
+  --segment-thumb: #3A3D42;
+  --perforation: rgba(255, 255, 255, 0.22);
+
+  /* Tag stubs: fill and the ink set on it. */
+  --tag-low: #3FAE62;
+  --tag-low-ink: #0C1A10;
+  --tag-medium: #F2C500;
+  --tag-medium-ink: #111111;
+  --tag-high: #EF6A1F;
+  --tag-high-ink: #111111;
+  --tag-critical: #EC4B50;
+  --tag-critical-ink: #111111;
+
+  --sev-low: #5CC27D;
+  --sev-low-bg: rgba(63, 174, 98, 0.14);
+  --sev-low-fg: var(--sev-low);
+  --sev-medium: #F2C94C;
+  --sev-medium-bg: rgba(242, 197, 0, 0.13);
+  --sev-medium-fg: var(--sev-medium);
+  --sev-high: #F58A4C;
+  --sev-high-bg: rgba(239, 106, 31, 0.15);
+  --sev-high-fg: var(--sev-high);
+  --sev-critical: #F26D71;
+  --sev-critical-bg: rgba(236, 75, 80, 0.15);
+  --sev-critical-fg: var(--sev-critical);
+
+  --marker-node: #F1F1EF;
+  --marker-peer: #92969D;
+  --marker-ring: #141516;
+
+  --land: #1B1D1F;
+  --water: #1F2B33;
+  --road-casing: #1B1D1F;
+  --road-fill: #2B2E32;
+  --road-secondary: #2B2E32;
+  --road-primary: #363A3F;
+  --road-major: #43474D;
+  --label-text: #9DA2A8;
+  --label-halo: #1B1D1F;
+
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-raised: var(--surface-raised);
+  --bg-surface-raised: var(--surface-raised);
+  --bg-inset: rgba(255, 255, 255, 0.04);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-hover-subtle: rgba(255, 255, 255, 0.035);
+  --glass-bg: rgba(29, 30, 33, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --backdrop-bg: rgba(0, 0, 0, 0.6);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: var(--border);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-inverse: var(--on-brand);
+
+  --state-ok: #5CC27D;
+  --state-ok-soft: rgba(63, 174, 98, 0.14);
+  --state-degraded: #F2C94C;
+  --state-degraded-soft: rgba(242, 197, 0, 0.13);
+  --state-inactive: #92969D;
+  --state-inactive-soft: rgba(255, 255, 255, 0.06);
+
+  --danger-fg: #F26D71;
+  --danger-bg: rgba(236, 75, 80, 0.13);
+  --danger-border: rgba(236, 75, 80, 0.4);
+
+  --focus-ring: #F1F1EF;
+  --focus-ring-alpha: rgba(241, 241, 239, 0.18);
+
+  --highlight: none;
+  --edge-top: rgba(255, 255, 255, 0.09);
+  --edge-bottom: rgba(255, 255, 255, 0.09);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 22px -12px rgba(0, 0, 0, 0.7);
+  --shadow-tile-hover: var(--shadow-card-hover);
+  --shadow-dock: 0 12px 28px -12px rgba(0, 0, 0, 0.7);
+  --shadow-brand: none;
+  --shadow-chip-active: none;
+  --card-border: 1px solid var(--border);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 22px -10px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 28px 56px -20px rgba(0, 0, 0, 0.8);
+  --shadow-accent: none;
+  --card-border-width: 1px;
+
+  --aurora-a: transparent;
+  --aurora-b: transparent;
+  --aurora-c: transparent;
+  --ground-glow: transparent;
+  --spot: transparent;
+  --spot-edge: var(--border-strong);
+  --grain-opacity: 0;
+
+  --skeleton-base: rgba(255, 255, 255, 0.05);
+  --skeleton-shine: rgba(255, 255, 255, 0.1);
+  --scrollbar: rgba(255, 255, 255, 0.2);
 }

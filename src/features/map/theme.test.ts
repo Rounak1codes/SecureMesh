@@ -143,17 +143,19 @@ test("the map defines no theme of its own", () => {
 });
 
 test("severity colours come from the incident tokens, not from map ones", () => {
-  // The map must not disagree with the incident table about how serious
-  // something is, so it reads the same tokens the badges do.
-  const markers = readFileSync(
-    join(dirname(fileURLToPath(import.meta.url)), "markers.ts"),
-    "utf8",
-  );
+  // The map must not disagree with the incident list about how serious
+  // something is. Incidents show severity on a tag stub, so a marker reads
+  // the exact token the matching stub does.
+  const here = dirname(fileURLToPath(import.meta.url));
+  const markers = readFileSync(join(here, "markers.ts"), "utf8");
+  const workspaceCss = readFileSync(join(here, "../../styles/workspace.css"), "utf8");
 
   for (const severity of ["low", "medium", "high", "critical"]) {
+    const stub = new RegExp(`\\.tag--${severity}\\s*\\{[^}]*--stub:\\s*(var\\(--[a-z-]+\\))`).exec(workspaceCss);
+    assert.ok(stub, `.tag--${severity} stub colour not found`);
     assert.ok(
-      markers.includes(`var(--sev-${severity}-fg)`),
-      `${severity} does not use the existing severity token`,
+      markers.includes(stub[1]),
+      `${severity} marker does not use the stub token ${stub[1]}`,
     );
   }
 });

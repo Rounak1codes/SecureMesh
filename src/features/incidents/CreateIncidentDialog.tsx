@@ -1,6 +1,7 @@
 import { XIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Alert } from "../../components/Alert";
+import { SEVERITY_WORD } from "../../lib/tagLabels";
 import {
   CoreError,
   createIncident,
@@ -276,23 +277,28 @@ export function CreateIncidentDialog({ onClose, onCreated }: CreateIncidentDialo
               </span>
             </div>
 
-            <div className="field">
-              <label className="field__label" htmlFor="incident-severity">
-                Severity
-              </label>
-              <select
-                id="incident-severity"
-                className="select"
-                value={severity}
-                onChange={(event) => setSeverity(event.target.value as Severity)}
-              >
+            {/* Native radios, drawn as the four triage tags: arrow keys and
+                screen readers behave as they would for any radio group. */}
+            <fieldset className="field severity-pick">
+              <legend className="field__label">Severity</legend>
+              <div className="severity-pick__row">
                 {SEVERITIES.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
+                  <label
+                    key={option}
+                    className={`severity-pick__tag tag--${option.toLowerCase()}`}
+                  >
+                    <input
+                      type="radio"
+                      name="incident-severity"
+                      value={option}
+                      checked={severity === option}
+                      onChange={() => setSeverity(option)}
+                    />
+                    <span>{SEVERITY_WORD[option]}</span>
+                  </label>
                 ))}
-              </select>
-            </div>
+              </div>
+            </fieldset>
 
             {/* Location is captured on request only — never when the form
                 opens — and what is shown here is exactly what will be stored. */}

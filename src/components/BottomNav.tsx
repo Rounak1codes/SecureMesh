@@ -1,6 +1,18 @@
-import { BroadcastIcon, ChatCircleDotsIcon, MapTrifoldIcon, UserIcon, WarningIcon, type Icon } from "@phosphor-icons/react";
+import {
+  BrainIcon, BroadcastIcon, IdentificationCardIcon, MapTrifoldIcon, TagIcon,
+  type Icon,
+} from "@phosphor-icons/react";
+import { BrandMark } from "./BrandMark";
 
 export type NavTab = "map" | "incidents" | "mesh" | "intel" | "node";
+
+export const NAV_LABELS: Record<NavTab, string> = {
+  map: "Map",
+  incidents: "Incidents",
+  mesh: "Mesh network",
+  intel: "Intelligence",
+  node: "My node",
+};
 
 interface BottomNavProps {
   activeTab: NavTab;
@@ -9,107 +21,46 @@ interface BottomNavProps {
   unapprovedPeersCount?: number;
 }
 
-interface NavItem {
-  id: NavTab;
-  label: string;
-  badge?: number;
-  icon: Icon;
-}
+const ITEMS: { id: NavTab; compactLabel: string; icon: Icon }[] = [
+  { id: "map", compactLabel: "Map", icon: MapTrifoldIcon },
+  { id: "incidents", compactLabel: "Incidents", icon: TagIcon },
+  { id: "mesh", compactLabel: "Mesh", icon: BroadcastIcon },
+  { id: "intel", compactLabel: "AI Intel", icon: BrainIcon },
+  { id: "node", compactLabel: "My Node", icon: IdentificationCardIcon },
+];
 
-/**
- * District UI floating bottom navigation dock featuring:
- * - Frosted glassmorphism container with specular border
- * - Spring-physics animated sliding capsule indicator
- * - Dual-state crisp vector iconography with active micro-accents
- * - Tactile micro-interactions and knockout pill notification badges
- */
-export function BottomNav({
-  activeTab,
-  onChange,
-  pendingSyncCount = 0,
-  unapprovedPeersCount = 0,
-}: BottomNavProps) {
-  const items: NavItem[] = [
-    {
-      id: "map",
-      label: "Map",
-      icon: MapTrifoldIcon,
-    },
-    {
-      id: "incidents",
-      label: "Incidents",
-      badge: pendingSyncCount > 0 ? pendingSyncCount : undefined,
-      icon: WarningIcon,
-    },
-    {
-      id: "mesh",
-      label: "Mesh",
-      badge: unapprovedPeersCount > 0 ? unapprovedPeersCount : undefined,
-      icon: BroadcastIcon,
-    },
-    {
-      id: "intel",
-      label: "AI Intel",
-      icon: ChatCircleDotsIcon,
-    },
-    {
-      id: "node",
-      label: "My Node",
-      icon: UserIcon,
-    },
-  ];
-
-  const activeIndex = items.findIndex((item) => item.id === activeTab);
-  const safeIndex = activeIndex >= 0 ? activeIndex : 0;
-
+/** A labelled sidebar on wide windows and a bottom dock in compact ones. */
+export function BottomNav({ activeTab, onChange, pendingSyncCount = 0, unapprovedPeersCount = 0 }: BottomNavProps) {
+  const badges: Partial<Record<NavTab, number>> = {
+    incidents: pendingSyncCount,
+    mesh: unapprovedPeersCount,
+  };
   return (
-    <nav
-      className="district-bottom-dock ixigo-bottom-dock"
-      aria-label="Tactical Navigation"
-      role="navigation"
-    >
-      <div
-        className="district-bottom-dock__bar ixigo-bottom-dock__bar"
-        style={{ "--active-index": safeIndex } as React.CSSProperties}
-        role="tablist"
-      >
-        {/* Animated sliding capsule indicator */}
-        <div
-          className="district-bottom-dock__indicator"
-          aria-hidden="true"
-        />
-
-        {items.map((item) => {
-          const isActive = activeTab === item.id;
+    <nav className="workspace-nav" aria-label="Main">
+      <div className="workspace-nav__brand">
+        <BrandMark />
+        <strong>SecureMesh</strong>
+      </div>
+      <div className="workspace-nav__items">
+        {ITEMS.map(({ id, compactLabel, icon: ItemIcon }) => {
+          const badge = badges[id] ?? 0;
+          const active = activeTab === id;
           return (
             <button
-              key={item.id}
+              key={id}
               type="button"
-              className={`district-bottom-dock__tab ixigo-bottom-dock__tab ${
-                isActive ? "district-bottom-dock__tab--active ixigo-bottom-dock__tab--active" : ""
-              }`}
-              onClick={() => onChange(item.id)}
-              aria-selected={isActive}
-              role="tab"
-              id={`tab-${item.id}`}
-              aria-controls={`panel-${item.id}`}
+              id={`tab-${id}`}
+              className={`workspace-nav__item${active ? " workspace-nav__item--active" : ""}`}
+              aria-current={active ? "page" : undefined}
+              onClick={() => onChange(id)}
             >
-              <div className="district-bottom-dock__icon-box ixigo-bottom-dock__icon-box">
-                <item.icon size={21} weight={isActive ? "fill" : "regular"} className="district-icon" aria-hidden="true" />
-                {item.badge !== undefined && item.badge > 0 && (
-                  <span
-                    className="district-bottom-dock__badge ixigo-bottom-dock__badge"
-                    aria-label={`${item.badge} notifications`}
-                  >
-                    {item.badge > 99 ? "99+" : item.badge}
-                  </span>
-                )}
-              </div>
-              <span className="district-bottom-dock__label ixigo-bottom-dock__label">
-                {item.label}
-              </span>
-              {isActive && (
-                <span className="district-bottom-dock__dot" aria-hidden="true" />
+              <ItemIcon size={20} weight={active ? "fill" : "regular"} aria-hidden="true" />
+              <span className="workspace-nav__full-label">{NAV_LABELS[id]}</span>
+              <span className="workspace-nav__compact-label">{compactLabel}</span>
+              {badge > 0 && (
+                <span className="workspace-nav__badge" aria-label={`${badge} pending`}>
+                  {badge > 99 ? "99+" : badge}
+                </span>
               )}
             </button>
           );

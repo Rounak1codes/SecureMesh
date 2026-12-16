@@ -1,9 +1,9 @@
 import { EyeIcon, FlagIcon, LockSimpleIcon, MapTrifoldIcon, XIcon } from "@phosphor-icons/react";
 import { useState, useEffect } from "react";
-import { SeverityBadge } from "../../components/SeverityBadge";
 import { SyncStatusBadge } from "../../components/SyncStatusBadge";
 import { EncryptedId } from "../../components/EncryptedId";
 import { formatAccuracy, formatTimestamp } from "../../lib/format";
+import { SEVERITY_WORD } from "../../lib/tagLabels";
 import type {
   Incident,
   IncidentLocationSource,
@@ -115,7 +115,7 @@ export function IncidentDetailsDialog({
           <h2 className="dialog__title" id="incident-details-title">
             Incident detail
           </h2>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div className="dialog__header-actions">
             <button
               type="button"
               className={`dialog__visibility-pill ${
@@ -157,8 +157,27 @@ export function IncidentDetailsDialog({
         </header>
 
         <div className="dialog__body">
-          <dl className="detail-list">
+          {/* The record itself, as its tag: what was reported, and how serious. */}
+          <div className={`detail-tag tag--${incident.severity.toLowerCase()}`}>
+            <p className="detail-tag__text">{incident.description}</p>
+            <span className="detail-tag__stub">
+              <span className="visually-hidden">Severity: </span>
+              <span>{SEVERITY_WORD[incident.severity]}</span>
+            </span>
+          </div>
+
+          <dl className="detail-list detail-list--facts">
             <div>
+              <dt>Recorded at</dt>
+              <dd>{formatTimestamp(incident.createdAt)}</dd>
+            </div>
+            <div>
+              <dt>Sync</dt>
+              <dd>
+                <SyncStatusBadge status={incident.syncStatus} />
+              </dd>
+            </div>
+            <div className="detail-list__wide">
               <dt>Incident ID</dt>
               <dd className="mono">
                 <EncryptedId
@@ -169,17 +188,7 @@ export function IncidentDetailsDialog({
                 />
               </dd>
             </div>
-            <div>
-              <dt>Severity</dt>
-              <dd>
-                <SeverityBadge severity={incident.severity} />
-              </dd>
-            </div>
-            <div>
-              <dt>Description</dt>
-              <dd>{incident.description}</dd>
-            </div>
-            <div>
+            <div className="detail-list__wide">
               <dt>Recorded by</dt>
               <dd className="mono">
                 <EncryptedId
@@ -189,16 +198,6 @@ export function IncidentDetailsDialog({
                   showCopy
                   visible={showPlainIds ? true : undefined}
                 />
-              </dd>
-            </div>
-            <div>
-              <dt>Recorded at</dt>
-              <dd>{formatTimestamp(incident.createdAt)}</dd>
-            </div>
-            <div>
-              <dt>Sync</dt>
-              <dd>
-                <SyncStatusBadge status={incident.syncStatus} />
               </dd>
             </div>
           </dl>

@@ -14,8 +14,8 @@
       {
         "label": "main",
         "title": "SecureMesh Node",
-        "width": 480,
-        "height": 840,
+        "width": 1280,
+        "height": 800,
         "minWidth": 360,
         "minHeight": 480,
         "resizable": true

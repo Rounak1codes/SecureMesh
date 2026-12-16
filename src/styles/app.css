@@ -4025,9 +4025,6 @@ textarea {
 [data-theme="dark"] .ixigo-transit-card:hover,
 :root:not([data-theme="light"]) .ixigo-transit-card:hover {
   background: var(--surface-raised);
-  box-shadow: none;
-}
-  background: var(--surface-raised);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);

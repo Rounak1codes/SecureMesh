@@ -97,12 +97,12 @@ test("hasPosition agrees with marker production", () => {
 });
 
 test("every severity maps to an existing theme token", () => {
-  // The map must not invent a second severity scale. These are the tokens
-  // already defined in src/styles/tokens.css and used by the incident table.
+  // The map must not invent a second severity scale. Markers read the tag
+  // fills in src/styles/tokens.css, the same ones the incident tag stubs use.
   const severities: Severity[] = ["LOW", "MEDIUM", "HIGH", "CRITICAL"];
 
   for (const severity of severities) {
-    assert.ok(SEVERITY_TOKEN[severity].startsWith("var(--sev-"));
+    assert.equal(SEVERITY_TOKEN[severity], `var(--tag-${severity.toLowerCase()})`);
     assert.ok(SEVERITY_RADIUS[severity] > 0);
   }
 

@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { Alert } from "../components/Alert";
 import { BottomNav, type NavTab } from "../components/BottomNav";
 import { CountUp } from "../components/CountUp";
-import { GraphIcon, MagnifyingGlassIcon, MapPinIcon, PlusIcon, SparkleIcon, WarningDiamondIcon, WifiHighIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, MagnifyingGlassIcon, PlusIcon, SparkleIcon, XIcon } from "@phosphor-icons/react";
+import { SEVERITY_WORD, SYNC_WORD } from "../lib/tagLabels";
 import { Panel } from "../components/Panel";
 import { EncryptedId } from "../components/EncryptedId";
 import { NodeHeader } from "../features/dashboard/NodeHeader";
@@ -205,6 +206,7 @@ export function DashboardPage() {
   }, [incidents]);
 
   const pendingCount = network?.pendingSync ?? 0;
+  const hasOverviewData = network !== null;
   const unapprovedPeersCount = peers.filter((p) => p.trustState === "PENDING").length;
 
   const handleLocateOnMap = useCallback((incident: Incident) => {
@@ -248,7 +250,9 @@ export function DashboardPage() {
       <NodeHeader
         identity={identity}
         network={network}
+        activeTab={activeTab}
         onOpenAi={() => setAiDrawerOpen(true)}
+        onReport={() => setDialogOpen(true)}
         onEditName={handleOpenEditName}
         callSign={callSign}
       />
@@ -260,7 +264,31 @@ export function DashboardPage() {
         <div
           className={`mobile-view mobile-view--map ${activeTab === "map" ? "mobile-view--active" : "mobile-view--hidden"}`}
         >
-          <div className="mobile-map-container">
+          <section className="ops-map" aria-label="Map">
+            <div className="ops-strip" role="group" aria-label="Node status">
+              <button type="button" className="ops-stat" onClick={() => setActiveTab("incidents")} aria-label={`${incidents.length} incidents, open incident feed`}>
+                {hasOverviewData ? <CountUp className="ops-stat__val" value={incidents.length} /> : <span className="ops-stat__val">—</span>}
+                <span className="ops-stat__lbl">Incidents</span>
+              </button>
+              <button type="button" className="ops-stat" onClick={() => setActiveTab("mesh")} aria-label={`${peers.length} mesh nodes, open mesh network`}>
+                {hasOverviewData ? <CountUp className="ops-stat__val" value={peers.length} /> : <span className="ops-stat__val">—</span>}
+                <span className="ops-stat__lbl">Mesh nodes</span>
+              </button>
+              <button type="button" className="ops-stat" onClick={() => setActiveTab("mesh")} aria-label={`${network?.connectedPeers ?? 0} connected peers, open mesh network`}>
+                {hasOverviewData ? <CountUp className="ops-stat__val" value={network?.connectedPeers ?? 0} /> : <span className="ops-stat__val">—</span>}
+                <span className="ops-stat__lbl">Connected</span>
+              </button>
+              <button
+                type="button"
+                className={`ops-stat${pendingCount > 0 ? " ops-stat--pending" : ""}`}
+                onClick={() => setActiveTab("mesh")}
+                aria-label={`${pendingCount} records pending sync, open mesh network`}
+              >
+                {hasOverviewData ? <CountUp className="ops-stat__val" value={pendingCount} /> : <span className="ops-stat__val">—</span>}
+                <span className="ops-stat__lbl">Pending sync</span>
+              </button>
+            </div>
+            <div className="mobile-map-container">
             <TacticalMap
               incidents={incidents}
               peers={peers}
@@ -276,116 +304,100 @@ export function DashboardPage() {
                 setDetailsOpen(false);
               }}
             />
-          </div>
+            </div>
+          </section>
 
-          {/* Tactical Overview Strip directly below the map */}
-          <div className="map-tactical-strip">
-            <div className="map-stat-chip">
-              <span className="map-stat-chip__icon">
-                <WarningDiamondIcon size={18} weight="duotone" aria-hidden="true" />
-              </span>
-              <div className="map-stat-chip__content">
-                <CountUp className="map-stat-chip__val" value={incidents.length} />
-                <span className="map-stat-chip__lbl">Incidents</span>
-              </div>
-            </div>
-            <div className="map-stat-chip">
-              <span className="map-stat-chip__icon">
-                <GraphIcon size={18} weight="duotone" aria-hidden="true" />
-              </span>
-              <div className="map-stat-chip__content">
-                <CountUp className="map-stat-chip__val" value={peers.length} />
-                <span className="map-stat-chip__lbl">Mesh Nodes</span>
-              </div>
-            </div>
-            <div className="map-stat-chip">
-              <span className="map-stat-chip__icon">
-                <WifiHighIcon size={18} weight="duotone" aria-hidden="true" />
-              </span>
-              <div className="map-stat-chip__content">
-                <CountUp className="map-stat-chip__val" value={network?.connectedPeers ?? 0} />
-                <span className="map-stat-chip__lbl">Connected</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Incident Quick Details Card when selected */}
-          {selected ? (
-            <div className="map-selected-card">
-              <div className="map-selected-card__header">
-                <div className="map-selected-card__badge-row">
-                  <span className={`badge badge--severity badge--${selected.severity.toLowerCase()}`}>
-                    {selected.severity}
-                  </span>
-                  <span className="map-selected-card__id">
-                    <EncryptedId id={selected.id} lead={6} tail={4} />
-                  </span>
-                  <span className="map-selected-card__time">
-                    {formatRelative(selected.createdAt)}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="map-selected-card__close"
-                  onClick={() => setSelected(null)}
-                  aria-label="Dismiss preview"
-                >
-                  ✕
-                </button>
-              </div>
-              <p className="map-selected-card__desc">{selected.description}</p>
-              <div className="map-selected-card__footer">
-                <span className="map-selected-card__geo">
-                  {selected.latitude != null && selected.longitude != null ? (
-                    <>
-                      <MapPinIcon size={13} weight="duotone" aria-hidden="true" />
-                      {selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}
-                    </>
-                  ) : (
-                    "No GPS fix"
-                  )}
-                </span>
-                <div className="map-selected-card__actions">
+          <aside className="ops-side" aria-label="Incidents on the map">
+            {selected ? (
+              <article className={`ops-selected tag tag--${selected.severity.toLowerCase()}`}>
+                <div className="tag__body">
+                  <div className="ops-selected__top">
+                    <span className="ops-selected__kicker">Selected on map</span>
+                    <button
+                      type="button"
+                      className="ops-selected__close"
+                      onClick={() => setSelected(null)}
+                      aria-label="Dismiss preview"
+                    >
+                      <XIcon size={15} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <p className="ops-selected__desc">{selected.description}</p>
+                  <dl className="ops-selected__facts">
+                    <div><dt>Record</dt><dd><EncryptedId id={selected.id} lead={6} tail={4} /></dd></div>
+                    <div><dt>Reported</dt><dd>{formatRelative(selected.createdAt)}</dd></div>
+                    <div>
+                      <dt>Position</dt>
+                      <dd>
+                        {selected.latitude != null && selected.longitude != null
+                          ? `${selected.latitude.toFixed(5)}, ${selected.longitude.toFixed(5)}`
+                          : "No GPS fix"}
+                      </dd>
+                    </div>
+                  </dl>
                   <button
                     type="button"
-                    className="button button--primary button--compact"
+                    className="button button--primary ops-selected__open"
                     onClick={() => {
                       setActiveTab("incidents");
                       setDetailsOpen(true);
                     }}
                   >
-                    View Record →
+                    View record <ArrowRightIcon size={15} weight="bold" aria-hidden="true" />
                   </button>
                 </div>
-              </div>
-            </div>
-          ) : (
-            <div className="map-recent-strip">
-              <div className="map-recent-strip__header">
-                <span className="map-recent-strip__title">Quick Incident Pointers</span>
-                <span className="map-recent-strip__subtitle">Tap to locate on map</span>
-              </div>
-              <div className="map-recent-strip__list">
-                {incidents.slice(0, 3).map((inc) => (
-                  <button
-                    key={inc.id}
-                    type="button"
-                    className="map-recent-item"
-                    onClick={() => setSelected(inc)}
-                  >
-                    <span className={`badge badge--severity badge--${inc.severity.toLowerCase()}`}>
-                      {inc.severity}
-                    </span>
-                    <span className="map-recent-item__desc">{inc.description}</span>
-                    <span className="map-recent-item__time">{formatRelative(inc.createdAt)}</span>
+                <span className="tag__stub" aria-label={`Severity ${selected.severity}`}>
+                  <span>{SEVERITY_WORD[selected.severity]}</span>
+                </span>
+              </article>
+            ) : (
+              <>
+                <header className="ops-side__head">
+                  <h2>Recent incidents</h2>
+                  <span>
+                    {incidents.length === 0
+                      ? "None recorded"
+                      : `Latest ${Math.min(4, incidents.length)} of ${incidents.length}`}
+                  </span>
+                </header>
+                <div className="ops-side__list">
+                  {incidents.slice(0, 4).map((inc, index) => (
+                    <button
+                      key={inc.id}
+                      type="button"
+                      className={`tag tag--${inc.severity.toLowerCase()}`}
+                      style={{ "--i": index } as CSSProperties}
+                      onClick={() => setSelected(inc)}
+                    >
+                      <span className="tag__body">
+                        <span className="tag__title">{inc.description}</span>
+                        <span className="tag__meta">
+                          <span>{formatRelative(inc.createdAt)}</span>
+                          <span>{SYNC_WORD[inc.syncStatus]}</span>
+                        </span>
+                      </span>
+                      <span className="tag__stub"><span>{SEVERITY_WORD[inc.severity]}</span></span>
+                    </button>
+                  ))}
+                  {incidents.length === 0 && (
+                    <div className="ops-empty">
+                      <strong>{hasOverviewData ? "No incidents yet" : "Waiting for the local core"}</strong>
+                      <span>
+                        {hasOverviewData
+                          ? "Reports appear here as soon as they are recorded."
+                          : "Incident records appear once the core is available."}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                {incidents.length > 0 && (
+                  <button type="button" className="ops-side__link" onClick={() => setActiveTab("incidents")}>
+                    All incidents <ArrowRightIcon size={15} aria-hidden="true" />
                   </button>
-                ))}
-                {incidents.length === 0 && (
-                  <div className="map-recent-empty">No incidents reported in local mesh</div>
                 )}
-              </div>
-            </div>
-          )}
+              </>
+            )}
+          </aside>
         </div>
 
         {/* 2. INCIDENTS VIEW */}
@@ -393,7 +405,7 @@ export function DashboardPage() {
           <div className="mobile-view mobile-view--scrollable">
             <div className="mobile-section-header">
               <div className="mobile-section-header__title-row">
-                <h2 className="mobile-section-title">Incident Feed</h2>
+                <h2 className="mobile-section-title">Incident feed</h2>
                 <span className="mobile-section-subtitle">
                   {incidents.length} stored · {pendingCount} awaiting sync
                 </span>
@@ -481,7 +493,7 @@ export function DashboardPage() {
         {activeTab === "mesh" && (
           <div className="mobile-view mobile-view--scrollable">
             <div className="mobile-section-header">
-              <h2 className="mobile-section-title">Mesh Network</h2>
+              <h2 className="mobile-section-title">Mesh network</h2>
               <span className="mobile-section-subtitle">
                 {peers.length} discovered · {unapprovedPeersCount} pending approval
               </span>
@@ -502,20 +514,19 @@ export function DashboardPage() {
         {activeTab === "intel" && (
           <div className="mobile-view mobile-view--scrollable">
             <div className="mobile-section-header">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", width: "100%" }}>
+              <div className="section-head-row">
                 <div>
-                  <h2 className="mobile-section-title">Field Intelligence & Protocols</h2>
-                  <span className="mobile-section-subtitle">On-device edge inference, vectors & manuals</span>
+                  <h2 className="mobile-section-title">Field intelligence</h2>
+                  <span className="mobile-section-subtitle">On-device inference, embeddings and field manuals</span>
                 </div>
                 <button
                   type="button"
-                  className="button button--primary button--compact"
+                  className="button button--secondary button--compact"
                   onClick={() => setAiDrawerOpen(true)}
                   title="Ask SecureMesh AI (Ctrl+K)"
-                  style={{ gap: "6px" }}
                 >
                   <SparkleIcon size={15} weight="fill" aria-hidden="true" />
-                  <span>Query AI (Ctrl+K)</span>
+                  <span>Query AI</span>
                 </button>
               </div>
             </div>
@@ -534,7 +545,7 @@ export function DashboardPage() {
         {activeTab === "node" && (
           <div className="mobile-view mobile-view--scrollable">
             <div className="mobile-section-header">
-              <h2 className="mobile-section-title">Node Diagnostics</h2>
+              <h2 className="mobile-section-title">Node diagnostics</h2>
               <span className="mobile-section-subtitle">Local storage & cryptographic identity</span>
             </div>
 
@@ -546,7 +557,7 @@ export function DashboardPage() {
               />
               <SystemStatusPanel status={systemStatus} />
 
-              <Panel title="Edge Transport & Protocol">
+              <Panel title="Edge transport and protocol">
                 <div className="key-value">
                   <div className="key-value__row">
                     <span className="key-value__key">Transport</span>
@@ -642,7 +653,7 @@ export function DashboardPage() {
                 onClick={() => setEditNameOpen(false)}
                 aria-label="Close"
               >
-                ✕
+                <XIcon size={16} aria-hidden="true" />
               </button>
             </header>
 
