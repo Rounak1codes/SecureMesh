@@ -17,6 +17,7 @@ import {
   frameOnSelf,
   NEARBY_KM,
   offscreenCount,
+  openingFrame,
   SELF_ZOOM,
   zoomToInclude,
 } from "./camera.ts";
@@ -315,4 +316,36 @@ test("nothing is off screen once everything has been fitted", () => {
     offscreenCount(points, { ...fitted, width: WIDTH, height: HEIGHT }),
     0,
   );
+});
+
+
+// --- Opening frame ----------------------------------------------------------
+
+/** About 210 km north of HERE: a mistyped or test report. */
+const STRAY = { latitude: 15.0, longitude: 77.568321 };
+
+test("the opening frame leaves out a lone report far from the rest", () => {
+  const framed = openingFrame([HERE, NEAR, MIDDLING, STRAY]);
+  assert.deepEqual(framed, [HERE, NEAR, MIDDLING]);
+});
+
+test("the opening frame keeps everything when no group holds a majority", () => {
+  const points = [HERE, STRAY, FAR];
+  assert.deepEqual(openingFrame(points), points);
+});
+
+test("the opening frame keeps everything when it is all one area", () => {
+  const points = [HERE, NEAR, MIDDLING];
+  assert.deepEqual(openingFrame(points), points);
+});
+
+test("the opening frame of one or no points is those points", () => {
+  assert.deepEqual(openingFrame([]), []);
+  assert.deepEqual(openingFrame([FAR]), [FAR]);
+});
+
+test("the opening frame of a split view counts both halves the same", () => {
+  // Two even groups: neither is a majority, so nothing is dropped.
+  const points = [HERE, NEAR, STRAY, { latitude: 15.01, longitude: 77.57 }];
+  assert.deepEqual(openingFrame(points), points);
 });

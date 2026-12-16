@@ -152,6 +152,29 @@ export function frameOnSelf(
 }
 
 /**
+ * The incidents the map opens on.
+ *
+ * One mistyped coordinate a few hundred kilometres away would otherwise make
+ * the opening frame so wide that every real report collapses into a speck.
+ * When most incidents sit within NEARBY_KM of one another, the map opens on
+ * that group; the rest are still drawn and counted by the `outside current
+ * view` notice, and Fit all still frames every one of them. With no clear
+ * majority, nothing is left out.
+ *
+ * Only the camera uses this. The incidents themselves are never filtered.
+ */
+export function openingFrame(points: GeoPoint[]): GeoPoint[] {
+  if (points.length < 3) return points;
+
+  let best: GeoPoint[] = [];
+  for (const anchor of points) {
+    const group = points.filter((point) => distanceKm(anchor, point) <= NEARBY_KM);
+    if (group.length > best.length) best = group;
+  }
+  return best.length * 2 > points.length ? best : points;
+}
+
+/**
  * How many of these points fall outside the viewport.
  *
  * Used only to tell the operator that something exists off screen. It counts;

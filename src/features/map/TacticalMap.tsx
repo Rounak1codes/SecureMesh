@@ -30,7 +30,7 @@ import type {
   PublicIdentity,
 } from "../../types/core";
 import { projectBasemap, type ProjectedBasemap } from "./basemap.ts";
-import { frameOnSelf, offscreenCount } from "./camera.ts";
+import { frameOnSelf, offscreenCount, openingFrame } from "./camera.ts";
 import {
   accuracyRadiusPixels,
   DEVICE_SOURCE_LABEL,
@@ -223,15 +223,15 @@ export function TacticalMap({
   );
 
   /**
-   * The view the map opens on: every incident if there are any, otherwise the
-   * middle of the provisioned basemap.
+   * The view the map opens on: the main group of incidents if there are any
+   * (see openingFrame), otherwise the middle of the provisioned basemap.
    *
    * Returns whether it found anything to look at. There is deliberately no
    * fallback coordinate — a map centred on a place no data supports would be
    * inventing a location.
    */
   const resetView = useCallback(() => {
-    const points = markers.map((marker) => marker.position);
+    const points = openingFrame(markers.map((marker) => marker.position));
     if (points.length > 0 && frameOn(points)) {
       return true;
     }
