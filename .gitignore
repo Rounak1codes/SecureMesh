@@ -89,3 +89,6 @@ training/results/
 # Python bytecode caches
 __pycache__/
 *.pyc
+
+# Design tool scratch output (impeccable skill)
+.impeccable/tmp/
