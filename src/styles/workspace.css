@@ -1367,3 +1367,188 @@
   .mesh-view__canvas,
   .mesh-view__legend { display: none; }
 }
+
+/* ---------- Round 10: sliding nav indicator, shortcuts, toasts ---------- */
+
+/* One ink block travels between tabs instead of each item filling in. */
+.workspace-nav__items { position: relative; }
+.workspace-nav__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 10px;
+  background: var(--text-primary);
+  pointer-events: none;
+  transition: transform 340ms var(--ease-out), width 340ms var(--ease-out), height 340ms var(--ease-out);
+}
+.workspace-nav__item { z-index: 1; }
+:root[data-theme] .workspace-nav__item--active,
+:root[data-theme] .workspace-nav__item--active:hover { background: transparent; color: var(--surface); }
+.workspace-nav__item:active:not(.workspace-nav__item--active) { background: var(--fill); }
+
+.workspace-nav__key,
+.workspace-nav__shortcuts { display: none; }
+
+kbd.workspace-nav__key,
+.workspace-nav__shortcuts kbd,
+.shortcuts kbd {
+  min-width: 20px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--fill);
+  color: var(--text-secondary);
+  font: 500 11px/1 var(--font-mono);
+  text-align: center;
+}
+
+@media (min-width: 1080px) {
+  .workspace-nav__indicator { border-radius: 8px; }
+
+  /* Number hints appear while the pointer is over the sidebar or a key is
+     focused in it, so the resting sidebar stays as quiet as before. */
+  .workspace-nav__key {
+    display: inline-block;
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  .workspace-nav__badge + .workspace-nav__key { margin-left: 6px; }
+  .workspace-nav:hover .workspace-nav__key,
+  .workspace-nav:focus-within .workspace-nav__key { opacity: 1; }
+  .workspace-nav__item--active kbd.workspace-nav__key {
+    background: color-mix(in srgb, var(--surface) 18%, transparent);
+    color: var(--surface);
+  }
+
+  .workspace-nav__shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 600 13px/1 var(--font-sans);
+    cursor: pointer;
+    transition: color var(--dur-fast) ease, background-color var(--dur) var(--ease-out);
+  }
+  .workspace-nav__shortcuts:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .workspace-nav__shortcuts:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .workspace-nav__shortcuts kbd { margin-left: auto; }
+}
+
+/* Shortcuts sheet */
+.shortcuts__group {
+  margin: 20px 0 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+.shortcuts__group:first-child { margin-top: 0; }
+.shortcuts__list { margin: 0; }
+.shortcuts__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+}
+.shortcuts__row:last-child { border-bottom: 0; }
+.shortcuts__row dt { color: var(--text-primary); }
+.shortcuts__row dd { display: flex; gap: 4px; margin: 0; }
+
+/* Toasts: an ink slip that rises above the dock, then dissolves. */
+.toaster {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: calc(max(10px, env(safe-area-inset-bottom, 10px)) + 76px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px 11px 13px;
+  border-radius: 10px;
+  background: var(--text-primary);
+  color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  font-weight: 600;
+  animation: toast-in 300ms var(--ease-out) both;
+}
+.toast > svg { flex: none; }
+.toast--leaving { animation: toast-out 180ms ease-in both; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateY(4px) scale(0.98); filter: blur(2px); }
+}
+
+@media (min-width: 1080px) {
+  .toaster {
+    left: auto;
+    right: 28px;
+    bottom: 28px;
+    align-items: flex-end;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-nav__indicator { transition: none; }
+  .toast, .toast--leaving { animation-duration: 1ms; }
+}
+
+/* Tab view transition: the sidebar and header are live, not snapshots, so the
+   ink block can slide while the content swaps. The title steps out before the
+   new one rises, rather than two words overprinting. */
+.tab-transition .workspace-nav { view-transition-name: sm-dock; }
+.tab-transition .workspace-header { view-transition-name: sm-header; }
+.tab-transition .workspace-header__title { view-transition-name: sm-title; }
+::view-transition-old(sm-dock),
+::view-transition-old(sm-header) { display: none; }
+::view-transition-new(sm-dock),
+::view-transition-new(sm-header) { animation: none; }
+::view-transition-group(sm-title) { animation: none; }
+::view-transition-old(sm-title),
+::view-transition-new(sm-title) { inline-size: auto; }
+::view-transition-old(sm-title) { animation: sm-title-out 120ms ease-in both; }
+::view-transition-new(sm-title) { animation: sm-title-in 260ms var(--ease-out) 80ms both; }
+@keyframes sm-title-out { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes sm-title-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Compact windows: the dock and Report button own the bottom edge, so toasts
+   drop in under the header instead. */
+@media (max-width: 1079px) {
+  .toaster {
+    top: calc(env(safe-area-inset-top, 0px) + 62px);
+    bottom: auto;
+    flex-direction: column-reverse;
+  }
+  .toast { --toast-from: -10px; }
+}
+.toast { animation-name: toast-in-dir; }
+.toast--leaving { animation-name: toast-out; }
+@keyframes toast-in-dir {
+  from { opacity: 0; transform: translateY(var(--toast-from, 10px)) scale(0.97); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}

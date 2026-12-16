@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { addObservation, CoreError, getObservations } from "../../lib/ipc";
 import { formatRelative, formatTimestamp, shortenId } from "../../lib/format";
+import { notify } from "../../lib/toast";
 import type { Incident, Observation } from "../../types/core";
 
 /** Same limit the core enforces on a description and on an observation. */
@@ -62,6 +63,7 @@ export function IncidentTimeline({ incident, ownNodeId, nodeNames }: IncidentTim
     try {
       await addObservation(incident.id, trimmed);
       setNote("");
+      notify("Update added to the timeline");
       await load();
     } catch (raw) {
       const coreError = raw as CoreError;
