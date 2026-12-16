@@ -13,6 +13,8 @@ import { SystemStatusPanel } from "../features/dashboard/SystemStatusPanel";
 import { CreateIncidentDialog } from "../features/incidents/CreateIncidentDialog";
 import { IncidentCard } from "../features/incidents/IncidentCard";
 import { IncidentDetailsDialog } from "../features/incidents/IncidentDetailsDialog";
+import { SituationBriefPanel } from "../features/intelligence/SituationBriefPanel";
+import { MeshView } from "../features/network/MeshView";
 import { TacticalMap } from "../features/map/TacticalMap";
 import { AskAiDrawer } from "../features/intelligence/AskAiDrawer";
 import { IntelligencePanel } from "../features/intelligence/IntelligencePanel";
@@ -67,6 +69,8 @@ export function DashboardPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selected, setSelected] = useState<Incident | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  // The map column shows the computed brief first; the latest tags are a tap away.
+  const [sideView, setSideView] = useState<"brief" | "recent">("brief");
   const [aiDrawerOpen, setAiDrawerOpen] = useState(false);
 
   // Edit node name dialog state
@@ -239,6 +243,33 @@ export function DashboardPage() {
     setEditNameOpen(false);
   }, [newName, setCallSign]);
 
+  // Changes only when the stored records do, so the brief is not recomputed
+  // on every poll.
+  const incidentsKey = `${incidents.length}:${incidents[0]?.id ?? ""}`;
+
+  // Node ID to name, for timeline entries written by peers.
+  const nodeNames = useMemo(
+    () => new Map(peers.map((peer) => [peer.nodeId, peer.nodeName] as const)),
+    [peers],
+  );
+
+  // A peer picked in the mesh view: bring its card into view and mark it briefly.
+  const focusPeer = useCallback((nodeId: string) => {
+    const row = document.getElementById(`peer-${nodeId}`);
+    if (!row) return;
+    row.scrollIntoView({ behavior: "smooth", block: "center" });
+    row.classList.add("peer-row--focus");
+    window.setTimeout(() => row.classList.remove("peer-row--focus"), 1600);
+  }, []);
+
+  // With nothing selected the details dialog is closed, however the selection
+  // was cleared. Escape on the map clears it and unmounts the dialog before the
+  // dialog's own Escape handler can run, which used to leave it flagged open and
+  // reopen it on the next selection.
+  useEffect(() => {
+    if (!selected) setDetailsOpen(false);
+  }, [selected]);
+
   // Escape closes the call-sign dialog, as it does every other dialog.
   useEffect(() => {
     if (!editNameOpen) return;
@@ -365,6 +396,37 @@ export function DashboardPage() {
               </article>
             ) : (
               <>
+                <div className="segmented ops-side__switch" role="tablist" aria-label="Map column">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={sideView === "brief"}
+                    className={sideView === "brief" ? "segmented__btn segmented__btn--active" : "segmented__btn"}
+                    onClick={() => setSideView("brief")}
+                  >
+                    Situation brief
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={sideView === "recent"}
+                    className={sideView === "recent" ? "segmented__btn segmented__btn--active" : "segmented__btn"}
+                    onClick={() => setSideView("recent")}
+                  >
+                    Recent incidents
+                  </button>
+                </div>
+                {sideView === "brief" ? (
+                  <SituationBriefPanel
+                    incidentsKey={incidentsKey}
+                    modelReady={intelligence?.state === "READY"}
+                    onSelectIncident={(incidentId) => {
+                      const target = incidents.find((item) => item.id === incidentId);
+                      if (target) setSelected(target);
+                    }}
+                  />
+                ) : (
+              <>
                 <header className="ops-side__head">
                   <h2>Recent incidents</h2>
                   <span>
@@ -407,6 +469,8 @@ export function DashboardPage() {
                   <button type="button" className="ops-side__link" onClick={() => setActiveTab("incidents")}>
                     All incidents <ArrowRightIcon size={15} aria-hidden="true" />
                   </button>
+                )}
+              </>
                 )}
               </>
             )}
@@ -524,7 +588,16 @@ export function DashboardPage() {
               </span>
             </div>
 
-            <div className="mobile-panel-stack">
+            <div className="mobile-panel-stack mobile-panel-stack--mesh">
+              <Panel title="Mesh view" subtitle="Links from this node, live">
+                <MeshView
+                  identity={identity}
+                  authority={authority}
+                  network={network}
+                  peers={peers}
+                  onSelectPeer={focusPeer}
+                />
+              </Panel>
               <PeerPanel
                 peers={peers}
                 network={network}
@@ -651,6 +724,8 @@ export function DashboardPage() {
             const next = incidents.find((item) => item.id === incidentId);
             if (next) setSelected(next);
           }}
+          ownNodeId={identity?.nodeId ?? null}
+          nodeNames={nodeNames}
         />
       )}
 
