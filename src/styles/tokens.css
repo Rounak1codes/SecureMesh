@@ -1,112 +1,157 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
-
 /*
- * SecureMesh design tokens — Lovable typography & Nordic Teal theme.
- *
- * Every colour in the application is defined here and nowhere else. Components
- * reference tokens only, never literal colour values, which is what keeps the
- * two themes in step and prevents the "invisible text in dark mode" class of
- * bug: a token that exists in light mode is guaranteed to exist in dark mode
- * because both blocks define the same complete set.
+ * SecureMesh design tokens — ixigo travel app aesthetic.
+ * Bright, friendly, premium and modern.
  *
  * Theme resolution:
- *   :root                        -> light palette (the base, always complete)
- *   prefers-color-scheme: dark   -> dark palette, unless the user forced light
+ *   :root                        -> light palette (the hero look, always complete)
+ *   prefers-color-scheme: dark   -> dark palette, unless user forced light
  *   [data-theme="dark"]          -> dark palette, explicit user choice
- *   [data-theme="light"]         -> light palette wins over the media query
- *
- * Contrast: body text pairs are at or above WCAG AA (4.5:1) against the
- * surface they sit on; large text and non-text indicators are at or above 3:1.
+ *   [data-theme="light"]         -> light palette wins over media query
  */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces: Luminous frosted glass canvas and crystalline translucent surfaces */
-  --bg-canvas: #f2f5f9;
-  --bg-surface: #ffffff;
-  --bg-raised: #ffffff;
-  --bg-surface-raised: #ffffff;
-  --bg-inset: #f0f3f8;
-  --bg-hover: #fff4ef;
-  --glass-bg: rgba(255, 255, 255, 0.76);
-  --glass-border: rgba(255, 255, 255, 0.85);
+  /* Brand Tokens (Light) */
+  --brand: #F26B21;
+  --brand-hover: #DB5C14;
+  --brand-soft: #FFF0E6;
+  --on-brand: #FFFFFF;
 
-  /* Borders: Soft crystalline borders with specular light edges */
-  --border-subtle: #ebf0f7;
-  --border-default: #dbe2ed;
-  --border-strong: #b2becb;
+  /* Accent Compatibility Aliases */
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
+  --accent-soft: var(--brand-soft);
+  --accent-subtle: var(--brand-soft);
+  --accent-border: var(--brand);
+  --accent-contrast: var(--on-brand);
+  --on-accent: var(--on-brand);
+  --accent-gradient: var(--brand);
 
-  /* Text: High-contrast transit slate & midnight navy palette */
-  --text-primary: #1a2536;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-inverse: #ffffff;
+  /* Primary Theme Tokens (Light) */
+  --bg: #F3F4F7;
+  --surface: #FFFFFF;
+  --surface-raised: #F8F9FB;
+  --border: #E6E8EC;
+  --text: #1B1F27;
+  --text-2: #5B6472;
+  --text-3: #8A93A1;
 
-  /* ixigo Signature Vibrant Orange Accent */
-  --accent: #ec5b24;
-  --accent-hover: #d94813;
-  --accent-contrast: #ffffff;
-  --accent-soft: #fff4ef;
-  --accent-subtle: #fed7aa;
-  --accent-border: rgba(236, 91, 36, 0.35);
-  --accent-gradient: linear-gradient(135deg, #ff6f35 0%, #ec5b24 100%);
-  --focus-ring: #ec5b24;
+  /* Severity (Light: Text / Soft Background) */
+  --sev-low: #2F6FB0;
+  --sev-low-bg: #E8F1FA;
+  --sev-low-fg: var(--sev-low);
 
-  /* Subsystem states: vibrant live status green, transit amber, calm slate */
-  --state-ok: #00a86b;
-  --state-ok-soft: #e6f7f0;
-  --state-degraded: #f59e0b;
-  --state-degraded-soft: #fef3c7;
-  --state-inactive: #64748b;
-  --state-inactive-soft: #f1f5f9;
+  --sev-medium: #9A6B00;
+  --sev-medium-bg: #FFF4D6;
+  --sev-medium-fg: var(--sev-medium);
 
-  /* Incident severity: distinctive transit status badges */
-  --sev-low-fg: #0369a1;
-  --sev-low-bg: #e0f2fe;
-  --sev-medium-fg: #b45309;
-  --sev-medium-bg: #fef3c7;
-  --sev-high-fg: #c2410c;
-  --sev-high-bg: #ffedd5;
-  --sev-critical-fg: #e11d48;
-  --sev-critical-bg: #ffe4e6;
+  --sev-high: #C4541A;
+  --sev-high-bg: #FFEBDD;
+  --sev-high-fg: var(--sev-high);
+
+  --sev-critical: #C62F36;
+  --sev-critical-bg: #FDE7E8;
+  --sev-critical-fg: var(--sev-critical);
+
+  /* Tactical Map Markers (Light) */
+  --marker-node: #12A06E;
+  --marker-peer: #8A93A1;
+  --marker-ring: #FFFFFF;
+
+  /* Map Features (Light) */
+  --land: #EEF0F3;
+  --water: #CFE3F3;
+  --road-casing: #D9DDE3;
+  --road-fill: #FFFFFF;
+  --road-secondary: #FFFFFF;
+  --road-primary: #FFFFFF;
+  --road-major: #FFFFFF;
+  --label-text: #3A424D;
+  --label-halo: #FFFFFF;
+
+  /* Surfaces & Canvas */
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-raised: var(--surface-raised);
+  --bg-surface-raised: var(--surface-raised);
+  --bg-inset: var(--surface-raised);
+  --bg-hover: var(--brand-soft);
+  --bg-hover-subtle: rgba(27, 31, 39, 0.03);
+  --glass-bg: var(--surface);
+  --glass-border: var(--border);
+  --backdrop-bg: rgba(27, 31, 39, 0.4);
+
+  /* Borders */
+  --border-subtle: var(--border);
+  --border-default: var(--border);
+  --border-strong: #D1D5DC;
+
+  /* Typography Colors */
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-inverse: var(--on-brand);
+
+  /* Subsystem states */
+  --state-ok: #12A06E;
+  --state-ok-soft: #E6F6F0;
+  --state-degraded: #9A6B00;
+  --state-degraded-soft: #FFF4D6;
+  --state-inactive: #8A93A1;
+  --state-inactive-soft: #F0F2F5;
 
   /* Danger */
-  --danger-fg: #dc2626;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
+  --danger-fg: #C62F36;
+  --danger-bg: #FDE7E8;
+  --danger-border: #F8C2C5;
 
-  /* Warm mobile drop shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 10px 25px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
-  --shadow-accent: 0 4px 14px rgba(236, 91, 36, 0.28);
+  /* Focus Ring */
+  --focus-ring: var(--brand);
+  --focus-ring-alpha: rgba(242, 107, 33, 0.25);
 
-  /* Geometry: Curved tactile card corners */
-  --radius-sm: 6px;
+  /* Shadows (Light: Soft diffuse shadows, no card border) */
+  --shadow-card: 0 2px 12px rgba(20, 28, 40, 0.06);
+  --shadow-card-hover: 0 4px 18px rgba(20, 28, 40, 0.09);
+  --shadow-tile-hover: 0 4px 16px rgba(20, 28, 40, 0.08);
+  --shadow-dock: 0 4px 20px rgba(20, 28, 40, 0.08);
+  --shadow-brand: 0 4px 16px rgba(242, 107, 33, 0.28);
+  --shadow-chip-active: 0 2px 8px rgba(242, 107, 33, 0.25);
+  --card-border: none;
+  --shadow-sm: 0 1px 3px rgba(20, 28, 40, 0.04);
+  --shadow-md: 0 2px 12px rgba(20, 28, 40, 0.06);
+  --shadow-lg: 0 4px 20px rgba(20, 28, 40, 0.08);
+  --shadow-accent: 0 2px 10px rgba(242, 107, 33, 0.2);
+  --card-border-width: 0px;
+
+  /* Geometry: card radius 16px, inner elements 12px, buttons and badges fully rounded (pill) */
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-pill: 999px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
   --radius-full: 9999px;
+  --radius-panel: 16px;
 
-  /* Typography: Lovable typography stack (Inter Variable & JetBrains Mono) */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, monospace;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  /* Offline-first Typography: Figtree & JetBrains Mono */
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Figtree", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
-  /* Typography tracking (Lovable optical metric system) */
-  --tracking-tighter: -0.035em;
-  --tracking-tight: -0.025em;
-  --tracking-snug: -0.018em;
-  --tracking-normal: -0.011em;
-  --tracking-subtle: -0.006em;
-  --tracking-wide: 0.04em;
-  --tracking-wider: 0.06em;
+  /* Typography tracking */
+  --tracking-tighter: -0.025em;
+  --tracking-tight: -0.015em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-subtle: 0.01em;
+  --tracking-wide: 0.03em;
+  --tracking-wider: 0.05em;
 
-  /* Lovable OpenType feature sets */
-  --font-features-sans: "cv02", "cv03", "cv04", "cv11", "ss01";
-  --font-features-headings: "cv02", "cv03", "cv04", "cv11";
+  /* OpenType feature sets */
+  --font-features-sans: "tnum" 1;
+  --font-features-headings: normal;
   --font-features-mono: "tnum" 1, "zero" 1;
 
   --space-1: 4px;
@@ -116,187 +161,381 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
+
+  /* Layout sizing */
+  --shell-max: 1800px;
+  --shell-pad: clamp(12px, 1.6vw, 28px);
+
+  --gap-tight: clamp(6px, 0.6vw, 10px);
+  --gap-panel: clamp(10px, 1.1vw, 18px);
+  --gap-zone: clamp(12px, 1.3vw, 24px);
+  --pad-panel: clamp(12px, 1.1vw, 20px);
+
+  --rail-w: clamp(280px, 22vw, 360px);
+  --surface-map-height: clamp(340px, 48vh, 480px);
+
+  --hit: 42px;
+  --hit-compact: 36px;
+  --hit-map: 44px;
+  --hit-touch: 48px;
+
+  --bottom-nav-height: 60px;
+  --header-height: 52px;
+
+  /* Typography sizing: meta text slightly larger with softer contrast */
+  --fs-label: 11.5px;
+  --fs-meta: 12.5px;
+  --fs-body: 13.5px;
+  --fs-value: 15px;
+  --fs-title: 15px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --bg-canvas: #060608;
-    --bg-surface: #0e0f13;
-    --bg-raised: #15161b;
-    --bg-surface-raised: #15161b;
-    --bg-inset: #030305;
-    --bg-hover: rgba(255, 114, 59, 0.09);
-    --glass-bg: rgba(10, 10, 14, 0.82);
-    --glass-border: rgba(255, 255, 255, 0.09);
+    /* Brand Tokens (Dark) */
+    --brand: #FF7A33;
+    --brand-hover: #E66624;
+    --brand-soft: #2A1B12;
+    --on-brand: #1A0E06;
 
-    --border-subtle: #18191f;
-    --border-default: #252730;
-    --border-strong: #383a46;
+    /* Accent Compatibility Aliases */
+    --accent: var(--brand);
+    --accent-hover: var(--brand-hover);
+    --accent-soft: var(--brand-soft);
+    --accent-subtle: var(--brand-soft);
+    --accent-border: var(--brand);
+    --accent-contrast: var(--on-brand);
+    --on-accent: var(--on-brand);
+    --accent-gradient: var(--brand);
 
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #838d9d;
-    --text-inverse: #060608;
+    /* Primary Theme Tokens (Dark) */
+    --bg: #0E1014;
+    --surface: #161A20;
+    --surface-raised: #1D222A;
+    --border: #272D36;
+    --text: #F1F3F6;
+    --text-2: #A4ACB8;
+    --text-3: #727B88;
 
-    --accent: #ff723b;
-    --accent-hover: #ff8857;
-    --accent-contrast: #ffffff;
-    --accent-soft: rgba(255, 114, 59, 0.14);
-    --accent-subtle: rgba(255, 114, 59, 0.25);
-    --accent-border: rgba(255, 114, 59, 0.35);
-    --accent-gradient: linear-gradient(135deg, #ff824d 0%, #ec5b24 100%);
-    --focus-ring: #ff723b;
+    /* Severity (Dark: Text / Soft Background) */
+    --sev-low: #6FAEE6;
+    --sev-low-bg: #14212E;
+    --sev-low-fg: var(--sev-low);
 
-    --state-ok: #10b981;
-    --state-ok-soft: #064e3b;
-    --state-degraded: #fbbf24;
-    --state-degraded-soft: #451a03;
-    --state-inactive: #94a3b8;
-    --state-inactive-soft: #1e293b;
+    --sev-medium: #E8BE55;
+    --sev-medium-bg: #2B2410;
+    --sev-medium-fg: var(--sev-medium);
 
-    --sev-low-fg: #7dd3fc;
-    --sev-low-bg: #0c2d48;
-    --sev-medium-fg: #fde68a;
-    --sev-medium-bg: #452405;
-    --sev-high-fg: #fdba74;
-    --sev-high-bg: #4a1d08;
-    --sev-critical-fg: #fca5a5;
-    --sev-critical-bg: #4c1318;
+    --sev-high: #FF8A4D;
+    --sev-high-bg: #2E1C10;
+    --sev-high-fg: var(--sev-high);
 
-    --danger-fg: #f87171;
-    --danger-bg: #450a0a;
-    --danger-border: #7f1d1d;
+    --sev-critical: #F0666B;
+    --sev-critical-bg: #301416;
+    --sev-critical-fg: var(--sev-critical);
 
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.55);
-    --shadow-accent: 0 4px 16px rgba(255, 114, 59, 0.3);
+    /* Tactical Map Markers (Dark) */
+    --marker-node: #2FC794;
+    --marker-peer: #8A94A3;
+    --marker-ring: #0E1014;
+
+    /* Map Features (Dark) */
+    --land: #14181E;
+    --water: #0F1A24;
+    --road-casing: #2C333D;
+    --road-fill: #2C333D;
+    --road-secondary: #2C333D;
+    --road-primary: #2C333D;
+    --road-major: #2C333D;
+    --label-text: #B4BCC8;
+    --label-halo: #14181E;
+
+    /* Surfaces & Canvas */
+    --bg-canvas: var(--bg);
+    --bg-surface: var(--surface);
+    --bg-raised: var(--surface-raised);
+    --bg-surface-raised: var(--surface-raised);
+    --bg-inset: #0A0C0F;
+    --bg-hover: var(--brand-soft);
+    --bg-hover-subtle: rgba(241, 243, 246, 0.04);
+    --glass-bg: var(--surface);
+    --glass-border: var(--border);
+    --backdrop-bg: rgba(0, 0, 0, 0.7);
+
+    /* Borders */
+    --border-subtle: var(--border);
+    --border-default: var(--border);
+    --border-strong: #373E4A;
+
+    /* Typography Colors */
+    --text-primary: var(--text);
+    --text-secondary: var(--text-2);
+    --text-muted: var(--text-3);
+    --text-inverse: var(--on-brand);
+
+    /* Subsystem states */
+    --state-ok: #2FC794;
+    --state-ok-soft: #142921;
+    --state-degraded: #E8BE55;
+    --state-degraded-soft: #2B2410;
+    --state-inactive: #8A94A3;
+    --state-inactive-soft: #1A1F26;
+
+    /* Danger */
+    --danger-fg: #F0666B;
+    --danger-bg: #301416;
+    --danger-border: #4D1F23;
+
+    /* Focus Ring */
+    --focus-ring: var(--brand);
+    --focus-ring-alpha: rgba(255, 122, 51, 0.25);
+
+    /* Shadows (Dark: 1px hairline borders, no shadows) */
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --shadow-tile-hover: none;
+    --shadow-dock: none;
+    --shadow-brand: none;
+    --shadow-chip-active: none;
+    --card-border: 1px solid var(--border);
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-accent: none;
+    --card-border-width: 1px;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #060608;
-  --bg-surface: #0e0f13;
-  --bg-raised: #15161b;
-  --bg-surface-raised: #15161b;
-  --bg-inset: #030305;
-  --bg-hover: rgba(255, 114, 59, 0.09);
-  --glass-bg: rgba(10, 10, 14, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.09);
+  /* Brand Tokens (Dark) */
+  --brand: #FF7A33;
+  --brand-hover: #E66624;
+  --brand-soft: #2A1B12;
+  --on-brand: #1A0E06;
 
-  --border-subtle: #18191f;
-  --border-default: #252730;
-  --border-strong: #383a46;
+  /* Accent Compatibility Aliases */
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
+  --accent-soft: var(--brand-soft);
+  --accent-subtle: var(--brand-soft);
+  --accent-border: var(--brand);
+  --accent-contrast: var(--on-brand);
+  --on-accent: var(--on-brand);
+  --accent-gradient: var(--brand);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #838d9d;
-  --text-inverse: #060608;
+  /* Primary Theme Tokens (Dark) */
+  --bg: #0E1014;
+  --surface: #161A20;
+  --surface-raised: #1D222A;
+  --border: #272D36;
+  --text: #F1F3F6;
+  --text-2: #A4ACB8;
+  --text-3: #727B88;
 
-  --accent: #ff723b;
-  --accent-hover: #ff8857;
-  --accent-contrast: #ffffff;
-  --accent-soft: rgba(255, 114, 59, 0.14);
-  --accent-subtle: rgba(255, 114, 59, 0.25);
-  --accent-border: rgba(255, 114, 59, 0.35);
-  --accent-gradient: linear-gradient(135deg, #ff824d 0%, #ec5b24 100%);
-  --focus-ring: #ff723b;
+  /* Severity (Dark: Text / Soft Background) */
+  --sev-low: #6FAEE6;
+  --sev-low-bg: #14212E;
+  --sev-low-fg: var(--sev-low);
 
-  --state-ok: #10b981;
-  --state-ok-soft: #064e3b;
-  --state-degraded: #fbbf24;
-  --state-degraded-soft: #451a03;
-  --state-inactive: #94a3b8;
-  --state-inactive-soft: #1e293b;
+  --sev-medium: #E8BE55;
+  --sev-medium-bg: #2B2410;
+  --sev-medium-fg: var(--sev-medium);
 
-  --sev-low-fg: #7dd3fc;
-  --sev-low-bg: #0c2d48;
-  --sev-medium-fg: #fde68a;
-  --sev-medium-bg: #452405;
-  --sev-high-fg: #fdba74;
-  --sev-high-bg: #4a1d08;
-  --sev-critical-fg: #fca5a5;
-  --sev-critical-bg: #4c1318;
+  --sev-high: #FF8A4D;
+  --sev-high-bg: #2E1C10;
+  --sev-high-fg: var(--sev-high);
 
-  --danger-fg: #f87171;
-  --danger-bg: #450a0a;
-  --danger-border: #7f1d1d;
+  --sev-critical: #F0666B;
+  --sev-critical-bg: #301416;
+  --sev-critical-fg: var(--sev-critical);
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.55);
-  --shadow-accent: 0 4px 16px rgba(255, 114, 59, 0.3);
+  /* Tactical Map Markers (Dark) */
+  --marker-node: #2FC794;
+  --marker-peer: #8A94A3;
+  --marker-ring: #0E1014;
+
+  /* Map Features (Dark) */
+  --land: #14181E;
+  --water: #0F1A24;
+  --road-casing: #2C333D;
+  --road-fill: #2C333D;
+  --road-secondary: #2C333D;
+  --road-primary: #2C333D;
+  --road-major: #2C333D;
+  --label-text: #B4BCC8;
+  --label-halo: #14181E;
+
+  /* Surfaces & Canvas */
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-raised: var(--surface-raised);
+  --bg-surface-raised: var(--surface-raised);
+  --bg-inset: #0A0C0F;
+  --bg-hover: var(--brand-soft);
+  --bg-hover-subtle: rgba(241, 243, 246, 0.04);
+  --glass-bg: var(--surface);
+  --glass-border: var(--border);
+  --backdrop-bg: rgba(0, 0, 0, 0.7);
+
+  /* Borders */
+  --border-subtle: var(--border);
+  --border-default: var(--border);
+  --border-strong: #373E4A;
+
+  /* Typography Colors */
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-inverse: var(--on-brand);
+
+  /* Subsystem states */
+  --state-ok: #2FC794;
+  --state-ok-soft: #142921;
+  --state-degraded: #E8BE55;
+  --state-degraded-soft: #2B2410;
+  --state-inactive: #8A94A3;
+  --state-inactive-soft: #1A1F26;
+
+  /* Danger */
+  --danger-fg: #F0666B;
+  --danger-bg: #301416;
+  --danger-border: #4D1F23;
+
+  /* Focus Ring */
+  --focus-ring: var(--brand);
+  --focus-ring-alpha: rgba(255, 122, 51, 0.25);
+
+  /* Shadows (Dark: 1px hairline borders, no shadows) */
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-tile-hover: none;
+  --shadow-dock: none;
+  --shadow-brand: none;
+  --shadow-chip-active: none;
+  --card-border: 1px solid var(--border);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-accent: none;
+  --card-border-width: 1px;
 }
 
-/*
- * Layout tokens.
- *
- * Added in the operations-UI pass. Colour stays above; everything here is
- * geometry, so the palette contract is untouched and both themes inherit these
- * unchanged.
- *
- * These are deliberately fluid. SecureMesh is displayed on whatever monitor is
- * plugged into the node — a field laptop at 1280x720, a control-room panel at
- * 1920x1080 — so a fixed shell width is wrong at one end or the other. `clamp()`
- * lets one rule serve both without duplicating the interface per resolution.
- */
-:root {
-  /* Shell. Bounded so text never runs to absurd measure on a wide monitor,
-     but far above the old 1180px cap, which left ~740px of dead margin at
-     1920 wide. */
-  --shell-max: 1800px;
-  --shell-pad: clamp(12px, 1.6vw, 28px);
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  /* Fluid gaps. Compact when vertical budget is scarce, generous when it is
-     not. */
-  --gap-tight: clamp(6px, 0.6vw, 10px);
-  --gap-panel: clamp(10px, 1.1vw, 18px);
-  --gap-zone: clamp(12px, 1.3vw, 24px);
-  --pad-panel: clamp(12px, 1.1vw, 20px);
+  /* Brand Tokens (Light) */
+  --brand: #F26B21;
+  --brand-hover: #DB5C14;
+  --brand-soft: #FFF0E6;
+  --on-brand: #FFFFFF;
 
-  /* The right operations rail. */
-  --rail-w: clamp(280px, 22vw, 360px);
+  /* Accent Compatibility Aliases */
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
+  --accent-soft: var(--brand-soft);
+  --accent-subtle: var(--brand-soft);
+  --accent-border: var(--brand);
+  --accent-contrast: var(--on-brand);
+  --on-accent: var(--on-brand);
+  --accent-gradient: var(--brand);
 
-  /* The tactical map is bounded to keep the interface balanced and allow room for situational cards. */
-  --surface-map-height: clamp(340px, 48vh, 480px);
+  /* Primary Theme Tokens (Light) */
+  --bg: #F3F4F7;
+  --surface: #FFFFFF;
+  --surface-raised: #F8F9FB;
+  --border: #E6E8EC;
+  --text: #1B1F27;
+  --text-2: #5B6472;
+  --text-3: #8A93A1;
 
-  /* Panels are flatter here than general-purpose card UI: an operations
-     console reads as one instrument, not a tray of floating cards. */
-  --radius-panel: var(--radius-md);
+  /* Severity (Light: Text / Soft Background) */
+  --sev-low: #2F6FB0;
+  --sev-low-bg: #E8F1FA;
+  --sev-low-fg: var(--sev-low);
 
-  /* Minimum hit areas. Tuned for capacitive touchscreens (Raspberry Pi touch display, tablets, phones). */
-  --hit: 42px;
-  --hit-compact: 36px;
-  --hit-map: 44px;
-  --hit-touch: 48px;
+  --sev-medium: #9A6B00;
+  --sev-medium-bg: #FFF4D6;
+  --sev-medium-fg: var(--sev-medium);
 
-  /* Mobile bottom navigation bar height */
-  --bottom-nav-height: 60px;
-  --header-height: 52px;
+  --sev-high: #C4541A;
+  --sev-high-bg: #FFEBDD;
+  --sev-high-fg: var(--sev-high);
 
-  /* Type. Fixed rather than fluid: operational numerals and IDs must not
-     resize under the reader between one monitor and the next. Small screens
-     step these down once, in a single media query below. */
-  --fs-label: 10px;
-  --fs-meta: 12px;
-  --fs-body: 13px;
-  --fs-value: 15px;
-  --fs-title: 14px;
-}
+  --sev-critical: #C62F36;
+  --sev-critical-bg: #FDE7E8;
+  --sev-critical-fg: var(--sev-critical);
 
-/* One density step for short/narrow viewports: 1366x768 and 1280x720 have a
-   tight vertical budget, so the interface gets denser rather than smaller. */
-@media (max-width: 1100px), (max-height: 780px) {
-  :root {
-    --gap-zone: clamp(10px, 1vw, 16px);
-    --gap-panel: clamp(8px, 0.9vw, 14px);
-    --pad-panel: clamp(10px, 1vw, 16px);
-    --surface-map-height: clamp(260px, 38vh, 340px);
-    --fs-body: 12.5px;
-    --fs-value: 14px;
-  }
+  /* Tactical Map Markers (Light) */
+  --marker-node: #12A06E;
+  --marker-peer: #8A93A1;
+  --marker-ring: #FFFFFF;
+
+  /* Map Features (Light) */
+  --land: #EEF0F3;
+  --water: #CFE3F3;
+  --road-casing: #D9DDE3;
+  --road-fill: #FFFFFF;
+  --road-secondary: #FFFFFF;
+  --road-primary: #FFFFFF;
+  --road-major: #FFFFFF;
+  --label-text: #3A424D;
+  --label-halo: #FFFFFF;
+
+  /* Surfaces & Canvas */
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-raised: var(--surface-raised);
+  --bg-surface-raised: var(--surface-raised);
+  --bg-inset: var(--surface-raised);
+  --bg-hover: var(--brand-soft);
+  --bg-hover-subtle: rgba(27, 31, 39, 0.03);
+  --glass-bg: var(--surface);
+  --glass-border: var(--border);
+  --backdrop-bg: rgba(27, 31, 39, 0.4);
+
+  /* Borders */
+  --border-subtle: var(--border);
+  --border-default: var(--border);
+  --border-strong: #D1D5DC;
+
+  /* Typography Colors */
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --text-inverse: var(--on-brand);
+
+  /* Subsystem states */
+  --state-ok: #12A06E;
+  --state-ok-soft: #E6F6F0;
+  --state-degraded: #9A6B00;
+  --state-degraded-soft: #FFF4D6;
+  --state-inactive: #8A93A1;
+  --state-inactive-soft: #F0F2F5;
+
+  /* Danger */
+  --danger-fg: #C62F36;
+  --danger-bg: #FDE7E8;
+  --danger-border: #F8C2C5;
+
+  /* Focus Ring */
+  --focus-ring: var(--brand);
+  --focus-ring-alpha: rgba(242, 107, 33, 0.25);
+
+  /* Shadows (Light: Soft diffuse shadows, no card border) */
+  --shadow-card: 0 2px 12px rgba(20, 28, 40, 0.06);
+  --shadow-card-hover: 0 4px 18px rgba(20, 28, 40, 0.09);
+  --shadow-tile-hover: 0 4px 16px rgba(20, 28, 40, 0.08);
+  --shadow-dock: 0 4px 20px rgba(20, 28, 40, 0.08);
+  --shadow-brand: 0 4px 16px rgba(242, 107, 33, 0.28);
+  --shadow-chip-active: 0 2px 8px rgba(242, 107, 33, 0.25);
+  --card-border: none;
+  --shadow-sm: 0 1px 3px rgba(20, 28, 40, 0.04);
+  --shadow-md: 0 2px 12px rgba(20, 28, 40, 0.06);
+  --shadow-lg: 0 4px 20px rgba(20, 28, 40, 0.08);
+  --shadow-accent: 0 2px 10px rgba(242, 107, 33, 0.2);
+  --card-border-width: 0px;
 }

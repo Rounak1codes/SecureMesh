@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { QwenIcon } from "./QwenIcon";
+import { Map, AlertTriangle, Radio, MessageCircle, User } from "lucide-react";
 
 export type NavTab = "map" | "incidents" | "mesh" | "intel" | "node";
 
@@ -35,28 +35,12 @@ export function BottomNav({
       id: "map",
       label: "Map",
       icon: (isActive: boolean) => (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={isActive ? "2.2" : "1.85"}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+        <Map
+          size={20}
+          strokeWidth={2}
           className="district-icon"
-        >
-          <polygon
-            points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"
-            fill={isActive ? "var(--accent-soft)" : "none"}
-          />
-          <line x1="9" y1="3" x2="9" y2="18" />
-          <line x1="15" y1="6" x2="15" y2="21" />
-          {isActive && (
-            <circle cx="12" cy="11.5" r="1.8" fill="var(--accent)" stroke="none" />
-          )}
-        </svg>
+          aria-hidden="true"
+        />
       ),
     },
     {
@@ -64,33 +48,12 @@ export function BottomNav({
       label: "Incidents",
       badge: pendingSyncCount > 0 ? pendingSyncCount : undefined,
       icon: (isActive: boolean) => (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={isActive ? "2.2" : "1.85"}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+        <AlertTriangle
+          size={20}
+          strokeWidth={2}
           className="district-icon"
-        >
-          <path
-            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-            fill={isActive ? "var(--accent-soft)" : "none"}
-          />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-          <circle
-            cx="10"
-            cy="9.5"
-            r="1.2"
-            fill={isActive ? "var(--accent)" : "currentColor"}
-            stroke="none"
-          />
-        </svg>
+          aria-hidden="true"
+        />
       ),
     },
     {
@@ -98,38 +61,23 @@ export function BottomNav({
       label: "Mesh",
       badge: unapprovedPeersCount > 0 ? unapprovedPeersCount : undefined,
       icon: (isActive: boolean) => (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={isActive ? "2.2" : "1.85"}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+        <Radio
+          size={20}
+          strokeWidth={2}
           className="district-icon"
-        >
-          <circle
-            cx="12"
-            cy="12"
-            r="3"
-            fill={isActive ? "var(--accent)" : "none"}
-            stroke={isActive ? "none" : "currentColor"}
-          />
-          <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49" />
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
-        </svg>
+          aria-hidden="true"
+        />
       ),
     },
     {
       id: "intel",
       label: "AI Intel",
       icon: (isActive: boolean) => (
-        <QwenIcon
+        <MessageCircle
           size={20}
+          strokeWidth={2}
           className="district-icon"
-          style={{ opacity: isActive ? 1 : 0.72 }}
+          aria-hidden="true"
         />
       ),
     },
@@ -137,30 +85,12 @@ export function BottomNav({
       id: "node",
       label: "My Node",
       icon: (isActive: boolean) => (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={isActive ? "2.2" : "1.85"}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+        <User
+          size={20}
+          strokeWidth={2}
           className="district-icon"
-        >
-          <path
-            d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
-            fill={isActive ? "var(--accent-soft)" : "none"}
-          />
-          <circle
-            cx="12"
-            cy="7"
-            r="4"
-            fill={isActive ? "var(--accent)" : "none"}
-            stroke={isActive ? "none" : "currentColor"}
-          />
-        </svg>
+          aria-hidden="true"
+        />
       ),
     },
   ];

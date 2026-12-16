@@ -552,11 +552,11 @@ export function TacticalMap({
           onPointerCancel={endDrag}
         >
           <defs>
-            <filter id="map-pin-shadow" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodOpacity="0.35" />
+            <filter id="map-pin-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1" stdDeviation="1.5" floodOpacity="0.15" />
             </filter>
-            <filter id="map-pin-glow" x="-60%" y="-60%" width="220%" height="220%">
-              <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="var(--accent)" floodOpacity="0.75" />
+            <filter id="map-pin-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1" stdDeviation="2" floodOpacity="0.25" />
             </filter>
           </defs>
 
@@ -581,19 +581,35 @@ export function TacticalMap({
               className="map__basemap"
               transform={`translate(${offsetX} ${offsetY}) scale(${world})`}
             >
-              {geometry.paths.map((path, index) => (
-                <path
-                  key={index}
-                  d={path.d}
-                  className={`map__feature map__feature--${path.kind}${
-                    path.filled ? " map__feature--area" : ""
-                  }`}
-                  // Keeps line weight constant while the layer is scaled by
-                  // the viewport transform, so a road does not become a
-                  // ribbon when zoomed in.
-                  vectorEffect="non-scaling-stroke"
-                />
-              ))}
+              {geometry.paths.map((path, index) => {
+                const isRoad = path.kind.startsWith("road");
+                if (isRoad) {
+                  return (
+                    <g key={index}>
+                      <path
+                        d={path.d}
+                        className={`map__feature map__feature--casing map__feature--${path.kind}-casing`}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                      <path
+                        d={path.d}
+                        className={`map__feature map__feature--${path.kind}`}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </g>
+                  );
+                }
+                return (
+                  <path
+                    key={index}
+                    d={path.d}
+                    className={`map__feature map__feature--${path.kind}${
+                      path.filled ? " map__feature--area" : ""
+                    }`}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                );
+              })}
             </g>
           )}
 
@@ -755,12 +771,12 @@ export function TacticalMap({
                     filter={isSelected ? "url(#map-pin-glow)" : "url(#map-pin-shadow)"}
                     pointerEvents="none"
                   />
-                  {/* Inner white pip for crisp target precision */}
+                  {/* Inner pip for crisp target precision */}
                   <circle
                     cx={point.x}
                     cy={point.y}
                     r={2}
-                    fill="#ffffff"
+                    fill="var(--marker-ring)"
                     pointerEvents="none"
                     opacity="0.9"
                   />
