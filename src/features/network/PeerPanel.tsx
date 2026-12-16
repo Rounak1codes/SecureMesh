@@ -66,7 +66,7 @@ function PeerRow({ peer, authority, busy, onDecision }: PeerRowProps) {
   const awaitingDecision = peer.trustState === "PENDING" || peer.trustState === "UNKNOWN";
 
   return (
-    <li className="peer-row">
+    <li className="peer-row" id={`peer-${peer.nodeId}`}>
       <div className="peer-row__identity">
         <span className="peer-row__name" title={`Node ID: ${peer.nodeId}`}>
           {peer.nodeName}

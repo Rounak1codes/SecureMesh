@@ -1156,3 +1156,214 @@
 :root[data-theme] .dialog--narrow { max-width: 420px; }
 .dialog__intro { margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--text-2); }
 .dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+/* =========================================================================
+   Situation brief, incident timeline and live mesh view
+   ========================================================================= */
+
+/* --- Segmented switch (map column: brief / recent) ----------------------- */
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--fill);
+}
+.segmented__btn {
+  height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font: 600 13px/1 var(--font-sans);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+.segmented__btn:hover { color: var(--text); }
+.segmented__btn--active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.segmented__btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* --- Situation brief ----------------------------------------------------- */
+.brief { display: grid; gap: 10px; align-content: start; }
+.brief__meta,
+.brief__note,
+.brief__fine { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-3); }
+.brief__note { font-size: 13.5px; color: var(--text-2); }
+.brief__error { margin: 0; font-size: 12.5px; color: var(--sev-critical); }
+
+.brief__block {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tag);
+  background: var(--surface);
+}
+.brief__label {
+  display: block;
+  margin: 0;
+  font: 600 12px/1.3 var(--font-sans);
+  color: var(--text-3);
+}
+
+/* Severity share: one bar, coloured like the tag stubs. */
+.brief__bar { display: flex; gap: 2px; height: 12px; border-radius: 3px; overflow: hidden; }
+.brief__bar-seg { min-width: 6px; background: var(--stub); }
+.brief__legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--text-2); }
+.brief__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.brief__legend li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--stub); }
+.brief__legend strong { font-weight: 800; color: var(--text); }
+
+.brief__people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.brief__people div { display: grid; gap: 2px; padding: 2px 10px; border-left: 1.5px dashed var(--perforation); }
+.brief__people div:first-child { padding-left: 0; border-left: 0; }
+.brief__people strong { font: 800 22px/1.1 var(--font-sans); font-stretch: var(--stretch-display); color: var(--text); }
+.brief__people span { font-size: 12px; color: var(--text-3); }
+
+.brief__priorities { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.brief__priority {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 9px 22px 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease-out);
+}
+.brief__priority::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 8px; background: var(--stub); }
+.brief__priority:hover { border-color: var(--text-3); }
+.brief__priority:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.brief__priority-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 650 13.5px/1.35 var(--font-sans);
+}
+.brief__priority-meta { font-size: 12px; color: var(--text-3); }
+
+.brief__facts p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text); }
+.brief__facts .brief__label { margin-bottom: 2px; }
+
+.brief__summary-text { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+.brief__actions { display: flex; align-items: center; gap: 6px; }
+.brief__actions .button { display: inline-flex; align-items: center; gap: 6px; }
+
+/* --- Incident timeline --------------------------------------------------- */
+.timeline { display: grid; gap: 10px; margin: 2px 0 18px; }
+.timeline__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.timeline__head h3 { margin: 0; font: 800 17px/1.2 var(--font-sans); font-stretch: var(--stretch-title); color: var(--text); }
+.timeline__head span { font-size: 12px; color: var(--text-3); }
+
+.timeline__list { margin: 0; padding: 0; list-style: none; }
+.timeline__entry { position: relative; padding: 0 0 14px 24px; animation: timeline-in 260ms var(--ease-out) backwards; }
+/* The marker: a punched hole, filled for the original report. */
+.timeline__entry::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+.timeline__entry--origin::before { border-color: var(--text); background: var(--text); }
+/* The thread between entries. */
+.timeline__entry:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 18px;
+  bottom: 2px;
+  border-left: 1.5px dashed var(--perforation);
+}
+.timeline__when { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--text-3); }
+.timeline__when time { font-family: var(--font-mono); color: var(--text-2); }
+.timeline__note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.timeline__form { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--separator); }
+:root[data-theme] .timeline__input { min-height: 64px; }
+.timeline__form-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.timeline__form-row .field__hint { flex: 1; }
+
+@keyframes timeline-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+/* --- Live mesh view ------------------------------------------------------ */
+.mesh-view { display: grid; gap: 10px; }
+.mesh-view__summary { margin: 0; font-size: 13.5px; color: var(--text-2); }
+.mesh-view__summary strong { font-weight: 800; color: var(--text); }
+.mesh-view__more { margin: 0; font-size: 12.5px; color: var(--text-3); }
+.mesh-view__canvas { display: block; width: 100%; height: auto; max-height: 380px; }
+
+.mesh-link { stroke: var(--border-strong); stroke-width: 1.5; fill: none; }
+.mesh-link--live { stroke: var(--text); stroke-width: 2; }
+/* Syncing: dashes travel outward from this node, the direction events leave. */
+.mesh-link--syncing { stroke: var(--text); stroke-width: 2; stroke-dasharray: 7 6; animation: mesh-flow 0.9s linear infinite; }
+.mesh-link--connecting { stroke: var(--text-3); stroke-dasharray: 2 6; animation: mesh-flow 2.4s linear infinite; }
+.mesh-link--idle { stroke: var(--text-3); stroke-dasharray: 4 6; opacity: 0.7; }
+.mesh-link__badge { fill: var(--surface); stroke: var(--border); }
+.mesh-link__count { font: 600 11px var(--font-mono); fill: var(--text-2); }
+
+@keyframes mesh-flow {
+  to { stroke-dashoffset: -26; }
+}
+
+.mesh-node { cursor: pointer; outline: none; }
+.mesh-node__card { fill: var(--surface); stroke: var(--border); stroke-width: 1; transition: stroke var(--dur) var(--ease-out); }
+.mesh-node:hover .mesh-node__card { stroke: var(--text-3); }
+.mesh-node:focus-visible .mesh-node__card { stroke: var(--focus-ring); stroke-width: 2.5; }
+.mesh-node__dot { fill: var(--border-strong); }
+.mesh-node--live .mesh-node__dot,
+.mesh-node--syncing .mesh-node__dot { fill: var(--tag-low); }
+.mesh-node--connecting .mesh-node__dot,
+.mesh-node--pending .mesh-node__dot,
+.mesh-node--unknown .mesh-node__dot { fill: var(--tag-medium); }
+.mesh-node--revoked { opacity: 0.55; }
+.mesh-node--revoked .mesh-node__dot { fill: var(--tag-critical); }
+.mesh-node__name { font: 700 12.5px var(--font-mono); fill: var(--text); }
+.mesh-node__state { font: 500 11px var(--font-sans); fill: var(--text-3); }
+
+.mesh-self__card { fill: var(--text); }
+.mesh-self__hole { fill: var(--bg); }
+.mesh-self__name { font: 800 14px var(--font-sans); font-stretch: var(--stretch-title); fill: var(--surface); }
+.mesh-self__role { font: 500 11px var(--font-sans); fill: var(--surface); opacity: 0.72; }
+
+.mesh-view__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--text-2); }
+.mesh-view__legend li { display: inline-flex; align-items: center; gap: 8px; }
+.mesh-key { display: inline-block; width: 22px; border-top: 2px solid var(--text); }
+.mesh-key--syncing { border-top-style: dashed; }
+.mesh-key--idle { border-top: 2px dashed var(--border-strong); }
+.mesh-key--revoked { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--tag-critical); opacity: 0.7; }
+
+/* A peer picked in the mesh view. */
+:root[data-theme] .peer-row { transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+:root[data-theme] .peer-row.peer-row--focus { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+
+/* Mesh tab: the view spans the width, peers below it. */
+.mobile-panel-stack--mesh { grid-template-columns: minmax(0, 1fr) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh-link--syncing,
+  .mesh-link--connecting,
+  .timeline__entry { animation: none; }
+}
+
+/* Too narrow for a readable diagram: the summary line and the peer cards
+   below carry the same facts. */
+@media (max-width: 559px) {
+  .mesh-view__canvas,
+  .mesh-view__legend { display: none; }
+}

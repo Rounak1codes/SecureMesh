@@ -10,6 +10,7 @@ import type {
   IntelligenceStatus,
 } from "../../types/core";
 import { IncidentInsightView } from "../intelligence/IncidentInsightView";
+import { IncidentTimeline } from "./IncidentTimeline";
 import {
   DISPUTE_LABELS,
   type Dispute,
@@ -58,6 +59,10 @@ interface IncidentDetailsDialogProps {
   intelligence?: IntelligenceStatus | null;
   /** Opens another incident, for following a related report. */
   onOpenIncident?: (incidentId: string) => void;
+  /** This node's ID, so its own timeline entries read "This node". */
+  ownNodeId?: string | null;
+  /** Node ID to name, for timeline entries written by peers. */
+  nodeNames?: ReadonlyMap<string, string>;
 }
 
 /**
@@ -77,6 +82,8 @@ export function IncidentDetailsDialog({
   onClearFlag,
   intelligence = null,
   onOpenIncident,
+  ownNodeId = null,
+  nodeNames,
 }: IncidentDetailsDialogProps) {
   const [flagOpen, setFlagOpen] = useState(false);
   const [flagReason, setFlagReason] = useState<DisputeReason>("INCORRECT");
@@ -201,6 +208,8 @@ export function IncidentDetailsDialog({
               </dd>
             </div>
           </dl>
+
+          <IncidentTimeline incident={incident} ownNodeId={ownNodeId} nodeNames={nodeNames} />
 
           <div className="location-capture">
             <div className="location-capture__header">
