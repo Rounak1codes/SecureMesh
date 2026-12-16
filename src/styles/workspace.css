@@ -1552,3 +1552,59 @@ kbd.workspace-nav__key,
   from { opacity: 0; transform: translateY(var(--toast-from, 10px)) scale(0.97); filter: blur(3px); }
   to { opacity: 1; transform: none; filter: none; }
 }
+
+/* ---------- Round 11: intelligence spec sheet and manuals index ---------- */
+
+/* Engine facts as a ruled spec sheet: label left, value right. */
+:root[data-theme] .key-value--spec { gap: 0; }
+:root[data-theme] .key-value--spec .key-value__row {
+  grid-template-columns: minmax(120px, 34%) 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+:root[data-theme] .key-value--spec .key-value__row:first-child { border-top: 1px solid var(--border-subtle); }
+:root[data-theme] .key-value--spec .key-value__key { font-size: 13px; color: var(--text-secondary); }
+:root[data-theme] .key-value--spec .key-value__value { font-size: 14px; }
+
+/* Installed manuals: a quiet two-column index instead of a stack of boxes. */
+.intel-doc-summary {
+  margin: -4px 0 10px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+.intel-doc-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  column-gap: 28px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+.intel-doc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.intel-doc-row__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.intel-doc-row__source { color: var(--text-3); font-size: 12px; white-space: nowrap; }
+.intel-doc-row__chunks {
+  color: var(--text-3);
+  font: 500 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
