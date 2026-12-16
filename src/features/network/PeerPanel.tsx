@@ -209,6 +209,10 @@ export function PeerPanel({ peers, network, authority, onChanged }: PeerPanelPro
             <span className="network-summary__label">Your role</span>
             <span className="network-summary__value">{authority?.role ?? "—"}</span>
           </div>
+          <div className="network-summary__row">
+            <span className="network-summary__label">Pending sync</span>
+            <span className="network-summary__value">{network.pendingSync}</span>
+          </div>
         </div>
       )}
 

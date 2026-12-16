@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ArrowsInIcon, ArrowsOutIcon, BroadcastIcon, CircleNotchIcon, FrameCornersIcon, GpsFixIcon, MapPinIcon, MinusIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, ArrowsInIcon, ArrowsOutIcon, BroadcastIcon, CircleNotchIcon, FrameCornersIcon, GpsFixIcon, MapPinIcon, MapTrifoldIcon, MinusIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 import {
   useCallback,
   useEffect,
@@ -236,10 +236,7 @@ export function TacticalMap({
       return true;
     }
     if (basemap) {
-      setCentre({
-        latitude: (basemap.bounds.minLatitude + basemap.bounds.maxLatitude) / 2,
-        longitude: (basemap.bounds.minLongitude + basemap.bounds.maxLongitude) / 2,
-      });
+      setCentre(basemapMiddle(basemap));
       setZoom(DEFAULT_ZOOM);
       return true;
     }
@@ -268,12 +265,37 @@ export function TacticalMap({
     return frameOn(points);
   }, [markers, peerPoints, here, frameOn]);
 
+  // The first frame can land on the basemap before the incident list has
+  // loaded. Remembered so the view moves once more when incidents first
+  // arrive, but only while the camera is still exactly where that frame left
+  // it: an operator who has already moved it keeps their view.
+  const basemapFrame = useRef<{ centre: GeoPoint; zoom: number } | null>(null);
+
   // Frames once, when there is first something to frame. Not on every poll —
   // the map must not yank itself out from under someone who has panned away.
   useEffect(() => {
-    if (framed || size.width <= 0) return;
-    if (resetView()) setFramed(true);
-  }, [framed, resetView, size.width]);
+    if (size.width <= 0) return;
+
+    const pending = basemapFrame.current;
+    if (pending) {
+      if (markers.length === 0) return;
+      basemapFrame.current = null;
+      const untouched =
+        zoom === pending.zoom &&
+        centre.latitude === pending.centre.latitude &&
+        centre.longitude === pending.centre.longitude;
+      if (untouched) resetView();
+      return;
+    }
+
+    if (framed) return;
+    if (resetView()) {
+      setFramed(true);
+      if (markers.length === 0 && basemap) {
+        basemapFrame.current = { centre: basemapMiddle(basemap), zoom: DEFAULT_ZOOM };
+      }
+    }
+  }, [framed, resetView, size.width, markers.length, basemap, centre, zoom]);
 
   // A selection made in the table brings the map to it. Tracked by id so this
   // fires once per incident: re-centring on every poll would fight an operator
@@ -315,7 +337,6 @@ export function TacticalMap({
       );
       setCentre(camera.centre);
       setZoom(camera.zoom);
-      setFramed(true);
       setFramed(true);
     } catch (raw) {
       const coreError = raw as CoreError;
@@ -540,7 +561,7 @@ export function TacticalMap({
   }, [peerCard, peerPoint.x, peerPoint.y, size.width, size.height]);
 
   return (
-    <div className={`map${isFullscreen ? " map--fullscreen" : ""}`} ref={surfaceRef}>
+    <div className={`map${!geometry ? " map--unprovisioned" : ""}${isFullscreen ? " map--fullscreen" : ""}`} ref={surfaceRef}>
         <svg
           className="map__surface"
           width={size.width}
@@ -763,24 +784,30 @@ export function TacticalMap({
                       }
                     }}
                   />
-                  <circle
-                    className={`map__incident${isSelected ? " map__incident--selected" : ""}`}
-                    cx={point.x}
-                    cy={point.y}
-                    r={SEVERITY_RADIUS[marker.severity]}
-                    style={{ fill: SEVERITY_TOKEN[marker.severity] }}
-                    filter={isSelected ? "url(#map-pin-glow)" : "url(#map-pin-shadow)"}
-                    pointerEvents="none"
-                  />
-                  {/* Inner pip for crisp target precision */}
-                  <circle
-                    cx={point.x}
-                    cy={point.y}
-                    r={2}
-                    fill="var(--marker-ring)"
-                    pointerEvents="none"
-                    opacity="0.9"
-                  />
+                  {/* The marker is a small triage tag: severity fill, grommet hole. */}
+                  {(() => {
+                    const r = SEVERITY_RADIUS[marker.severity];
+                    const w = Math.round(r * 1.5);
+                    const h = Math.round(r * 2.1);
+                    return (
+                      <g
+                        className={`map__tag${isSelected ? " map__tag--selected" : ""}`}
+                        transform={`translate(${point.x} ${point.y})`}
+                        pointerEvents="none"
+                      >
+                        <rect
+                          className={`map__incident${isSelected ? " map__incident--selected" : ""}`}
+                          x={-w / 2}
+                          y={-h / 2}
+                          width={w}
+                          height={h}
+                          rx={2.5}
+                          style={{ fill: SEVERITY_TOKEN[marker.severity] }}
+                        />
+                        <circle cy={-h / 2 + 3.4} r={1.7} fill="var(--marker-ring)" />
+                      </g>
+                    );
+                  })()}
                 </g>
               );
             })}
@@ -818,6 +845,14 @@ export function TacticalMap({
             </g>
           )}
         </svg>
+
+        {!geometry && _status && markers.length === 0 && !here && peerPoints.length === 0 && (
+          <div className="map__empty-overlay" aria-hidden="true">
+            <span className="map__empty-symbol"><MapTrifoldIcon size={27} weight="duotone" /></span>
+            <strong>No basemap available</strong>
+            <span>Located incidents will appear here.</span>
+          </div>
+        )}
 
         {/* Floating tactical frosted glass HUD cluster */}
         <div className="map__hud">
@@ -1161,4 +1196,12 @@ export function TacticalMap({
         )}
       </div>
   );
+}
+
+/** The middle of the provisioned basemap, where an empty map opens. */
+function basemapMiddle(basemap: Basemap): GeoPoint {
+  return {
+    latitude: (basemap.bounds.minLatitude + basemap.bounds.maxLatitude) / 2,
+    longitude: (basemap.bounds.minLongitude + basemap.bounds.maxLongitude) / 2,
+  };
 }
