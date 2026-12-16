@@ -23,7 +23,7 @@ function StatusRow({ name, status }: { name: string; status: ComponentStatus }) 
       <span className="status-row__dot">
         <StatusDot state={status.state} />
       </span>
-      <span>
+      <span className="status-row__body">
         <span className="status-row__name">{name}</span>
         <div className="status-row__value">{status.label}</div>
         <div className="status-row__detail">{status.detail}</div>

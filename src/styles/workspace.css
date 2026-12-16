@@ -1608,3 +1608,67 @@ kbd.workspace-nav__key,
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* ---------- Round 12: My node as a system report ---------- */
+
+/* Status: ruled rows like a system report, not a grid of boxed tiles inside
+   a card. Name left, state right, the explanation underneath. */
+:root[data-theme] .status-list {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+:root[data-theme] .status-row,
+:root[data-theme] .status-row:hover {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-theme] .status-row:last-child { border-bottom: 0; padding-bottom: 0; }
+:root[data-theme] .status-row__dot { padding-top: 5px; }
+.status-row__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  row-gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+:root[data-theme] .status-row__name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+:root[data-theme] .status-row__value {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+:root[data-theme] .status-row__detail {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+/* A spec sheet that opens a panel body sits under the header's own rule, and
+   the last row sits on the panel's edge: neither needs a second line. */
+:root[data-theme] .panel__body > .key-value--spec:first-child .key-value__row:first-child,
+:root[data-theme] .panel__body > .status-list:first-child { border-top: 0; }
+:root[data-theme] .key-value--spec .key-value__row:last-child { border-bottom: 0; padding-bottom: 0; }
+:root[data-theme] .key-value--spec .key-value__row { grid-template-columns: minmax(96px, 27%) 1fr; }
+:root[data-theme] .key-value--spec .encrypted-id { white-space: nowrap; }
+:root[data-theme] .status-row:first-child { padding-top: 0; }
+/* Phones: too narrow for two columns, so each label sits above its value. */
+@media (max-width: 559px) {
+  :root[data-theme] .key-value--spec .key-value__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding: 10px 0;
+  }
+  :root[data-theme] .key-value--spec .key-value__key { font-size: 12px; }
+}

@@ -53,7 +53,7 @@ export function NodeIdentityPanel({
         )
       }
     >
-      <dl className="key-value">
+      <dl className="key-value key-value--spec">
         <div className="key-value__row">
           <dt className="key-value__key">Node name</dt>
           <dd className="key-value__value" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
