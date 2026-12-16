@@ -708,7 +708,7 @@ export function DashboardPage() {
               <SystemStatusPanel status={systemStatus} />
 
               <Panel title="Edge transport and protocol">
-                <div className="key-value">
+                <div className="key-value key-value--spec">
                   <div className="key-value__row">
                     <span className="key-value__key">Transport</span>
                     <span className="key-value__value">libp2p QUIC · TLS 1.3 encrypted</span>
